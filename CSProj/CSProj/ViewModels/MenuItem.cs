@@ -4,6 +4,7 @@ using MahApps.Metro.Controls;
 
 namespace CSProj.ViewModels
 {
+    //This class defines all the properties and functions of a menu item in the hamburger menu
     public class MenuItem : HamburgerMenuIconItem
     {
         
@@ -13,6 +14,8 @@ namespace CSProj.ViewModels
                 typeof(Uri),
                 typeof(MenuItem),
                 new PropertyMetadata(default(Uri)));
+    
+        //below are the constructors and setters for this class, which defines the destination page and type of navigation for each menu item.
 
         public Uri NavigationDestination
         {
@@ -20,19 +23,18 @@ namespace CSProj.ViewModels
             set => this.SetValue(NavigationDestinationProperty, value);
         }
 
-   
+        public Type NavigationType
+        {
+            get => (Type)this.GetValue(NavigationTypeProperty);
+            set => this.SetValue(NavigationTypeProperty, value);
+        }
+
         public static readonly DependencyProperty NavigationTypeProperty
             = DependencyProperty.Register(
                 nameof(NavigationType),
                 typeof(Type),
                 typeof(MenuItem),
                 new PropertyMetadata(default(Type)));
-
-        public Type NavigationType
-        {
-            get => (Type)this.GetValue(NavigationTypeProperty);
-            set => this.SetValue(NavigationTypeProperty, value);
-        }
 
         public bool IsNavigation => this.NavigationDestination != null;
     }

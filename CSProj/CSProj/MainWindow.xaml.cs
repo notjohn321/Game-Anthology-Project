@@ -13,6 +13,7 @@ namespace CSProj
         {
             InitializeComponent();
 
+            //this is linking the various methods from the UI to the methods that Ive made here
             this.navigationServiceEx = new Navigation.NavigationServiceEx();
             this.navigationServiceEx.Navigated += this.NavigationServiceEx_OnNavigated;
             this.HamburgerMenuControl.Content = this.navigationServiceEx.Frame;
@@ -20,17 +21,21 @@ namespace CSProj
             this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/MainPage.xaml", UriKind.RelativeOrAbsolute));
         }
 
+        //This runs whenever we press a button on the hamburger menu
         private void HamburgerMenuControl_OnItemInvoked(object sender, HamburgerMenuItemInvokedEventArgs e)
         {
+            //if the option we choose is a menu item that navigates to another page...
             if (e.InvokedItem is MenuItem menuItem && menuItem.IsNavigation)
             {
+                //then it will set the content of the main view to the page linked to the menu item we clicked.
                 this.navigationServiceEx.Navigate(menuItem.NavigationDestination);
             }
         }
 
+        //upon navigating to a new page, then we change the current page of the main view to the one that we've navigated to 
         private void NavigationServiceEx_OnNavigated(object sender, NavigationEventArgs e)
         {
-
+            //This makes the UI highlight the current menu item that we're on.
             this.HamburgerMenuControl.SetCurrentValue(HamburgerMenu.SelectedItemProperty,
                 this.HamburgerMenuControl.Items
                     .OfType<MenuItem>()
@@ -42,13 +47,10 @@ namespace CSProj
                     .FirstOrDefault(x => x.NavigationDestination == e.Uri));
 
             
-            this.GoBackButton.SetCurrentValue(VisibilityProperty, this.navigationServiceEx.CanGoBack ? Visibility.Visible : Visibility.Collapsed);
+            
         }
 
-        private void GoBack_OnClick(object sender, RoutedEventArgs e)
-        {
-            this.navigationServiceEx.GoBack();
-        }
+        
 
     }
 }

@@ -10,7 +10,7 @@ namespace CSProj.Mvvm
 
         private readonly Func<bool> _canExecute;
 
-  
+        // Below are functions that are made to allow the API to manage passing between pages.
         public DelegateCommand(Action execute)
             : this(execute, null)
         {

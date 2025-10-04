@@ -10,11 +10,11 @@ namespace CSProj.ViewModels
     public class ShellViewModel : BindableBase
     {
         public ObservableCollection<MenuItem> Menu { get; } = new();
-
         public ObservableCollection<MenuItem> OptionsMenu { get; } = new();
 
         public ShellViewModel()
         {
+            //This is where you add items to the hamburger menu, this is done by creating and defining new MenuItem classes.
             
             this.Menu.Add(new MenuItem()
             {

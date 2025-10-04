@@ -32,6 +32,7 @@ namespace CSProj.Navigation
             }
         }
 
+        //Here I define the methods of the Navigation Service, this uses built in WPF functions for navigating between pages.
         public bool CanGoBack => this.Frame.CanGoBack;
 
         public bool CanGoForward => this.Frame.CanGoForward;
@@ -40,6 +41,7 @@ namespace CSProj.Navigation
 
         public void GoForward() => this.Frame.GoForward();
 
+        //These functions actually change the page that is the main view.
         public bool Navigate(Uri sourcePageUri, object extraData = null)
         {
             if (this.Frame.CurrentSource != sourcePageUri)
@@ -49,7 +51,6 @@ namespace CSProj.Navigation
 
             return false;
         }
-
         public bool Navigate(Type sourceType)
         {
             if (this.Frame.NavigationService?.Content?.GetType() != sourceType)
@@ -60,6 +61,7 @@ namespace CSProj.Navigation
             return false;
         }
 
+        //Below are all required functions that have been generated with the WPF Frame 
         private void RegisterFrameEvents()
         {
             if (this._frame != null)

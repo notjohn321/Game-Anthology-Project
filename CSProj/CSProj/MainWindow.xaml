@@ -17,14 +17,7 @@
 
     <controls:MetroWindow.LeftWindowCommands>
         <controls:WindowCommands ShowSeparators="False">
-            <Button x:Name="GoBackButton"
-                    Width="{Binding ElementName=HamburgerMenuControl, Path=CompactPaneLength}"
-                    AutomationProperties.Name="Go back"
-                    Click="GoBack_OnClick">
-                <controls:FontIcon AutomationProperties.Name="Go back icon"
-                                   FontSize="14"
-                                   Glyph="&#xE72B;" />
-            </Button>
+            
         </controls:WindowCommands>
     </controls:MetroWindow.LeftWindowCommands>
 
