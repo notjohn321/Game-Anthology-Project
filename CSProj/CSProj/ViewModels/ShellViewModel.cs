@@ -15,15 +15,15 @@ namespace CSProj.ViewModels
 
         public ShellViewModel()
         {
-            /* Build the menus
+            
             this.Menu.Add(new MenuItem()
             {
                 Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.BugSolid },
-                Label = "Bugs",
-                NavigationType = typeof(BugsPage),
-                NavigationDestination = new Uri("Views/BugsPage.xaml", UriKind.RelativeOrAbsolute)
+                Label = "Test",
+                NavigationType = typeof(TestPage),
+                NavigationDestination = new Uri("Views/TestPage.xaml", UriKind.RelativeOrAbsolute)
             });
-            */
+            
         }
     }
 }
