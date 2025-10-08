@@ -9,6 +9,10 @@ namespace CSProj
     public partial class MainWindow : MetroWindow
     {
         private readonly Navigation.NavigationServiceEx navigationServiceEx;
+
+        public bool LoggedIn = false;
+
+        #region windowInit
         public MainWindow()
         {
             InitializeComponent();
@@ -18,7 +22,10 @@ namespace CSProj
             this.navigationServiceEx.Navigated += this.NavigationServiceEx_OnNavigated;
             this.HamburgerMenuControl.Content = this.navigationServiceEx.Frame;
 
-            this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/MainPage.xaml", UriKind.RelativeOrAbsolute));
+            //loads the first page, in this case, the login page.
+            this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/TestPage.xaml", UriKind.RelativeOrAbsolute));
+
+            
         }
 
         //This runs whenever we press a button on the hamburger menu
@@ -47,10 +54,23 @@ namespace CSProj
                     .FirstOrDefault(x => x.NavigationDestination == e.Uri));
 
             
-            
+
         }
 
-        
+        #endregion
+
+        #region logging in
+
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            this.HamburgerMenuControl.Visibility = Visibility.Visible;
+            this.bttobn.Visibility = Visibility.Hidden;
+        }
+
+
+        #endregion
+
 
     }
 }

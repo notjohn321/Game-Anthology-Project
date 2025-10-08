@@ -12,17 +12,22 @@ namespace CSProj.ViewModels
         public ObservableCollection<MenuItem> Menu { get; } = new();
         public ObservableCollection<MenuItem> OptionsMenu { get; } = new();
 
+
         public ShellViewModel()
         {
             //This is where you add items to the hamburger menu, this is done by creating and defining new MenuItem classes.
-            
+
             this.Menu.Add(new MenuItem()
             {
                 Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.BugSolid },
-                Label = "Test",
+                Label = "NOT",
                 NavigationType = typeof(TestPage),
                 NavigationDestination = new Uri("Views/TestPage.xaml", UriKind.RelativeOrAbsolute)
             });
+            
+
+
+            
             
         }
     }

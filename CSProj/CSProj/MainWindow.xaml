@@ -63,12 +63,22 @@
         
     </controls:MetroWindow.Resources>
 
-    <controls:HamburgerMenu x:Name="HamburgerMenuControl"
-                            DisplayMode="CompactInline"
-                            IsPaneOpen="False"
-                            ItemInvoked="HamburgerMenuControl_OnItemInvoked"
-                            ItemTemplate="{StaticResource MenuItemTemplate}"
-                            ItemsSource="{Binding Menu}"
-                            OptionsItemTemplate="{StaticResource MenuItemTemplate}"
-                            OptionsItemsSource="{Binding OptionsMenu}" />
+    <Grid>
+        <Button Click="Button_Click" x:Name="bttobn">AAAAAAAA</Button>
+        <controls:HamburgerMenu x:Name="HamburgerMenuControl"
+                        DisplayMode="CompactOverlay"
+                        IsPaneOpen="False"
+                        ItemInvoked="HamburgerMenuControl_OnItemInvoked"
+                        ItemTemplate="{StaticResource MenuItemTemplate}"
+                        ItemsSource="{Binding Menu}"
+                        OptionsItemTemplate="{StaticResource MenuItemTemplate}"
+                        OptionsItemsSource="{Binding OptionsMenu}" 
+                        Visibility="Hidden"/>
+
+        
+    </Grid>
+    
+
+
+    
 </controls:MetroWindow>
