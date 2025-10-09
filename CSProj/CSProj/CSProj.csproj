@@ -13,8 +13,4 @@
     <PackageReference Include="MahApps.Metro.IconPacks" Version="6.1.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Class Library\" />
-  </ItemGroup>
-
 </Project>

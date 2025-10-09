@@ -9,15 +9,15 @@
                       xmlns:local="clr-namespace:CSProj"
                       mc:Ignorable="d"
                       Title="MainWindow" Height="450" Width="800">
-    
-    
+
+
     <controls:MetroWindow.DataContext>
         <viewModels:ShellViewModel/>
     </controls:MetroWindow.DataContext>
 
     <controls:MetroWindow.LeftWindowCommands>
         <controls:WindowCommands ShowSeparators="False">
-            
+
         </controls:WindowCommands>
     </controls:MetroWindow.LeftWindowCommands>
 
@@ -60,25 +60,58 @@
             </DoubleAnimationUsingKeyFrames>
         </Storyboard>
 
-        
+
     </controls:MetroWindow.Resources>
 
     <Grid>
-        <Button Click="Button_Click" x:Name="bttobn">AAAAAAAA</Button>
-        <controls:HamburgerMenu x:Name="HamburgerMenuControl"
-                        DisplayMode="CompactOverlay"
-                        IsPaneOpen="False"
-                        ItemInvoked="HamburgerMenuControl_OnItemInvoked"
-                        ItemTemplate="{StaticResource MenuItemTemplate}"
-                        ItemsSource="{Binding Menu}"
-                        OptionsItemTemplate="{StaticResource MenuItemTemplate}"
-                        OptionsItemsSource="{Binding OptionsMenu}" 
-                        Visibility="Hidden"/>
 
-        
+
+        <Grid x:Name="LoginScreen" Visibility="Visible">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30"> LOG IN</TextBlock>
+            <TextBlock Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Username</TextBlock>
+            <TextBox Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
+                     x:Name="UsernameTB">Username</TextBox>
+
+            <TextBlock Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Password</TextBlock>
+            <TextBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
+                     x:Name="PasswordTB">Password</TextBox>
+
+            <Button x:Name="SubmitButton" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Height="47" Width="133" Click="Button_Click">SUBMIT</Button>
+        </Grid>
+
+
+        <Grid x:Name="Hamburger" Visibility="Hidden">
+            <controls:HamburgerMenu x:Name="HamburgerMenuControl"
+                DisplayMode="CompactOverlay"
+                IsPaneOpen="False"
+                ItemInvoked="HamburgerMenuControl_OnItemInvoked"
+                ItemTemplate="{StaticResource MenuItemTemplate}"
+                ItemsSource="{Binding Menu}"
+                OptionsItemTemplate="{StaticResource MenuItemTemplate}"
+                OptionsItemsSource="{Binding OptionsMenu}" 
+                Visibility="Visible"/>
+        </Grid>
+
+
+
+
     </Grid>
-    
 
 
-    
+
+
 </controls:MetroWindow>
