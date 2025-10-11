@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CSProj.Class_Library
+namespace CSProj.Class_Library.Accounts
 {
     public class AccountCommands
     {
@@ -21,7 +21,7 @@ namespace CSProj.Class_Library
 
         public void Login()
         {
-
+            
         }
 
         public void Logout()

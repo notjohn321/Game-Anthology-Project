@@ -3,7 +3,7 @@ using System.Linq;
 using System.Windows.Navigation;
 using MahApps.Metro.Controls;
 using MenuItem = CSProj.ViewModels.MenuItem;
-using CSProj.Class_Library;
+using CSProj.Class_Library.Accounts;
 
 namespace CSProj
 {
@@ -13,6 +13,7 @@ namespace CSProj
 
         public bool LoggedIn = false;
         public AccountCommands AccountCommands = new AccountCommands();
+        JSONCommands JSONCommands = new JSONCommands();
 
         #region windowInit
         public MainWindow()
@@ -67,7 +68,9 @@ namespace CSProj
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             LoggedIn = true;
-            AccountCommands.Login();
+            //AccountCommands.Login();
+
+
             this.LoginScreen.Visibility = Visibility.Hidden;
             this.Hamburger.Visibility = Visibility.Visible;
             
