@@ -4,6 +4,8 @@ using System.Windows.Navigation;
 using MahApps.Metro.Controls;
 using MenuItem = CSProj.ViewModels.MenuItem;
 using CSProj.Class_Library.Accounts;
+using System.Net;
+using System.Security.Principal;
 
 namespace CSProj
 {
@@ -69,6 +71,7 @@ namespace CSProj
         {
             LoggedIn = true;
             //AccountCommands.Login();
+
 
 
             this.LoginScreen.Visibility = Visibility.Hidden;
