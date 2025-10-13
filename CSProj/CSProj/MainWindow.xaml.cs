@@ -14,6 +14,8 @@ namespace CSProj
         private readonly Navigation.NavigationServiceEx navigationServiceEx;
 
         public bool LoggedIn = false;
+        public bool CreatedAccount = false;
+
         public AccountCommands AccountCommands = new AccountCommands();
         JSONCommands JSONCommands = new JSONCommands();
 
@@ -67,8 +69,23 @@ namespace CSProj
         #region logging in
 
 
+
+        //hides login grid and shows account grid
+        private void GoToAccountPage(object sender, RoutedEventArgs e) 
+        {
+            AccountCreateGrid.Visibility= Visibility.Visible;
+            LoginScreenGrid.Visibility= Visibility.Hidden;
+        }
+
+        //hides account grid and shows login grid
+        private void GoToLoginPage(object sender, RoutedEventArgs e)
+        {
+            AccountCreateGrid.Visibility = Visibility.Hidden;
+            LoginScreenGrid.Visibility = Visibility.Visible;
+        }
+
         //login button logic
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void LogInButton(object sender, RoutedEventArgs e)
         {
             //logged in value from whether it logged in correctly or not.
             LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Text);
@@ -76,7 +93,7 @@ namespace CSProj
             if (LoggedIn)
             {
                 //turns off login grid and instead turns on hamburger grid.
-                this.LoginScreen.Visibility = Visibility.Hidden;
+                this.LoginScreenGrid.Visibility = Visibility.Hidden;
                 this.Hamburger.Visibility = Visibility.Visible;
             }
             else
@@ -86,13 +103,30 @@ namespace CSProj
                 PasswordTB.Text = "";
             }
 
+        }
 
-            
+        //create account button logic
+        private void CreateAccount(object sender, RoutedEventArgs e)
+        {
+            CreatedAccount = AccountCommands.CreateAccount(CreatedUsernameTB.Text, CreatedPasswordTB.Text);
+
+            if (CreatedAccount)
+            {
+                //turns off create account grid and instead turns on hamburger grid.
+                this.AccountCreateGrid.Visibility = Visibility.Hidden;
+                this.Hamburger.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                //if failed creation, clear input fields
+                CreatedUsernameTB.Text = "";
+                CreatedPasswordTB.Text = "";
+            }
+        
         }
 
 
         #endregion
-
 
     }
 }

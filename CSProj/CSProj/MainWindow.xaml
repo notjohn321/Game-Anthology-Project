@@ -66,7 +66,7 @@
     <Grid>
 
 
-        <Grid x:Name="LoginScreen" Visibility="Visible">
+        <Grid x:Name="LoginScreenGrid" Visibility="Visible">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition></ColumnDefinition>
                 <ColumnDefinition></ColumnDefinition>
@@ -90,9 +90,44 @@
             <TextBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
                      x:Name="PasswordTB"></TextBox>
 
-            <Button x:Name="SubmitButton" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Height="47" Width="133" Click="Button_Click">SUBMIT</Button>
+            <Button x:Name="SubmitButton" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Height="47" Width="133" Click="LogInButton">SUBMIT</Button>
+
+            <TextBlock Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center">Don't have an Account?</TextBlock>
+            <Button x:Name="CreateAccountButton" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,28,0,0" Width="126" Click="GoToAccountPage">CREATE ACCOUNT</Button>
         </Grid>
 
+        
+        
+        <Grid x:Name="AccountCreateGrid" Visibility="Hidden">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30"> CREATE ACCOUNT</TextBlock>
+            <TextBlock Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Username</TextBlock>
+            <TextBox Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
+         x:Name="CreatedUsernameTB"></TextBox>
+
+            <TextBlock Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Password</TextBlock>
+            <TextBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
+         x:Name="CreatedPasswordTB"></TextBox>
+
+            <Button x:Name="CreateAccountBTN" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Height="47" Width="133" Click="CreateAccount">SUBMIT</Button>
+
+            <TextBlock Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center">Want to Log In?</TextBlock>
+            <Button x:Name="LogInBTN" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,28,0,0" Width="126" Click="GoToLoginPage">LOG IN</Button>
+
+        </Grid>
 
         <Grid x:Name="Hamburger" Visibility="Hidden">
             <controls:HamburgerMenu x:Name="HamburgerMenuControl"
