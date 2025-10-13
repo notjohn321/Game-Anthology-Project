@@ -96,8 +96,8 @@
             <Button x:Name="CreateAccountButton" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,28,0,0" Width="126" Click="GoToAccountPage">CREATE ACCOUNT</Button>
         </Grid>
 
-        
-        
+
+
         <Grid x:Name="AccountCreateGrid" Visibility="Hidden">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition></ColumnDefinition>
@@ -126,7 +126,7 @@
 
             <TextBlock Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center">Want to Log In?</TextBlock>
             <Button x:Name="LogInBTN" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,28,0,0" Width="126" Click="GoToLoginPage">LOG IN</Button>
-
+            <Button x:Name="CreateGuestAccountBTN" Grid.Column="1" Grid.Row="5" VerticalAlignment="Top" HorizontalAlignment="Center" Height="36" Width="133" Click="CreateGuestAccount">CREATE GUEST ACCOUNT</Button>
         </Grid>
 
         <Grid x:Name="Hamburger" Visibility="Hidden">

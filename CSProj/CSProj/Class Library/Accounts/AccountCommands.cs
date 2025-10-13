@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media.Imaging;
 
 namespace CSProj.Class_Library.Accounts
 {
@@ -64,9 +65,9 @@ namespace CSProj.Class_Library.Accounts
 
         //true : logged in correctly
         //false : login failed
-        public bool Login(string Username, string Password)
+        public bool Login(string Username, string Password, ref PlayerAccount Account)
         {
-            PlayerAccount Account = new PlayerAccount();
+
 
             //gets account via the details given to it
             Account = AccountViaDetails(Username, Password);
@@ -75,12 +76,15 @@ namespace CSProj.Class_Library.Accounts
             if (Account.getID() == -1)
             {
                 MessageBox.Show("Account Not Found.");
+
+                //this sets the current account to a blank account to prevent future errors.
+                Account = new PlayerAccount();
+
                 return false;
             }
             else
             {
                 MessageBox.Show("Logged Into Account: " + Account.getUsername());
-                //account = account and initialize all the data stuffs
             }
             return true;
 
@@ -169,11 +173,6 @@ namespace CSProj.Class_Library.Accounts
             JSONCommands.SerializeClass(AccountList);
 
             return true;
-
-        }
-
-        public void CreateGuestAccount()
-        {
 
         }
 

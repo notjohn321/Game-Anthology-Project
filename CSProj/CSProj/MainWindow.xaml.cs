@@ -15,9 +15,12 @@ namespace CSProj
 
         public bool LoggedIn = false;
         public bool CreatedAccount = false;
+        public bool GuestAccountActive = false;
 
         public AccountCommands AccountCommands = new AccountCommands();
         JSONCommands JSONCommands = new JSONCommands();
+
+        public PlayerAccount _PlayerAccount = new PlayerAccount();
 
         #region windowInit
         public MainWindow()
@@ -88,7 +91,7 @@ namespace CSProj
         private void LogInButton(object sender, RoutedEventArgs e)
         {
             //logged in value from whether it logged in correctly or not.
-            LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Text);
+            LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Text, ref _PlayerAccount);
 
             if (LoggedIn)
             {
@@ -112,9 +115,14 @@ namespace CSProj
 
             if (CreatedAccount)
             {
+                //must come before the grids get turned off otherwise the values would be wrong.
+                AccountCommands.Login(CreatedUsernameTB.Text, CreatedPasswordTB.Text, ref _PlayerAccount);
+
                 //turns off create account grid and instead turns on hamburger grid.
                 this.AccountCreateGrid.Visibility = Visibility.Hidden;
                 this.Hamburger.Visibility = Visibility.Visible;
+
+                
             }
             else
             {
@@ -125,6 +133,15 @@ namespace CSProj
         
         }
 
+        private void CreateGuestAccount(object sender, RoutedEventArgs e)
+        {
+            //set account to guest account
+            _PlayerAccount = new PlayerAccount(-2, "Guest", "Guest");
+            GuestAccountActive = true;
+
+            this.AccountCreateGrid.Visibility = Visibility.Hidden;
+            this.Hamburger.Visibility = Visibility.Visible;
+        }
 
         #endregion
 
