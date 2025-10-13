@@ -67,15 +67,26 @@ namespace CSProj
         #region logging in
 
 
+        //login button logic
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            LoggedIn = true;
-            //AccountCommands.Login();
+            //logged in value from whether it logged in correctly or not.
+            LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Text);
+
+            if (LoggedIn)
+            {
+                //turns off login grid and instead turns on hamburger grid.
+                this.LoginScreen.Visibility = Visibility.Hidden;
+                this.Hamburger.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                //if failed login, clear input fields
+                UsernameTB.Text = "";
+                PasswordTB.Text = "";
+            }
 
 
-
-            this.LoginScreen.Visibility = Visibility.Hidden;
-            this.Hamburger.Visibility = Visibility.Visible;
             
         }
 

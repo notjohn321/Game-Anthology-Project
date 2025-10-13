@@ -14,7 +14,12 @@ namespace CSProj.Class_Library.Accounts
     {
         public void SerializeClass(List<PlayerAccount> list)
         {
-            string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+            //at home
+            //string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+
+            //at school
+            string accountFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+
             string JSONFile = "[ \n"; //the [ is required to start an array to prevent issues.
 
             int index = 0;
@@ -50,7 +55,11 @@ namespace CSProj.Class_Library.Accounts
 
         public List<PlayerAccount> DeSerializeClass()
         {
-            string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+            //at home
+            //string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+
+            //at school
+            string accountFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
             string JSONString = "";
 
             JSONString = File.ReadAllText(accountFile);

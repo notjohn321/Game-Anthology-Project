@@ -84,11 +84,11 @@
             <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30"> LOG IN</TextBlock>
             <TextBlock Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Username</TextBlock>
             <TextBox Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
-                     x:Name="UsernameTB">Username</TextBox>
+                     x:Name="UsernameTB"></TextBox>
 
             <TextBlock Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Password</TextBlock>
             <TextBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
-                     x:Name="PasswordTB">Password</TextBox>
+                     x:Name="PasswordTB"></TextBox>
 
             <Button x:Name="SubmitButton" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Height="47" Width="133" Click="Button_Click">SUBMIT</Button>
         </Grid>
