@@ -10,7 +10,7 @@ namespace CSProj.Class_Library.Accounts
 {
     public class PlayerAccount
     {
-        //player account properties
+        //player account attributes
         [JsonPropertyName("ID")] public int ID { get; set; }
         [JsonPropertyName("Username")] public string Username { get; set; }
         [JsonPropertyName("Password")] public string Password { get; set; }

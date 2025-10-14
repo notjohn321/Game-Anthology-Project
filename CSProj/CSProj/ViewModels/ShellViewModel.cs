@@ -24,11 +24,17 @@ namespace CSProj.ViewModels
                 NavigationType = typeof(TestPage),
                 NavigationDestination = new Uri("Views/TestPage.xaml", UriKind.RelativeOrAbsolute)
             });
-            
+            this.OptionsMenu.Add(new MenuItem()
+            {
+                Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.BugSolid },
+                Label = "NOAAAAAAT",
+                NavigationType = typeof(AccountPage),
+                NavigationDestination = new Uri("Views/AccountPage.xaml", UriKind.RelativeOrAbsolute)
+            });
 
 
-            
-            
+
+
         }
     }
 }
