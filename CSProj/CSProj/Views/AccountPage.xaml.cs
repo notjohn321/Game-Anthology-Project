@@ -1,4 +1,6 @@
-﻿using System;
+﻿using CSProj.Class_Library.Accounts;
+using CSProj.Class_Library.Accounts.Statistics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,14 +22,20 @@ namespace CSProj.Views
     /// </summary>
     public partial class AccountPage : Page
     {
+        JSONCommands JSONCommands = new JSONCommands();
+
+        MainWindow main = (MainWindow)Application.Current.MainWindow;
+
         public AccountPage()
         {
             InitializeComponent();
         }
 
+        //LogOut Button Function
         private void LogOutClick(object sender, RoutedEventArgs e)
         {
-            //log out stuff
+            //need to do this to access the correct variables.
+            main.LogOut();
         }
 
     }

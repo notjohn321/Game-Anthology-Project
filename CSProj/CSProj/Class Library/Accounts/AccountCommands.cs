@@ -19,7 +19,7 @@ namespace CSProj.Class_Library.Accounts
             List<PlayerAccount> PlayerList = new List<PlayerAccount>();
 
             //get the playeraccounts from the JSON file
-            PlayerList = JSONCommands.DeSerializeClass();
+            PlayerList = JSONCommands.DeSerializePlayerAccounts();
 
             //This means that if an account isnt found then it returns the null error account.
             PlayerAccount OutputAccount = new PlayerAccount(-1, "null error", "");
@@ -45,7 +45,7 @@ namespace CSProj.Class_Library.Accounts
             List<PlayerAccount> PlayerList = new List<PlayerAccount>();
 
             //get the playeraccounts from the JSON file
-            PlayerList = JSONCommands.DeSerializeClass();
+            PlayerList = JSONCommands.DeSerializePlayerAccounts();
 
             //This means that if an account isnt found then it returns the null error account.
             PlayerAccount OutputAccount = new PlayerAccount(-1, "null error", "");
@@ -149,7 +149,7 @@ namespace CSProj.Class_Library.Accounts
             //-------------CREATE ACCOUNT------------
 
             List<PlayerAccount> AccountList = new List<PlayerAccount>();
-            AccountList = JSONCommands.DeSerializeClass();
+            AccountList = JSONCommands.DeSerializePlayerAccounts();
 
 
             int HighestID = 0;
@@ -170,7 +170,7 @@ namespace CSProj.Class_Library.Accounts
 
             //add this account to the JSON file
             AccountList.Add(newAccount);
-            JSONCommands.SerializeClass(AccountList);
+            JSONCommands.SerializePlayerAccounts(AccountList);
 
             return true;
 

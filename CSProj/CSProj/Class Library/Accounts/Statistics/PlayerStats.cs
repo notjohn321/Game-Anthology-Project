@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace CSProj.Class_Library.Accounts.Statistics
@@ -9,23 +10,30 @@ namespace CSProj.Class_Library.Accounts.Statistics
     public class PlayerStats
     {
         //player stats attributes
-        int ID {  get; set; }
-        float TotalTime { get; set; }
-        float CheckersTime { get; set; }
-        float Connect4Time { get; set; }
-        float BattleshipsTime { get; set; }
-        int[] WinLossRatios { get; set; }
-        float[] ELO {  get; set; }
-        float[] Level { get; set; }
+        [JsonPropertyName("ID")] public int ID {  get; set; }
+        [JsonPropertyName("TotalTime")] public float TotalTime { get; set; }
+        [JsonPropertyName("CheckersTime")] public float CheckersTime { get; set; }
+        [JsonPropertyName("Connect4Time")] public float Connect4Time { get; set; }
+        [JsonPropertyName("BattleshipsTime")] public float BattleshipsTime { get; set; }
+        [JsonPropertyName("WinLossRatios")] public int[] WinLossRatios { get; set; }
+        [JsonPropertyName("ELOs")] public float[] ELO {  get; set; }
+        [JsonPropertyName("Levels")] public float[] Level { get; set; }
 
 
-        //constructor
+        //constructor for JSON Serialization
         public PlayerStats() { }
         
         //constructor for creating created account
         public PlayerStats(int _ID, float _CheckersTime, float _Connect4Time, float _BattleshipsTime, int[] _WLRatio, float[] _ELO, float[] _Level)
         {
-
+            ID = _ID;
+            CheckersTime = _CheckersTime;
+            Connect4Time = _Connect4Time;
+            BattleshipsTime = _BattleshipsTime;
+            TotalTime = CheckersTime + Connect4Time + BattleshipsTime;
+            WinLossRatios = _WLRatio;
+            ELO = _ELO;
+            Level = _Level;
         }
 
         //constructor for creating NEW account
@@ -43,6 +51,11 @@ namespace CSProj.Class_Library.Accounts.Statistics
             Level = new float[] { 0, 0, 0 };
 
 
+        }
+
+        public int getID()
+        {
+            return ID;
         }
 
     }

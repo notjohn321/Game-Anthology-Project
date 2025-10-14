@@ -6,6 +6,7 @@ using MenuItem = CSProj.ViewModels.MenuItem;
 using CSProj.Class_Library.Accounts;
 using System.Net;
 using System.Security.Principal;
+using CSProj.Class_Library.Accounts.Statistics;
 
 namespace CSProj
 {
@@ -69,7 +70,7 @@ namespace CSProj
 
         #endregion
 
-        #region logging in
+        #region logging in & out
 
 
 
@@ -141,6 +142,48 @@ namespace CSProj
 
             this.AccountCreateGrid.Visibility = Visibility.Hidden;
             this.Hamburger.Visibility = Visibility.Visible;
+        }
+
+        public void LogOut()
+        {
+            //log out stuff
+            List<PlayerStats> StatsList = new List<PlayerStats>();
+
+            //ID -2 is a guest, so if a guest, just log it out w/out saving data.
+            if(_PlayerAccount.getID() == -2)
+            {
+                GuestAccountActive = false;
+                this.Hamburger.Visibility = Visibility.Hidden;
+                this.AccountCreateGrid.Visibility = Visibility.Visible;
+
+                _PlayerAccount = new PlayerAccount(0, "null", "null");
+            }
+            else
+            {
+                StatsList = JSONCommands.DeSerializePlayerStats();
+                
+                foreach(PlayerStats stat in StatsList)
+                {
+                    //once you find the correct account
+                    if(stat.getID() == _PlayerAccount.getID())
+                    {
+
+                    }
+                }
+            }
+
+            //get the list of account stats
+            //find the correct account stats via ID
+            //change the values of that specific accounts stats
+            //add it back into the list
+            //serialize it
+
+            //set current account to null
+            //logged in is false
+            //guestactive is false
+
+            //hide menu
+            //show account creation thing
         }
 
         #endregion
