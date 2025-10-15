@@ -22,6 +22,7 @@ namespace CSProj
         JSONCommands JSONCommands = new JSONCommands();
 
         public PlayerAccount _PlayerAccount = new PlayerAccount();
+        public PlayerStats _PlayerStats = new PlayerStats();
 
         #region windowInit
         public MainWindow()
@@ -92,7 +93,7 @@ namespace CSProj
         private void LogInButton(object sender, RoutedEventArgs e)
         {
             //logged in value from whether it logged in correctly or not.
-            LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Text, ref _PlayerAccount);
+            LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Text, ref _PlayerAccount, ref _PlayerStats);
 
             if (LoggedIn)
             {
@@ -117,7 +118,7 @@ namespace CSProj
             if (CreatedAccount)
             {
                 //must come before the grids get turned off otherwise the values would be wrong.
-                AccountCommands.Login(CreatedUsernameTB.Text, CreatedPasswordTB.Text, ref _PlayerAccount);
+                AccountCommands.Login(CreatedUsernameTB.Text, CreatedPasswordTB.Text, ref _PlayerAccount, ref _PlayerStats);
 
                 //turns off create account grid and instead turns on hamburger grid.
                 this.AccountCreateGrid.Visibility = Visibility.Hidden;
@@ -146,47 +147,51 @@ namespace CSProj
 
         public void LogOut()
         {
-            //log out stuff
-            List<PlayerStats> StatsList = new List<PlayerStats>();
+            List<PlayerStats> savedStats = new List<PlayerStats>();
 
             //ID -2 is a guest, so if a guest, just log it out w/out saving data.
             if(_PlayerAccount.getID() == -2)
             {
+                //ensure guest account not active by changing boolean
                 GuestAccountActive = false;
-                this.Hamburger.Visibility = Visibility.Hidden;
-                this.AccountCreateGrid.Visibility = Visibility.Visible;
 
-                _PlayerAccount = new PlayerAccount(0, "null", "null");
             }
-            else
+            else //if not a guest
             {
-                StatsList = JSONCommands.DeSerializePlayerStats();
-                
-                foreach(PlayerStats stat in StatsList)
+                //find index of matching playerstat class to the playeraccount class
+                for(int i = 0; i < savedStats.Count; i++)
                 {
-                    //once you find the correct account
-                    if(stat.getID() == _PlayerAccount.getID())
+                    if(savedStats[i].ID == _PlayerAccount.getID())
                     {
-
+                        //set the saved stat in the list to the most up to date player statistics
+                        savedStats[i] = _PlayerStats;
                     }
                 }
+
+                //then serialize that list
+                JSONCommands.SerializePlayerStats(savedStats);
+
+                //ensure player not logged in by changing boolean
+                LoggedIn = false;
+
             }
 
-            //get the list of account stats
-            //find the correct account stats via ID
-            //change the values of that specific accounts stats
-            //add it back into the list
-            //serialize it
+            //go back to login screen
+            this.Hamburger.Visibility = Visibility.Hidden;
+            this.LoginScreenGrid.Visibility = Visibility.Visible;
 
-            //set current account to null
-            //logged in is false
-            //guestactive is false
+            //set current account to empty
+            _PlayerAccount = new PlayerAccount(0, "null", "null");
 
-            //hide menu
-            //show account creation thing
         }
 
         #endregion
+
+
+        public void increment()
+        {
+            _PlayerStats.CheckersTime += 1;
+        }
 
     }
 }

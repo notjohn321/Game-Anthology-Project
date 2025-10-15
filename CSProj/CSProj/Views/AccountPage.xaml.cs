@@ -38,5 +38,10 @@ namespace CSProj.Views
             main.LogOut();
         }
 
+        private void Increment(object sender, RoutedEventArgs e)
+        {
+            main.increment();
+        }
+
     }
 }

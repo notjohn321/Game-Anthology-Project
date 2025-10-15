@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CSProj.Class_Library.Accounts.Statistics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -65,9 +66,8 @@ namespace CSProj.Class_Library.Accounts
 
         //true : logged in correctly
         //false : login failed
-        public bool Login(string Username, string Password, ref PlayerAccount Account)
+        public bool Login(string Username, string Password, ref PlayerAccount Account, ref PlayerStats Stats)
         {
-
 
             //gets account via the details given to it
             Account = AccountViaDetails(Username, Password);
@@ -79,19 +79,18 @@ namespace CSProj.Class_Library.Accounts
 
                 //this sets the current account to a blank account to prevent future errors.
                 Account = new PlayerAccount();
+                Stats = new PlayerStats();
 
                 return false;
             }
             else
             {
+                //then gets the relevant statistics of the Valid account
+                Stats = ReturnPlayerStats(ref Account);
+
                 MessageBox.Show("Logged Into Account: " + Account.getUsername());
             }
             return true;
-
-        }
-
-        public void Logout()
-        {
 
         }
 
@@ -151,6 +150,9 @@ namespace CSProj.Class_Library.Accounts
             List<PlayerAccount> AccountList = new List<PlayerAccount>();
             AccountList = JSONCommands.DeSerializePlayerAccounts();
 
+            List<PlayerStats> StatsList = new List<PlayerStats>();
+            StatsList = JSONCommands.DeSerializePlayerStats();
+
 
             int HighestID = 0;
 
@@ -167,17 +169,39 @@ namespace CSProj.Class_Library.Accounts
 
             //create new account with the users inputs
             PlayerAccount newAccount = new PlayerAccount(HighestID, Username, Password);
+            PlayerStats newStats = new PlayerStats(HighestID);
 
             //add this account to the JSON file
             AccountList.Add(newAccount);
             JSONCommands.SerializePlayerAccounts(AccountList);
 
+            StatsList.Add(newStats);
+            JSONCommands.SerializePlayerStats(StatsList);
+
             return true;
 
         }
 
-        public void ReturnPlayerStats()
+        public PlayerStats ReturnPlayerStats(ref PlayerAccount _account)
         {
+            //make a null error stats class (aka. ID of -1)
+            PlayerStats nullStats = new PlayerStats(-1);
+
+            List<PlayerStats> statsList = new List<PlayerStats>();
+            statsList = JSONCommands.DeSerializePlayerStats();
+
+            //go through each PlayerStats class in the list
+            foreach (PlayerStats stat in statsList)
+            {
+                //once you find the correct account
+                if (stat.getID() == _account.getID())
+                {
+                    //return that
+                    return stat;
+                }
+            }
+            //otherwise, return a null error.
+            return nullStats;
 
         }
 
