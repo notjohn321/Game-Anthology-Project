@@ -158,6 +158,9 @@ namespace CSProj
             }
             else //if not a guest
             {
+                //get the stats list
+                savedStats = JSONCommands.DeSerializePlayerStats();
+
                 //find index of matching playerstat class to the playeraccount class
                 for(int i = 0; i < savedStats.Count; i++)
                 {
