@@ -22,14 +22,32 @@ namespace CSProj.Views
     /// </summary>
     public partial class AccountPage : Page
     {
+        //command classes
         JSONCommands JSONCommands = new JSONCommands();
+        public AccountCommands accountCommands = new AccountCommands();
 
-        MainWindow main = (MainWindow)Application.Current.MainWindow;
+        //current main window which is open
+        public MainWindow main = (MainWindow)Application.Current.MainWindow;
+
+        //player's statistics
+        public PlayerStats playerStats = new PlayerStats();
+        public PlayerAccount playerAccount = new PlayerAccount();
+
 
         public AccountPage()
         {
             InitializeComponent();
+
+            //initialize the player account.
+            playerAccount = main._PlayerAccount;
+
+            //initialize the current players stats
+            playerStats = accountCommands.ReturnPlayerStats(ref playerAccount);
+
+            //set the data context to the current player stats
+            this.DataContext = playerStats; 
         }
+
 
         //LogOut Button Function
         private void LogOutClick(object sender, RoutedEventArgs e)
@@ -38,10 +56,6 @@ namespace CSProj.Views
             main.LogOut();
         }
 
-        private void Increment(object sender, RoutedEventArgs e)
-        {
-            main.increment();
-        }
 
     }
 }

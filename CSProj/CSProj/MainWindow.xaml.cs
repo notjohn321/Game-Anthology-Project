@@ -191,10 +191,6 @@ namespace CSProj
         #endregion
 
 
-        public void increment()
-        {
-            _PlayerStats.CheckersTime += 1;
-        }
 
     }
 }

@@ -1,4 +1,9 @@
 [ 
-{"ID":1,"TotalTime":0,"CheckersTime":0,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}, 
-{"ID":2,"TotalTime":0,"CheckersTime":2,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}
+{"ID":1,"TotalTime":0,"CheckersTime":4,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}, 
+{"ID":2,"TotalTime":0,"CheckersTime":0,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}, 
+{"ID":3,"TotalTime":0,"CheckersTime":0,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}, 
+{"ID":4,"TotalTime":0,"CheckersTime":6,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}, 
+{"ID":5,"TotalTime":0,"CheckersTime":0,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}, 
+{"ID":6,"TotalTime":0,"CheckersTime":0,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}, 
+{"ID":7,"TotalTime":0,"CheckersTime":5,"Connect4Time":0,"BattleshipsTime":0,"WinLossRatios":[0,0,0,0,0,0],"ELOs":[200,200,200],"Levels":[0,0,0]}
 ]
