@@ -30,10 +30,13 @@
         <TextBlock Grid.Column="0" Grid.Row="0" Text="USERNAME" FontSize="30" VerticalAlignment="Center"></TextBlock>
         <TextBlock Grid.Column="1" Grid.Row="1" Text="STATISTICS" FontSize="30" VerticalAlignment="Top" HorizontalAlignment="Center"></TextBlock>
 
-        <!--Statitics-->
-        <ListView Grid.Row="1" Grid.ColumnSpan="2" Margin="362,45,0,46" Grid.RowSpan="5">
+        <Label Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom">Win Loss Ratios</Label>
+        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top">Checkers</Label>
+        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center">Battleships</Label>
+        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Bottom">Connect Four</Label>
 
-        </ListView>
+        <Label Grid.Column="1" Grid.Row="1" Content="{Binding }"></Label>
+        <!--Statitics-->
 
         <!--buttons-->
         <Button Grid.Column="0" Grid.Row="1">EDIT DETAILS</Button>
