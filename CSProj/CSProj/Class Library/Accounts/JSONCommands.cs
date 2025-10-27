@@ -17,10 +17,10 @@ namespace CSProj.Class_Library.Accounts
         public void SerializePlayerAccounts(List<PlayerAccount> list)
         {
             //at home
-            //string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+            string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
 
             //at school
-            string accountFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+            //string accountFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
 
             string JSONFile = "[ \n"; //the [ is required to start an array to prevent issues.
 
@@ -58,10 +58,10 @@ namespace CSProj.Class_Library.Accounts
         public List<PlayerAccount> DeSerializePlayerAccounts()
         {
             //at home
-            //string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+            string accountFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
 
             //at school
-            string accountFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
+            //string accountFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\AccountFile.json";
             string JSONString = "";
 
             JSONString = File.ReadAllText(accountFile);
@@ -77,10 +77,10 @@ namespace CSProj.Class_Library.Accounts
         public void SerializePlayerStats(List<PlayerStats> list)
         {
             //at home
-            //string statsFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
+            string statsFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
 
             //at school
-            string statsFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
+            //string statsFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
 
             string JSONFile = "[ \n"; //the [ is required to start an array to prevent issues.
 
@@ -118,10 +118,10 @@ namespace CSProj.Class_Library.Accounts
         public List<PlayerStats> DeSerializePlayerStats()
         {
             //at home
-            //string statsFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
+            string statsFile = "C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
 
             //at school
-            string statsFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
+            //string statsFile = "H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Class Library\\Accounts\\Statistics\\StatsFile.json";
             string JSONString = "";
 
             JSONString = File.ReadAllText(statsFile);

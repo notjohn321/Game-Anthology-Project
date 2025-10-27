@@ -18,11 +18,19 @@ namespace CSProj
         public bool CreatedAccount = false;
         public bool GuestAccountActive = false;
 
+        //this will be passed to the pop up to determine which button to show
+        //0 = Clear
+        //1 = Delete
+        //2 = Edit
+        public int accountButtonPressed = 0;
+
         public AccountCommands AccountCommands = new AccountCommands();
         JSONCommands JSONCommands = new JSONCommands();
 
         public PlayerAccount _PlayerAccount = new PlayerAccount();
         public PlayerStats _PlayerStats = new PlayerStats();
+
+
 
         #region windowInit
         public MainWindow()

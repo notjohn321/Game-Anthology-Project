@@ -1,7 +1,9 @@
 ﻿using CSProj.Class_Library.Accounts.Statistics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -205,6 +207,24 @@ namespace CSProj.Class_Library.Accounts
 
         }
 
+        //checks if the attributes of two objects of PlayerAccount match.
+        public bool AccountsMatch(PlayerAccount account1, PlayerAccount account2)
+        {
+            //if the username, password or ID dont match, then they arent the same and should return false.
+            if(account1.getUsername() != account2.getUsername())
+            {
+                return false;
+            } else if (account1.getPassword() != account2.getPassword())
+            {
+                return false;
+            } else if (account1.getID() != account2.getID())
+            {
+                return false;
+            }
+
+            return true;
+        }
+
         public void SwapAccount()
         {
 
@@ -223,6 +243,7 @@ namespace CSProj.Class_Library.Accounts
         public void ClearAccountData()
         {
 
+            //
         }
 
     }

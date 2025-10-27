@@ -29,9 +29,13 @@ namespace CSProj.Views
         //current main window which is open
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
 
+
         //player's statistics
         public PlayerStats playerStats = new PlayerStats();
         public PlayerAccount playerAccount = new PlayerAccount();
+
+
+        
 
 
         public AccountPage()
@@ -45,7 +49,58 @@ namespace CSProj.Views
             playerStats = accountCommands.ReturnPlayerStats(ref playerAccount);
 
             //set the data context to the current player stats
-            this.DataContext = playerStats; 
+            this.DataContext = playerStats;
+
+            if (main.GuestAccountActive)
+            {
+                editBTN.Visibility = Visibility.Hidden;
+                swapBTN.Visibility = Visibility.Hidden;
+                deleteBTN.Visibility = Visibility.Hidden;
+                clearBTN.Visibility = Visibility.Hidden;
+            }
+            else
+            {
+                editBTN.Visibility = Visibility.Visible;
+                swapBTN.Visibility = Visibility.Visible;
+                deleteBTN.Visibility = Visibility.Visible;
+                clearBTN.Visibility = Visibility.Visible;
+            }
+
+        }
+
+
+        //Clear Data Button Function
+        private void ClearDataBTN(object sender, RoutedEventArgs e)
+        {
+            //sets the button pressed to Clear
+            main.accountButtonPressed = 0;
+
+            PasswordPopUp passwordPopUp = new PasswordPopUp();
+
+            passwordPopUp.ShowDialog();
+
+        }
+
+        //Delete Data Button Function
+        private void DeleteDataBTN(object sender, RoutedEventArgs e)
+        {
+            //sets the button pressed to Delete
+            main.accountButtonPressed = 1;
+
+            PasswordPopUp passwordPopUp = new PasswordPopUp();
+
+            passwordPopUp.ShowDialog();
+        }
+
+        //Edit Data Button Function
+        private void EditDataBTN(object sender, RoutedEventArgs e)
+        {
+            //sets the button pressed to Edit
+            main.accountButtonPressed = 2;
+
+            PasswordPopUp passwordPopUp = new PasswordPopUp();
+
+            passwordPopUp.ShowDialog();
         }
 
 

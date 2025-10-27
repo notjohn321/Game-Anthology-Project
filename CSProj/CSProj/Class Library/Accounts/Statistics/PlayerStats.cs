@@ -19,7 +19,6 @@ namespace CSProj.Class_Library.Accounts.Statistics
         [JsonPropertyName("ELOs")] public float[] ELO {  get; set; }
         [JsonPropertyName("Levels")] public float[] Level { get; set; }
 
-
         //constructor for JSON Serialization
         public PlayerStats() { }
         
@@ -47,7 +46,7 @@ namespace CSProj.Class_Library.Accounts.Statistics
 
             //first 3 are wins, last 3 are losses
             WinLossRatios = new int[] {0,0,0,0,0,0};
-            ELO = new float[] { 200, 200, 200 };
+            ELO = new float[] { 200, 200, 200, 200, 200, 200 };
             Level = new float[] { 0, 0, 0 };
 
 
