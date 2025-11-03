@@ -65,6 +65,7 @@ namespace CSProj.Views
             if (ValidateDetails())
             {
                 accountCommands.ClearAccountData();
+                this.Close();
             }
             
             
@@ -75,6 +76,7 @@ namespace CSProj.Views
             if (ValidateDetails())
             {
                 accountCommands.DeleteAccount();
+                this.Close();
             }
 
         }
@@ -84,6 +86,7 @@ namespace CSProj.Views
             if(ValidateDetails())
             {
                 accountCommands.EditDetails();
+                this.Close();
             }
         }
 
@@ -94,6 +97,7 @@ namespace CSProj.Views
             *they have validated correctly. */
             if (accountCommands.AccountsMatch(currentAccount, accountCommands.AccountViaDetails(usernameTB.Text, passwordTB.Text)))
             {
+                MessageBox.Show("Success");
                 return true;
             }
             else

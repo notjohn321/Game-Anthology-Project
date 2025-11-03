@@ -232,6 +232,7 @@ namespace CSProj.Class_Library.Accounts
 
         public void DeleteAccount()
         {
+            //total list of players
 
         }
 
