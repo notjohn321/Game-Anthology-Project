@@ -75,7 +75,8 @@ namespace CSProj.Views
         {
             if (ValidateDetails())
             {
-                accountCommands.DeleteAccount();
+                accountCommands.DeleteAccount(currentAccount);
+                main.LogOut();
                 this.Close();
             }
 

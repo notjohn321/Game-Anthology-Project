@@ -230,9 +230,48 @@ namespace CSProj.Class_Library.Accounts
 
         }
 
-        public void DeleteAccount()
+        public void DeleteAccount(PlayerAccount currentAccount)
         {
             //total list of players
+            List<PlayerAccount> playerList = new List<PlayerAccount>();
+            playerList = JSONCommands.DeSerializePlayerAccounts();
+
+            //total list of stats
+            List<PlayerStats> playerStats = new List<PlayerStats>();
+            playerStats = JSONCommands.DeSerializePlayerStats();
+
+            //new lists that will be saved
+            List<PlayerAccount> newPlayerList = new List<PlayerAccount>();
+            List<PlayerStats> newStatsList = new List<PlayerStats>();
+
+
+            foreach (PlayerAccount account in playerList)
+            {
+                //if the current account isnt the same as the one in the full list
+                if (AccountsMatch(currentAccount, account) == false) 
+                {
+                    //add it to the new list
+                    newPlayerList.Add(account);
+                }
+
+                //this then ensures that the current account isnt in the new account list, aka basically deleting it.
+            }
+
+            foreach(PlayerStats stats in playerStats)
+            {
+                if (stats.getID() != currentAccount.getID()) //if the ID's dont match [not linked to current account]
+                {
+                    //then add the stats to the new list
+                    newStatsList.Add(stats);
+                }
+
+                //this then ensures that the current stats linked to that account isnt in the new stats list, which deletes it.
+            }
+
+            //serialize these lists back into the file.
+            JSONCommands.SerializePlayerStats(newStatsList);
+            JSONCommands.SerializePlayerAccounts(newPlayerList);
+
 
         }
 
