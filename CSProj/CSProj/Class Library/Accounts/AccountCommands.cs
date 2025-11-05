@@ -280,10 +280,33 @@ namespace CSProj.Class_Library.Accounts
 
         }
 
-        public void ClearAccountData()
-        {
+        public void ClearAccountData(PlayerAccount currentAccount)
+        { 
+            //full stats list
+            List<PlayerStats> playerStats = JSONCommands.DeSerializePlayerStats();
 
-            //
+            //new stats list which will be saved
+            List<PlayerStats> newStatsList = new List<PlayerStats>();
+
+            foreach(PlayerStats stats in playerStats) //loop through each account's statistics
+            {
+
+                if(stats.getID() != currentAccount.getID()) //if its not our current account, leave that data alone
+                {
+                    newStatsList.Add(stats);
+                }
+                else //otherwise, add a blank stats file
+                {
+                    //the PlayerStats constructor when it just has ID makes a blank stats class with that ID.
+                    newStatsList.Add(new PlayerStats(stats.getID()));
+
+                }
+            }
+
+            //save the list
+            JSONCommands.SerializePlayerStats(newStatsList);
+
+
         }
 
     }

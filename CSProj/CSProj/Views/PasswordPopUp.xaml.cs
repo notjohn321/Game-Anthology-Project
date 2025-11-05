@@ -64,7 +64,7 @@ namespace CSProj.Views
         {
             if (ValidateDetails())
             {
-                accountCommands.ClearAccountData();
+                accountCommands.ClearAccountData(currentAccount);
                 this.Close();
             }
             
