@@ -86,7 +86,15 @@ namespace CSProj.Views
         {
             if(ValidateDetails())
             {
-                accountCommands.EditDetails();
+                ValidationFields.Visibility = Visibility.Hidden;
+                EditDetailsFields.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void editDetailsBTN(object sender, RoutedEventArgs e)
+        {
+            if (accountCommands.EditDetails())
+            {
                 this.Close();
             }
         }

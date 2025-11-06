@@ -275,9 +275,57 @@ namespace CSProj.Class_Library.Accounts
 
         }
 
-        public void EditDetails()
+        public bool EditDetails(string UN, string PW)
         {
+            string AllowedCharsUN = "abcdefghijklmnopqrstuvwxyz1234567890-_ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            string AllowedCharsPW = "abcdefghijklmnopqrstuvwxyz1234567890-_!@#$%^&*()ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
+
+            //-----------VALIDATION-----------------
+
+            //loop through each character in the username
+            foreach (char c in UN)
+            {
+                //ensure there are no special characters
+                if (!AllowedCharsUN.Contains(c))
+                {
+                    MessageBox.Show("Username Contains Special Character");
+                    return false;
+                }
+            }
+
+            //loop through each character in password
+            foreach (char c in PW)
+            {
+                //ensure there are no special characters
+                if (!AllowedCharsPW.Contains(c))
+                {
+                    MessageBox.Show("Password Contains Disallowed Character");
+                    return false;
+                }
+            }
+
+            //Length Checks
+
+            if (UN.Length > 15 || UN.Length < 4)
+            {
+                MessageBox.Show("Username Not In Size Range");
+                return false;
+            }
+
+            if (PW.Length > 20 || PW.Length < 1)
+            {
+                MessageBox.Show("Password Not In Size Range");
+                return false;
+            }
+
+
+            //---------------SAVING DETAILS-----------------
+
+            PlayerAccount currentAccount = AccountViaDetails(UN, PW);
+
+
+            return true;
         }
 
         public void ClearAccountData(PlayerAccount currentAccount)
