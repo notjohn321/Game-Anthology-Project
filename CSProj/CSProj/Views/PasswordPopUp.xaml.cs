@@ -93,7 +93,7 @@ namespace CSProj.Views
 
         private void editDetailsBTN(object sender, RoutedEventArgs e)
         {
-            if (accountCommands.EditDetails())
+            if (accountCommands.EditDetails(EditUsernameTB.Text,EditPasswordTB.Text, currentAccount))
             {
                 this.Close();
             }

@@ -16,11 +16,11 @@ using System.Windows.Shapes;
 namespace CSProj.Views
 {
     /// <summary>
-    /// Interaction logic for TestPage.xaml
+    /// Interaction logic for CheckersMenuPage.xaml
     /// </summary>
-    public partial class TestPage : Page
+    public partial class CheckersMenuPage : Page
     {
-        public TestPage()
+        public CheckersMenuPage()
         {
             InitializeComponent();
         }

@@ -54,14 +54,12 @@ namespace CSProj.Views
             if (main.GuestAccountActive)
             {
                 editBTN.Visibility = Visibility.Hidden;
-                swapBTN.Visibility = Visibility.Hidden;
                 deleteBTN.Visibility = Visibility.Hidden;
                 clearBTN.Visibility = Visibility.Hidden;
             }
             else
             {
                 editBTN.Visibility = Visibility.Visible;
-                swapBTN.Visibility = Visibility.Visible;
                 deleteBTN.Visibility = Visibility.Visible;
                 clearBTN.Visibility = Visibility.Visible;
             }

@@ -19,15 +19,15 @@ namespace CSProj.ViewModels
 
             this.Menu.Add(new MenuItem()
             {
-                Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.BugSolid },
-                Label = "NOT",
-                NavigationType = typeof(TestPage),
-                NavigationDestination = new Uri("Views/TestPage.xaml", UriKind.RelativeOrAbsolute)
+                Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.DiceOneSolid},
+                Label = "Checkers",
+                NavigationType = typeof(CheckersMenuPage),
+                NavigationDestination = new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute)
             });
             this.OptionsMenu.Add(new MenuItem()
             {
-                Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.BugSolid },
-                Label = "NOAAAAAAT",
+                Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.GearSolid},
+                Label = "Account Settings",
                 NavigationType = typeof(AccountPage),
                 NavigationDestination = new Uri("Views/AccountPage.xaml", UriKind.RelativeOrAbsolute)
             });

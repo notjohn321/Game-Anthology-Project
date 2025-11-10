@@ -83,10 +83,8 @@
 
         <!--buttons-->
         <Button Grid.Column="0" Grid.Row="1" Margin="21,0,222,0" x:Name="editBTN" Click="EditDataBTN">EDIT DETAILS</Button>
-        <Button Grid.Column="0" Grid.Row="2" Margin="21,1,222,74" x:Name="swapBTN" Grid.RowSpan="2">SWAP ACCOUNT</Button>
-
-        <Button Grid.Column="0" Grid.Row="3" Margin="21,0,222,0" x:Name="clearBTN" Click="ClearDataBTN" >CLEAR DATA</Button>
-        <Button Grid.Column="0" Grid.Row="4" Margin="21,0,222,0" x:Name="deleteBTN" Click="DeleteDataBTN" >DELETE ACCOUNT</Button>
+        <Button Grid.Column="0" Grid.Row="2" Margin="21,0,222,0" x:Name="clearBTN" Click="ClearDataBTN" >CLEAR DATA</Button>
+        <Button Grid.Column="0" Grid.Row="3" Margin="21,0,222,0" x:Name="deleteBTN" Click="DeleteDataBTN" >DELETE ACCOUNT</Button>
 
     </Grid>
 </Page>

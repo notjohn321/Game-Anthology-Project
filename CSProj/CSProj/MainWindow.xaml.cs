@@ -43,7 +43,7 @@ namespace CSProj
             this.HamburgerMenuControl.Content = this.navigationServiceEx.Frame;
 
             //loads the first page, in this case, the login page.
-            this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/TestPage.xaml", UriKind.RelativeOrAbsolute));
+            this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute));
 
             
         }

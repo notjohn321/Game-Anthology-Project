@@ -275,7 +275,7 @@ namespace CSProj.Class_Library.Accounts
 
         }
 
-        public bool EditDetails(string UN, string PW)
+        public bool EditDetails(string UN, string PW, PlayerAccount currentAccount)
         {
             string AllowedCharsUN = "abcdefghijklmnopqrstuvwxyz1234567890-_ABCDEFGHIJKLMNOPQRSTUVWXYZ";
             string AllowedCharsPW = "abcdefghijklmnopqrstuvwxyz1234567890-_!@#$%^&*()ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -322,8 +322,30 @@ namespace CSProj.Class_Library.Accounts
 
             //---------------SAVING DETAILS-----------------
 
-            PlayerAccount currentAccount = AccountViaDetails(UN, PW);
+            //updated account
+            PlayerAccount newDetailsAccount = currentAccount;
 
+            List<PlayerAccount> accountList = JSONCommands.DeSerializePlayerAccounts();
+            List<PlayerAccount> newAccountsList = new List<PlayerAccount>();
+
+            //find where the current account is in the list of players, and replace it with the updated details
+
+            foreach(PlayerAccount account in accountList)
+            {
+                if (AccountsMatch(account, currentAccount))
+                {
+                    newDetailsAccount.Username = UN;
+                    newDetailsAccount.Password = PW;
+                    newAccountsList.Add(newDetailsAccount);
+                }
+                else
+                {
+                    newAccountsList.Add(account);
+                }
+            }
+
+            //save that updated list
+            JSONCommands.SerializePlayerAccounts(newAccountsList);
 
             return true;
         }
