@@ -23,6 +23,8 @@ namespace CSProj.Views
         public CheckersMenuPage()
         {
             InitializeComponent();
+            Piece1.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
+            Checker.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
         }
     }
 }
