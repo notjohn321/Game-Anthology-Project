@@ -8,11 +8,10 @@ using System.Windows;
 
 namespace CSProj.Class_Library.Game.UserControls
 {
-    /// <summary>
-    /// Interaction logic for CheckersPiece.xaml
-    /// </summary>
     public partial class CheckersPiece : GamePiece
     {
+
+        //attributes and constructor
         bool Highlighted { get; set; }
         bool Player1 { get; set; }
 
@@ -21,6 +20,7 @@ namespace CSProj.Class_Library.Game.UserControls
             InitializeComponent();
         }
 
+        //methods
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
             MessageBox.Show("Clicked Checker Piece!!!!!");

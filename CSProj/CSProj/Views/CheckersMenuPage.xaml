@@ -10,6 +10,7 @@
       Title="CheckersMenuPage">
 
     <Grid>
+        <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
             <ColumnDefinition/>
@@ -38,6 +39,11 @@
 
         <checkers:GamePiece x:Name="Piece1" Grid.Column="1" Grid.Row="1"></checkers:GamePiece>
         <checkers:CheckersPiece x:Name="Checker" Grid.Column="1" Grid.Row="2"/>
-
+        </Grid>
+        
+        <Grid>
+            <checkers:Grid x:Name="Gridssss"/>
+        </Grid>
     </Grid>
+
 </Page>

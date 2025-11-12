@@ -28,7 +28,7 @@ namespace CSProj.Class_Library.Game.UserControls
         private int GameType { get; set; }
 
         //array that stores whats in each position of the grid
-        private GamePiece[][] GridData { get; set; }
+        private object[,] GridData { get; set; }
 
         //bounds of the grid
         private int sizeX { get; set; }
@@ -39,9 +39,40 @@ namespace CSProj.Class_Library.Game.UserControls
             InitializeComponent();
         }
 
-        public void InitializeBoard()
+        public void InitializeBoard(int _sizeX, int _sizeY, int _GameType)
         {
+            //make the grid itself
+            sizeX = _sizeX;
+            sizeY = _sizeY;
+            GameType = _GameType;
 
+            for (int i = 0; i < _sizeX; i++)
+            {
+                var col = new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Star) };
+                Grid1.ColumnDefinitions.Add(col);
+            }
+            for (int i = 0; i < _sizeY; i++)
+            {
+                var col = new RowDefinition() { Height = new GridLength(1, GridUnitType.Star) };
+                Grid1.RowDefinitions.Add(col);
+            }
+
+            //game dependent initialization
+            switch (GameType)
+            {
+                case -1:
+                    GridData = new object[sizeY, sizeX];
+                    CheckersPiece checker = new CheckersPiece();
+                    GamePiece piece = new GamePiece();
+
+                    piece.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
+                    checker.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
+
+                    GridData[0, 2] = piece;
+                    GridData[1, 3] = checker;
+
+                    break;
+            }
         }
 
         public void RefreshBoard()
