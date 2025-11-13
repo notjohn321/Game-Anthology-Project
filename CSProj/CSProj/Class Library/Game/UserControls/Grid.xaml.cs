@@ -58,6 +58,7 @@ namespace CSProj.Class_Library.Game.UserControls
             }
 
             //game dependent initialization
+            //sets the GridData 
             switch (GameType)
             {
                 case -1:
@@ -77,7 +78,15 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void RefreshBoard()
         {
+            for(int i = 0; i < sizeX; i++)
+            {
+                for(int j = 0; j < sizeY; j++)
+                {
+                    CheckersPiece piece = new CheckersPiece();
 
+                    
+                }
+            }
         }
 
         public void HighlightValidMoves()

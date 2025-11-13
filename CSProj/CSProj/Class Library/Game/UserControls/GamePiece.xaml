@@ -7,6 +7,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="95" d:DesignWidth="95">
     <Grid>
+
         <Image x:Name="IconImage" Stretch="Uniform"/>
     </Grid>
 </UserControl>

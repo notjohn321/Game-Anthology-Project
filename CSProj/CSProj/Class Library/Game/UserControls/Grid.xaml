@@ -7,7 +7,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="400" d:DesignWidth="400">
     <Grid x:Name="Grid1" ShowGridLines="True">
-        <Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions x:Uid="apple">
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
