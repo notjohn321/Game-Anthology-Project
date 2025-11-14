@@ -16,9 +16,9 @@ using System.Windows.Shapes;
 namespace CSProj.Class_Library.Game.UserControls
 {
     /// <summary>
-    /// Interaction logic for Grid.xaml
+    /// Interaction logic for GameGrid.xaml
     /// </summary>
-    public partial class Grid : UserControl
+    public partial class GameGrid : UserControl
     {
         //game types:
         //-1 = test grid
@@ -34,7 +34,7 @@ namespace CSProj.Class_Library.Game.UserControls
         private int sizeX { get; set; }
         private int sizeY { get; set; }
 
-        public Grid()
+        public GameGrid()
         {
             InitializeComponent();
         }
@@ -72,19 +72,37 @@ namespace CSProj.Class_Library.Game.UserControls
                     GridData[0, 2] = piece;
                     GridData[1, 3] = checker;
 
+                    RefreshBoard();
+
                     break;
             }
         }
 
         public void RefreshBoard()
         {
-            for(int i = 0; i < sizeX; i++)
+            for (int i = 0; i < sizeX; i++)
             {
-                for(int j = 0; j < sizeY; j++)
+                for (int j = 0; j < sizeY; j++)
                 {
-                    CheckersPiece piece = new CheckersPiece();
+                    try
+                    {
+                        if (GridData[j, i].GetType() == typeof(CheckersPiece)) //if its a checkers piece
+                        {
+                            CheckersPiece piece = new CheckersPiece();
+                            Grid.SetColumn(piece, i);
+                            Grid.SetRow(piece, j);
+                        }
+                    }
+                    catch
+                    {
+
+                    }
 
                     
+
+                    
+
+
                 }
             }
         }

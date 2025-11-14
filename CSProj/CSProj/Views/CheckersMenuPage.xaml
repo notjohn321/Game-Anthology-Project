@@ -42,7 +42,7 @@
         </Grid>
         
         <Grid>
-            <checkers:Grid x:Name="Gridssss"/>
+            <checkers:GameGrid x:Name="Gridssss"/>
         </Grid>
     </Grid>
 
