@@ -24,13 +24,6 @@ namespace CSProj.Views
         {
             InitializeComponent();
 
-            //SCHOOL
-            Piece1.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
-            Checker.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
-            //HOME
-            //Piece1.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
-            //Checker.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
-
             Gridssss.InitializeBoard(4,4,-1);
         }
     }

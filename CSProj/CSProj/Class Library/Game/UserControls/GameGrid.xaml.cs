@@ -46,11 +46,13 @@ namespace CSProj.Class_Library.Game.UserControls
             sizeY = _sizeY;
             GameType = _GameType;
 
-            for (int i = 0; i < _sizeX; i++)
+            //makes all the columns in the grid depending on size
+            for (int i = 0; i < _sizeX; i++) 
             {
                 var col = new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Star) };
                 Grid1.ColumnDefinitions.Add(col);
             }
+            //makes all the rows in the grid depending on size
             for (int i = 0; i < _sizeY; i++)
             {
                 var col = new RowDefinition() { Height = new GridLength(1, GridUnitType.Star) };
@@ -62,16 +64,28 @@ namespace CSProj.Class_Library.Game.UserControls
             switch (GameType)
             {
                 case -1:
+                    //setup the array that holds data
                     GridData = new object[sizeY, sizeX];
+
+                    //initializes the pieces that will be placed
                     CheckersPiece checker = new CheckersPiece();
                     GamePiece piece = new GamePiece();
 
+                    //sets the images for the peices
                     piece.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
                     checker.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
 
+                    //puts the pieces in the data array
                     GridData[0, 2] = piece;
                     GridData[1, 3] = checker;
 
+                    GridData[1, 2] = piece;
+                    GridData[2, 3] = checker;
+
+                    GridData[2, 2] = piece;
+                    GridData[2, 1] = checker;
+
+                    //refreshes the UI to show the pieces.
                     RefreshBoard();
 
                     break;
@@ -80,15 +94,39 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void RefreshBoard()
         {
+            //go through each column
             for (int i = 0; i < sizeX; i++)
             {
+                //go through each row
                 for (int j = 0; j < sizeY; j++)
                 {
+
+                    //try catch so that it doest crash when the array is empty
                     try
                     {
-                        if (GridData[j, i].GetType() == typeof(CheckersPiece)) //if its a checkers piece
+                        //if its a checkers piece...
+                        //[Had to compare types as otherwise the comparison wouldnt work.]
+                        if (GridData[j, i].GetType() == typeof(CheckersPiece)) 
                         {
+                            //initialize a new piece of that type
                             CheckersPiece piece = new CheckersPiece();
+                            piece.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
+
+                            //add that piece into the correct rows and columns
+                            Grid1.Children.Add(piece);
+                            Grid.SetColumn(piece, i);
+                            Grid.SetRow(piece, j);
+
+                        }
+                        //else if it's a GamePiece
+                        else if (GridData[j,i].GetType() == typeof(GamePiece))
+                        {
+                            //initialize a new piece of that type
+                            GamePiece piece = new GamePiece();
+                            piece.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
+
+                            //add that piece into the correct rows and columns
+                            Grid1.Children.Add(piece);
                             Grid.SetColumn(piece, i);
                             Grid.SetRow(piece, j);
                         }

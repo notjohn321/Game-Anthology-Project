@@ -37,8 +37,6 @@
         <Button Grid.Row="2" FontSize="30">PLAY LOCAL</Button>
         <Button Grid.Row="3" FontSize="30">PLAY AI</Button>
 
-        <checkers:GamePiece x:Name="Piece1" Grid.Column="1" Grid.Row="1"></checkers:GamePiece>
-        <checkers:CheckersPiece x:Name="Checker" Grid.Column="1" Grid.Row="2"/>
         </Grid>
         
         <Grid>
