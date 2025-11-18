@@ -39,9 +39,6 @@
 
         </Grid>
         
-        <Grid>
-            <checkers:GameGrid x:Name="Gridssss"/>
-        </Grid>
     </Grid>
 
 </Page>

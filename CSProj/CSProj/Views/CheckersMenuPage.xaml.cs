@@ -24,7 +24,7 @@ namespace CSProj.Views
         {
             InitializeComponent();
 
-            Gridssss.InitializeBoard(4,4,-1);
+            
         }
     }
 }

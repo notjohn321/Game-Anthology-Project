@@ -22,7 +22,7 @@ namespace CSProj.ViewModels
                 Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.DiceOneSolid},
                 Label = "Checkers",
                 NavigationType = typeof(CheckersMenuPage),
-                NavigationDestination = new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute)
+                NavigationDestination = new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute)
             });
             this.OptionsMenu.Add(new MenuItem()
             {
