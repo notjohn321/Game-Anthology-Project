@@ -23,7 +23,7 @@ namespace CSProj.Views
         {
             InitializeComponent();
 
-            Gridsss.InitializeBoard(8, 8, -1);
+            Gridsss.InitializeBoardAsync(8, 8, 0);
         }
     }
 }

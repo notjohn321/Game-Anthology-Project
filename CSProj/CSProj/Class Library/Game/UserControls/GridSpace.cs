@@ -14,6 +14,8 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes and constructor
         bool Highlighted { get; set; }
 
+        public bool White { get; set; }
+
         public GridSpace()
         {
             InitializeComponent();

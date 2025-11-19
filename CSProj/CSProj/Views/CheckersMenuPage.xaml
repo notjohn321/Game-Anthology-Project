@@ -34,7 +34,7 @@
         <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Center">2222]</Label>
         <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Bottom">2222]</Label>
 
-        <Button Grid.Row="2" FontSize="30">PLAY LOCAL</Button>
+        <Button Grid.Row="2" FontSize="30" Click="PlayLocalBTN">PLAY LOCAL</Button>
         <Button Grid.Row="3" FontSize="30">PLAY AI</Button>
 
         </Grid>

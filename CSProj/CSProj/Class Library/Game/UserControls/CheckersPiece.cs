@@ -12,8 +12,8 @@ namespace CSProj.Class_Library.Game.UserControls
     {
 
         //attributes and constructor
-        bool Highlighted { get; set; }
-        bool Player1 { get; set; }
+        public bool Highlighted { get; set; }
+        public bool Player1 { get; set; }
 
         public CheckersPiece()
         {

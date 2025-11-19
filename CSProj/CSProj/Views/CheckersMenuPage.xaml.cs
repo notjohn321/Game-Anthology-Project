@@ -1,4 +1,6 @@
-﻿using System;
+﻿using CSProj.Navigation;
+using CSProj.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,11 +22,20 @@ namespace CSProj.Views
     /// </summary>
     public partial class CheckersMenuPage : Page
     {
+        public MainWindow main = (MainWindow)Application.Current.MainWindow;
+
         public CheckersMenuPage()
         {
             InitializeComponent();
 
-            
         }
+
+        //go to CheckersPage
+        public void PlayLocalBTN(object sender, RoutedEventArgs e)
+        {
+
+            main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
+        }
+
     }
 }

@@ -12,7 +12,7 @@ namespace CSProj
 {
     public partial class MainWindow : MetroWindow
     {
-        private readonly Navigation.NavigationServiceEx navigationServiceEx;
+        public readonly Navigation.NavigationServiceEx navigationServiceEx;
 
         public bool LoggedIn = false;
         public bool CreatedAccount = false;
