@@ -137,7 +137,8 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //initialize a new piece of that type
                             CheckersPiece piece = (CheckersPiece)GridData[j, i];
-
+                            piece.setPosition(new int[2] {i,j});   //given as X,Y
+                            piece.currentGrid = this;
 
                             //add that piece into the correct rows and columns
                             Grid1.Children.Add(piece);
@@ -151,7 +152,6 @@ namespace CSProj.Class_Library.Game.UserControls
                             //initialize a new piece of that type
                             GamePiece piece = (GamePiece)GridData[j, i];
 
-
                             //add that piece into the correct rows and columns
                             Grid1.Children.Add(piece);
                             Grid.SetColumn(piece, i);
@@ -161,6 +161,8 @@ namespace CSProj.Class_Library.Game.UserControls
                         else if (GridData[j,i].GetType() == typeof(GridSpace))
                         {
                             GridSpace piece = (GridSpace)GridData[j,i];
+                            piece.setPosition(new int[2] { i, j });   //given as X,Y
+                            piece.currentGrid = this;
 
                             Grid1.Children.Add(piece);
                             Grid.SetColumn(piece, i);

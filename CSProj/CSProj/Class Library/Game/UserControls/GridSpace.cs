@@ -16,6 +16,8 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public bool White { get; set; }
 
+        public GameGrid currentGrid {  get; set; }
+
         public GridSpace(string path, bool _White, bool _Highlighted)
         {
             InitializeComponent();

@@ -22,7 +22,9 @@ namespace CSProj.Class_Library.Game.UserControls
     {
         // attributes
         // image/icon handled in GamePiece.xaml
-        private int[][] Position { get; set; }
+
+        //POSITION IS SET IN x-y COORDINATES
+        private int[] Position { get; set; }
 
         //constructors and get / set commands
         public GamePiece() 
@@ -37,12 +39,12 @@ namespace CSProj.Class_Library.Game.UserControls
             MessageBox.Show("Clicked ! ! ! !");
         }
 
-        public int[][] getPosition()
+        public int[] getPosition()
         {
             return Position;
         }
 
-        public void setPosition(int[][] newPos)
+        public void setPosition(int[] newPos)
         {
             Position = newPos;
         }
