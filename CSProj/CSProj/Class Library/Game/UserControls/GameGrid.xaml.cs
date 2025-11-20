@@ -39,6 +39,10 @@ namespace CSProj.Class_Library.Game.UserControls
             InitializeComponent();
         }
 
+        public object[,] returnGridData()
+        {
+            return GridData;
+        }
         public async Task InitializeBoardAsync(int _sizeX, int _sizeY, int _GameType)
         {
             //make the grid itself
@@ -60,54 +64,15 @@ namespace CSProj.Class_Library.Game.UserControls
             }
 
 
-            //initializes the pieces that will be placed
-            CheckersPiece checkerP1 = new CheckersPiece();
-            CheckersPiece checkerP2 = new CheckersPiece();
-
-            GamePiece piece = new GamePiece();
-            GridSpace whiteSpace = new GridSpace();
-            GridSpace blackSpace = new GridSpace();
-
             //setup the array that holds data
             GridData = new object[sizeY, sizeX];
-
-
-            //sets the images for the pieces
-
-            //SCHOOL
-            //piece.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
-            //checker.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
-
-            //HOME
-            piece.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
-
-            checkerP1.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
-            checkerP1.Player1 = true;
-
-            checkerP1.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
-            checkerP2.Player1 = false;
-
-            whiteSpace.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\GridWhite.png");
-            whiteSpace.White = true;
-
-            blackSpace.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\GridBlack.png");
-            blackSpace.White = false;
 
             //game dependent initialization
             //sets the GridData 
             switch (GameType)
             {
-                case -1:
+                case -1: //TEST SCREEN
 
-                    //puts the pieces in the data array
-                    GridData[0, 2] = piece;
-                    GridData[1, 3] = checkerP1;
-
-                    GridData[1, 2] = piece;
-                    GridData[2, 3] = checkerP2;
-
-                    GridData[2, 2] = piece;
-                    GridData[2, 1] = checkerP1;
                     break;
                 case 0: //CHECKERS
                     for (int i = 0; i < sizeY; i++)
@@ -115,27 +80,32 @@ namespace CSProj.Class_Library.Game.UserControls
                         for(int j = 0; j < sizeX; j++)
                         {
                             //alternates the squares that are coloured or not.
-                            bool isBlack = (i + j) % 2 == 1;
+                            bool isWhite = (i + j) % 2 == 1;
 
                             //puts the correct objects in gridData
-                            if (isBlack) //is a black square
+                            //These are made as new instances of the class so that they can then be referenced and put into the grid as a UI element.
+                            if (isWhite) //is a black square
                             {
                                 if(i < 3) //top rows are player 2
                                 {
-                                    GridData[i, j] = checkerP2;
+                                    //player 2 piece
+                                    GridData[i, j] = new CheckersPiece("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png", false, false);
                                 }
                                 else if(i > 4) //bottom rows are player 1
                                 {
-                                    GridData[i,j] = checkerP1;
+                                    //player 1 piece
+                                    GridData[i,j] = new CheckersPiece("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png", true, false);
                                 }
                                 else
                                 {
-                                    GridData[i, j] = blackSpace;
+                                    //white space
+                                    GridData[i, j] = new GridSpace("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\GridWhite.png",false,false);
                                 }
                             }
                             else
                             {
-                                GridData[i,j] = whiteSpace;
+                                //black space
+                                GridData[i,j] = new GridSpace("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\GridBlack.png", false, false); ;
                             }
                             
 
@@ -158,7 +128,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 for (int j = 0; j < sizeY; j++)
                 {
 
-                    //try catch so that it doest crash when the array is empty
+                    //try catch so that it doest crash if the array is empty
                     try
                     {
                         //if its a checkers piece...
@@ -166,13 +136,8 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (GridData[j, i].GetType() == typeof(CheckersPiece)) 
                         {
                             //initialize a new piece of that type
-                            CheckersPiece piece = new CheckersPiece();
+                            CheckersPiece piece = (CheckersPiece)GridData[j, i];
 
-                            //SCHOOL
-                            //piece.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
-
-                            //HOME
-                            piece.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png");
 
                             //add that piece into the correct rows and columns
                             Grid1.Children.Add(piece);
@@ -184,13 +149,8 @@ namespace CSProj.Class_Library.Game.UserControls
                         else if (GridData[j,i].GetType() == typeof(GamePiece))
                         {
                             //initialize a new piece of that type
-                            GamePiece piece = new GamePiece();
+                            GamePiece piece = (GamePiece)GridData[j, i];
 
-                            //SCHOOL
-                            //piece.setIcon("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
-
-                            //HOME
-                            piece.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\iconTest.png");
 
                             //add that piece into the correct rows and columns
                             Grid1.Children.Add(piece);
@@ -201,14 +161,6 @@ namespace CSProj.Class_Library.Game.UserControls
                         else if (GridData[j,i].GetType() == typeof(GridSpace))
                         {
                             GridSpace piece = (GridSpace)GridData[j,i];
-                            if (piece.White)
-                            {
-                                piece.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\GridWhite.png");
-                            }
-                            else
-                            {
-                                piece.setIcon("C:\\Users\\lubis\\Documents\\GitHub\\CSProject\\CSProj\\CSProj\\Images\\GridBlack.png");
-                            }
 
                             Grid1.Children.Add(piece);
                             Grid.SetColumn(piece, i);

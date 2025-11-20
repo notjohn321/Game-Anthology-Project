@@ -16,10 +16,14 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public bool White { get; set; }
 
-        public GridSpace()
+        public GridSpace(string path, bool _White, bool _Highlighted)
         {
             InitializeComponent();
+            setIcon(path);
+            White = _White;
+            Highlighted = _Highlighted;
         }
+
 
         //methods
 
