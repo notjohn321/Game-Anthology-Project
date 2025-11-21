@@ -88,6 +88,10 @@ namespace CSProj
         {
             AccountCreateGrid.Visibility= Visibility.Visible;
             LoginScreenGrid.Visibility= Visibility.Hidden;
+
+            //clears input when swapping pages.
+            UsernameTB.Text = string.Empty;
+            PasswordTB.Password = string.Empty;
         }
 
         //hides account grid and shows login grid
@@ -95,25 +99,29 @@ namespace CSProj
         {
             AccountCreateGrid.Visibility = Visibility.Hidden;
             LoginScreenGrid.Visibility = Visibility.Visible;
+
+            //clears input when swapping pages.
+            CreatedUsernameTB.Text = string.Empty;
+            CreatedPasswordTB.Password = string.Empty;
         }
 
         //login button logic
         private void LogInButton(object sender, RoutedEventArgs e)
         {
             //logged in value from whether it logged in correctly or not.
-            LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Text, ref _PlayerAccount, ref _PlayerStats);
+            LoggedIn = AccountCommands.Login(UsernameTB.Text, PasswordTB.Password, ref _PlayerAccount, ref _PlayerStats);
 
             if (LoggedIn)
             {
+                //clear all input fields
+                CreatedUsernameTB.Text = string.Empty;
+                CreatedPasswordTB.Password = string.Empty;
+                UsernameTB.Text = string.Empty;
+                PasswordTB.Password = string.Empty;
+
                 //turns off login grid and instead turns on hamburger grid.
                 this.LoginScreenGrid.Visibility = Visibility.Hidden;
                 this.Hamburger.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                //if failed login, clear input fields
-                UsernameTB.Text = "";
-                PasswordTB.Text = "";
             }
 
         }
@@ -121,25 +129,27 @@ namespace CSProj
         //create account button logic
         private void CreateAccount(object sender, RoutedEventArgs e)
         {
-            CreatedAccount = AccountCommands.CreateAccount(CreatedUsernameTB.Text, CreatedPasswordTB.Text);
+            CreatedAccount = AccountCommands.CreateAccount(CreatedUsernameTB.Text, CreatedPasswordTB.Password);
 
             if (CreatedAccount)
             {
                 //must come before the grids get turned off otherwise the values would be wrong.
-                AccountCommands.Login(CreatedUsernameTB.Text, CreatedPasswordTB.Text, ref _PlayerAccount, ref _PlayerStats);
+                AccountCommands.Login(CreatedUsernameTB.Text, CreatedPasswordTB.Password, ref _PlayerAccount, ref _PlayerStats);
+
+                //clear all input fields
+                CreatedUsernameTB.Text = string.Empty;
+                CreatedPasswordTB.Password = string.Empty;
+                UsernameTB.Text = string.Empty;
+                PasswordTB.Password = string.Empty;
 
                 //turns off create account grid and instead turns on hamburger grid.
                 this.AccountCreateGrid.Visibility = Visibility.Hidden;
                 this.Hamburger.Visibility = Visibility.Visible;
 
                 
+                
             }
-            else
-            {
-                //if failed creation, clear input fields
-                CreatedUsernameTB.Text = "";
-                CreatedPasswordTB.Text = "";
-            }
+
         
         }
 

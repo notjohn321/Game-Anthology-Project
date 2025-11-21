@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace CSProj.Class_Library.Game.UserControls
+{
+    /// <summary>
+    /// Interaction logic for GameController.xaml
+    /// </summary>
+    public partial class GameController : UserControl
+    {
+        //attributes
+        private bool player1Turn { get; set; }
+
+        //constructors and methods
+        public GameController()
+        {
+            InitializeComponent();
+            player1Turn = true;
+        }
+
+        public bool ReturnIfPlayer1Turn()
+        {
+            return player1Turn;
+        }
+
+        public void TurnTaken()
+        {
+            player1Turn = !player1Turn;
+        }
+
+    }
+}

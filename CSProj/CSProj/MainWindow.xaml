@@ -8,6 +8,7 @@
                       xmlns:navigation="clr-namespace:CSProj.Navigation"
                       xmlns:local="clr-namespace:CSProj"
                       mc:Ignorable="d"
+                      xmlns:game="clr-namespace:CSProj.Class_Library.Game.UserControls"
                       Title="MainWindow" Height="475" Width="790">
 
 
@@ -87,8 +88,8 @@
                      x:Name="UsernameTB"></TextBox>
 
             <TextBlock Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Password</TextBlock>
-            <TextBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
-                     x:Name="PasswordTB"></TextBox>
+            <PasswordBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256" PasswordChar="*"
+                     x:Name="PasswordTB"></PasswordBox>
 
             <Button x:Name="SubmitButton" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Height="47" Width="133" Click="LogInButton">SUBMIT</Button>
 
@@ -115,12 +116,21 @@
 
             <TextBlock Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30"> CREATE ACCOUNT</TextBlock>
             <TextBlock Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Username</TextBlock>
+
+            <TextBlock Grid.Column="2" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="14" FontWeight="Bold">Username Requires:</TextBlock>
+            <TextBlock Grid.Column="2" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14">* No Special Characters</TextBlock>
+            <TextBlock Grid.Column="2" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="14">* Between 4 and 15 characters.</TextBlock>
+
+            <TextBlock Grid.Column="2" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="14" FontWeight="Bold">Password Requires:</TextBlock>
+            <TextBlock Grid.Column="2" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14">* No Spaces</TextBlock>
+            <TextBlock Grid.Column="2" Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Center" FontSize="14">* Between 1 and 20 characters.</TextBlock>
+
             <TextBox Grid.Column="1" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
          x:Name="CreatedUsernameTB"></TextBox>
 
             <TextBlock Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" FontSize="20" Margin="10">Password</TextBlock>
-            <TextBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256"
-         x:Name="CreatedPasswordTB"></TextBox>
+            <PasswordBox Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,47,0,0" Grid.RowSpan="2" Width="256" PasswordChar="*"
+         x:Name="CreatedPasswordTB"></PasswordBox>
 
             <Button x:Name="CreateAccountBTN" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Height="47" Width="133" Click="CreateAccount">SUBMIT</Button>
 
@@ -139,6 +149,8 @@
                 OptionsItemTemplate="{StaticResource MenuItemTemplate}"
                 OptionsItemsSource="{Binding OptionsMenu}" 
                 Visibility="Visible"/>
+
+            <game:GameController x:Name="gameController"></game:GameController>
         </Grid>
 
 

@@ -51,7 +51,9 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void setIcon(string imagePath)
         {
-            IconImage.Source = new BitmapImage(new Uri(imagePath, UriKind.RelativeOrAbsolute));
+            string fullPath = System.IO.Path.GetFullPath(imagePath);
+
+            IconImage.Source = new BitmapImage(new Uri(fullPath, UriKind.Absolute));
         }
     }
 }

@@ -23,6 +23,7 @@
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="2">Pieces P1</Label>
 
         <checkers:GameGrid Grid.Row="1" Grid.Column="1" x:Name="Gridsss"></checkers:GameGrid>
+
     </Grid>
     
     

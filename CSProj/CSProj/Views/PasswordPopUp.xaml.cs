@@ -93,7 +93,7 @@ namespace CSProj.Views
 
         private void editDetailsBTN(object sender, RoutedEventArgs e)
         {
-            if (accountCommands.EditDetails(EditUsernameTB.Text,EditPasswordTB.Text, currentAccount))
+            if (accountCommands.EditDetails(EditUsernameTB.Text,EditPasswordTB.Password, currentAccount))
             {
                 this.Close();
             }
@@ -104,7 +104,7 @@ namespace CSProj.Views
             /*if the current account matches the account returned by the details given by the user,
             *then the details must be correct to the account the user is currently in, and therefore
             *they have validated correctly. */
-            if (accountCommands.AccountsMatch(currentAccount, accountCommands.AccountViaDetails(usernameTB.Text, passwordTB.Text)))
+            if (accountCommands.AccountsMatch(currentAccount, accountCommands.AccountViaDetails(usernameTB.Text, passwordTB.Password)))
             {
                 MessageBox.Show("Success");
                 return true;

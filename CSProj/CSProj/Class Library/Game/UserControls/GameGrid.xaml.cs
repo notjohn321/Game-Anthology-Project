@@ -89,23 +89,23 @@ namespace CSProj.Class_Library.Game.UserControls
                                 if(i < 3) //top rows are player 2
                                 {
                                     //player 2 piece
-                                    GridData[i, j] = new CheckersPiece("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png", false, false);
+                                    GridData[i, j] = new CheckersPiece("Images/iconTest2.png", false, false);
                                 }
                                 else if(i > 4) //bottom rows are player 1
                                 {
                                     //player 1 piece
-                                    GridData[i,j] = new CheckersPiece("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\iconTest2.png", true, false);
+                                    GridData[i,j] = new CheckersPiece("Images/iconTest2.png", true, false);
                                 }
                                 else
                                 {
                                     //white space
-                                    GridData[i, j] = new GridSpace("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\GridWhite.png",false,false);
+                                    GridData[i, j] = new GridSpace("Images/GridWhite.png", false,false);
                                 }
                             }
                             else
                             {
                                 //black space
-                                GridData[i,j] = new GridSpace("H:\\19NLub-gtihub\\CSProject\\CSProj\\CSProj\\Images\\GridBlack.png", false, false); ;
+                                GridData[i,j] = new GridSpace("Images/GridBlack.png", false, false); ;
                             }
                             
 

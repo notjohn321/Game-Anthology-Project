@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows;
+using CSProj.Views;
 
 namespace CSProj.Class_Library.Game.UserControls
 {
@@ -20,7 +21,8 @@ namespace CSProj.Class_Library.Game.UserControls
         private object[,] gridData { get; set; }
         
         private List<GridSpace> validMoves = new List<GridSpace>();
-        
+
+        private MainWindow main = (MainWindow)Application.Current.MainWindow;        
         
         public CheckersPiece(string path, bool _Player1,bool _Highlighted)
         {
@@ -36,7 +38,19 @@ namespace CSProj.Class_Library.Game.UserControls
         {
             MessageBox.Show("Clicked Checker Piece!!!!!");
 
-            FindValidMoves(0,getPosition());
+            //if the players turn in gameController and this pieces player is the same, then they are the same, and should be allowed to be moved.
+            if(main.gameController.ReturnIfPlayer1Turn() == Player1)
+            {
+                FindValidMoves(0, getPosition());
+            }
+            else
+            {
+                MessageBox.Show("NOT your piece.");
+            }
+
+
+            main.gameController.TurnTaken();
+            
 
             //testing
             foreach(GridSpace space in validMoves)
@@ -45,6 +59,8 @@ namespace CSProj.Class_Library.Game.UserControls
                 spacePos = space.getPosition();
                 MessageBox.Show(spacePos[0].ToString() + " " + spacePos[1].ToString());
             }
+
+            validMoves.Clear();
         }
 
         //finds the valid grid spaces

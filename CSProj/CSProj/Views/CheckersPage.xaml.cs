@@ -24,6 +24,8 @@ namespace CSProj.Views
             InitializeComponent();
 
             Gridsss.InitializeBoardAsync(8, 8, 0);
+
+            
         }
     }
 }
