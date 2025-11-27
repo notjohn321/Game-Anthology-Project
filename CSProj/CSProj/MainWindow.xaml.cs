@@ -204,6 +204,8 @@ namespace CSProj
             //set current account to empty
             _PlayerAccount = new PlayerAccount(0, "null", "null");
 
+            navigationServiceEx.Navigate(new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute));
+
         }
 
         #endregion

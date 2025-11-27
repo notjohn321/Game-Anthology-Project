@@ -15,6 +15,7 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes and constructor
         public bool Highlighted { get; set; }
         public bool Player1 { get; set; }
+        public bool Promoted { get; set; }
 
         //movement logic
         public GameGrid currentGrid { get; set; }
@@ -48,8 +49,6 @@ namespace CSProj.Class_Library.Game.UserControls
                 MessageBox.Show("NOT your piece.");
             }
 
-
-            main.gameController.TurnTaken();
             
 
             //testing
@@ -60,78 +59,153 @@ namespace CSProj.Class_Library.Game.UserControls
                 MessageBox.Show(spacePos[0].ToString() + " " + spacePos[1].ToString());
             }
 
+            //testing ends
+
+            main.gameController.setValidMoves(validMoves);
+            
+            //ill need to move this if someone is unclicking a piece, otherwise I cant have it clear because then how will it know what move can be made.
             validMoves.Clear();
         }
 
         //finds the valid grid spaces
         public void FindValidMoves(int depth, int[] pos)
         {
-
             //get current grid data
             gridData = currentGrid.returnGridData();
 
-            //is Top Left occupied? [if statement runs if No] [first checks if pos values are within bounds
-            if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]-1 < 0 || pos[0]-1 > 7))
+            if ((!Player1 && Promoted) || Player1) // Player 2 Promoted OR player 1, check upwards
             {
-                if (gridData[pos[1]-1, pos[0]-1].GetType() != typeof(CheckersPiece))
+                //is Top Left occupied? [if statement runs if No] [first checks if pos values are within bounds
+                if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]-1 < 0 || pos[0]-1 > 7))
                 {
-                    if (depth == 0)
+                    if (gridData[pos[1]-1, pos[0]-1].GetType() != typeof(CheckersPiece))
                     {
-                        validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]-1]);
-                    }
-                }
-                //is Top Left of that occupied? [if statement runs if No] [checks if pos values are within bounds]
-                else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]-2 < 0 || pos[0]-2 > 7) && (gridData[pos[1] - 2, pos[0]-2].GetType() != typeof(CheckersPiece)) )
-                {
-                    //if its not your piece then add to valid moves
-                    if (((CheckersPiece)gridData[pos[1]-1, pos[0]-1]).Player1 != this.Player1)
-                    {
-                        validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]-2]);
-
-
-
-                        //make sure new position isnt out of bounds
-                        if (!(pos[0]-2 < 0 || pos[0]-2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
+                        if (depth == 0)
                         {
-                            depth+=1;
-                            //start again from the last position checked
-                            FindValidMoves(depth, new int[2] { pos[0]-2, pos[1]-2 });
+                            validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]-1]);
+                        }
+                    }
+                    //is Top Left of that occupied? [if statement runs if No] [checks if pos values are within bounds]
+                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]-2 < 0 || pos[0]-2 > 7) && (gridData[pos[1] - 2, pos[0]-2].GetType() != typeof(CheckersPiece)))
+                    {
+                        //if its not your piece then add to valid moves
+                        if (((CheckersPiece)gridData[pos[1]-1, pos[0]-1]).Player1 != this.Player1)
+                        {
+                            validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]-2]);
+
+
+
+                            //make sure new position isnt out of bounds
+                            if (!(pos[0]-2 < 0 || pos[0]-2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
+                            {
+                                depth+=1;
+                                //start again from the last position checked
+                                FindValidMoves(depth, new int[2] { pos[0]-2, pos[1]-2 });
+                            }
+
                         }
 
                     }
-
                 }
-            }
 
-            if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]+1 < 0 || pos[0]+1 > 7))
-            {
-                //is Top Right occupied?
-                if (gridData[pos[1]-1, pos[0]+1].GetType() != typeof(CheckersPiece))
+                if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]+1 < 0 || pos[0]+1 > 7))
                 {
-                    if (depth==0)
+                    //is Top Right occupied?
+                    if (gridData[pos[1]-1, pos[0]+1].GetType() != typeof(CheckersPiece))
                     {
-                        validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]+1]);
-                    }
-                }
-                //is Top Right of that occupied?
-                else if ( !(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]+2 < 0 || pos[0]+2 > 7) && gridData[pos[1]-2, pos[0]+2].GetType() != typeof(CheckersPiece))
-                {
-                    //if its not your piece then add to valid moves
-                    if (((CheckersPiece)gridData[pos[1]-1, pos[0]+1]).Player1 != this.Player1)
-                    {
-                        validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]+2]);
-
-                        if (!(pos[0]+2 < 0 || pos[0]+2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
+                        if (depth==0)
                         {
-                            depth+=1;
-                            //start again from the last position checked
-                            FindValidMoves(depth, new int[2] { pos[0]+2, pos[1]-2 });
+                            validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]+1]);
+                        }
+                    }
+                    //is Top Right of that occupied?
+                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]+2 < 0 || pos[0]+2 > 7) && gridData[pos[1]-2, pos[0]+2].GetType() != typeof(CheckersPiece))
+                    {
+                        //if its not your piece then add to valid moves
+                        if (((CheckersPiece)gridData[pos[1]-1, pos[0]+1]).Player1 != this.Player1)
+                        {
+                            validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]+2]);
+
+                            if (!(pos[0]+2 < 0 || pos[0]+2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
+                            {
+                                depth+=1;
+                                //start again from the last position checked
+                                FindValidMoves(depth, new int[2] { pos[0]+2, pos[1]-2 });
+                            }
+
                         }
 
                     }
-
                 }
             }
+            else if((Player1 && Promoted) || !Player1) //Player 1 Promoted OR player 2, check downwards
+            {
+                //is Bottom Left occupied? [if statement runs if No] [first checks if pos values are within bounds]
+                if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]-1 < 0 || pos[0]-1 > 7))
+                {
+                    if (gridData[pos[1]+1, pos[0]-1].GetType() != typeof(CheckersPiece))
+                    {
+                        if (depth == 0)
+                        {
+                            validMoves.Add((GridSpace)gridData[pos[1]+1, pos[0]-1]);
+                        }
+                    }
+                    //is Top Left of that occupied? [if statement runs if No] [checks if pos values are within bounds]
+                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]-2 < 0 || pos[0]-2 > 7) && (gridData[pos[1] - 2, pos[0]-2].GetType() != typeof(CheckersPiece)))
+                    {
+                        //if its not your piece then add to valid moves
+                        if (((CheckersPiece)gridData[pos[1]+1, pos[0]-1]).Player1 != this.Player1)
+                        {
+                            validMoves.Add((GridSpace)gridData[pos[1]+2, pos[0]-2]);
+
+
+
+                            //make sure new position isnt out of bounds
+                            if (!(pos[0]-2 < 0 || pos[0]-2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
+                            {
+                                depth+=1;
+                                //start again from the last position checked
+                                FindValidMoves(depth, new int[2] { pos[0]-2, pos[1]+2 });
+                            }
+
+                        }
+
+                    }
+                }
+
+                if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]+1 < 0 || pos[0]+1 > 7))
+                {
+                    //is Top Right occupied?
+                    if (gridData[pos[1] + 1, pos[0]+1].GetType() != typeof(CheckersPiece))
+                    {
+                        if (depth==0)
+                        {
+                            validMoves.Add((GridSpace)gridData[pos[1] + 1, pos[0]+1]);
+                        }
+                    }
+                    //is Top Right of that occupied?
+                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]+2 < 0 || pos[0]+2 > 7) && gridData[pos[1] + 2, pos[0]+2].GetType() != typeof(CheckersPiece))
+                    {
+                        //if its not your piece then add to valid moves
+                        if (((CheckersPiece)gridData[pos[1] + 1, pos[0]+1]).Player1 != this.Player1)
+                        {
+                            validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0]+2]);
+
+                            if (!(pos[0]+2 < 0 || pos[0]+2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
+                            {
+                                depth+=1;
+                                //start again from the last position checked
+                                FindValidMoves(depth, new int[2] { pos[0]+2, pos[1] + 2 });
+                            }
+
+                        }
+
+                    }
+                }
+            }
+
+
+            
                 
 
         }

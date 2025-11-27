@@ -225,11 +225,6 @@ namespace CSProj.Class_Library.Accounts
             return true;
         }
 
-        public void SwapAccount()
-        {
-
-        }
-
         public void DeleteAccount(PlayerAccount currentAccount)
         {
             //total list of players
