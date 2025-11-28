@@ -16,6 +16,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public bool Highlighted { get; set; }
         public bool Player1 { get; set; }
         public bool Promoted { get; set; }
+        public bool Selected { get; set; } = false;
 
         //movement logic
         public GameGrid currentGrid { get; set; }
@@ -39,32 +40,41 @@ namespace CSProj.Class_Library.Game.UserControls
         {
             MessageBox.Show("Clicked Checker Piece!!!!!");
 
-            //if the players turn in gameController and this pieces player is the same, then they are the same, and should be allowed to be moved.
-            if(main.gameController.ReturnIfPlayer1Turn() == Player1)
+            if (!Selected)
             {
-                FindValidMoves(0, getPosition());
+                //if the players turn in gameController and this pieces player is the same, then they are the same, and should be allowed to be moved.
+                if (main.gameController.ReturnIfPlayer1Turn() == Player1)
+                {
+                    FindValidMoves(0, getPosition());
+                }
+                else
+                {
+                    MessageBox.Show("NOT your piece.");
+                }
+                main.gameController.setSelectedCheckersPiece(this);
             }
             else
             {
-                MessageBox.Show("NOT your piece.");
+                validMoves.Clear();
+                main.gameController.setSelectedCheckersPiece(null);
             }
 
-            
+            main.gameController.setValidMoves(validMoves);
+            Selected = !Selected;
+
+
+
 
             //testing
-            foreach(GridSpace space in validMoves)
-            {
-                int[] spacePos = new int[2];
-                spacePos = space.getPosition();
-                MessageBox.Show(spacePos[0].ToString() + " " + spacePos[1].ToString());
-            }
+            //foreach(GridSpace space in validMoves)
+            //{
+            //    int[] spacePos = new int[2];
+            //    spacePos = space.getPosition();
+            //    MessageBox.Show(spacePos[0].ToString() + " " + spacePos[1].ToString());
+            //}
 
             //testing ends
 
-            main.gameController.setValidMoves(validMoves);
-            
-            //ill need to move this if someone is unclicking a piece, otherwise I cant have it clear because then how will it know what move can be made.
-            validMoves.Clear();
         }
 
         //finds the valid grid spaces
