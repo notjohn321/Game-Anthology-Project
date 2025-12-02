@@ -43,6 +43,11 @@ namespace CSProj.Class_Library.Game.UserControls
         {
             return GridData;
         }
+
+        public void setGridData(object[,] _gridData)
+        {
+            GridData = _gridData;
+        }
         public async Task InitializeBoardAsync(int _sizeX, int _sizeY, int _GameType)
         {
             //make the grid itself
@@ -121,6 +126,9 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public async Task RefreshBoard()
         {
+            //ensure board is cleared
+            Grid1.Children.Clear();
+
             //go through each column
             for (int i = 0; i < sizeX; i++)
             {

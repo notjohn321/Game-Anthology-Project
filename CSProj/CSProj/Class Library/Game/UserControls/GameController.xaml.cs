@@ -22,7 +22,7 @@ namespace CSProj.Class_Library.Game.UserControls
     {
         //attributes
         private bool player1Turn { get; set; }
-
+        public GameGrid currentGrid { get; set; }
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
         private List<GridSpace> validMoves { get; set; }
