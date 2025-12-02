@@ -16,7 +16,7 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes and constructor
         public bool Highlighted { get; set; }
         public bool Player1 { get; set; }
-        public bool Promoted { get; set; }
+        public bool Promoted { get; set; } = false;
         public bool Selected { get; set; } = false;
 
         //movement logic
@@ -86,7 +86,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
             if ((!Player1 && Promoted) || Player1) // Player 2 Promoted OR player 1, check upwards
             {
-                //is Top Left occupied? [if statement runs if No] [first checks if pos values are within bounds
+                //is Top Left occupied? [if statement runs if No] [first checks if pos values are within bounds]
                 if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]-1 < 0 || pos[0]-1 > 7))
                 {
                     if (gridData[pos[1]-1, pos[0]-1].GetType() != typeof(CheckersPiece))
@@ -104,17 +104,6 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (((CheckersPiece)gridData[pos[1]-1, pos[0]-1]).Player1 != this.Player1)
                         {
                             validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]-2]);
-
-                            //add whatever pieces can be taken away by this move, this will use Midpoint Method due to it being depth 1.
-                            validMoves.Last<GridSpace>().piecesToTakeAway.Add((CheckersPiece)gridData[pos[1]-1, pos[0]-1]);
-
-                            //make sure new position isnt out of bounds
-                            if (!(pos[0]-2 < 0 || pos[0]-2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
-                            {
-                                depth+=1;
-                                //start again from the last position checked
-                                FindValidMoves(depth, new int[2] { pos[0]-2, pos[1]-2 });
-                            }
 
                         }
 
@@ -139,16 +128,6 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]+2]);
 
-                            //add whatever pieces can be taken away by this move, this will use Midpoint Method due to it being depth 1.
-                            validMoves.Last<GridSpace>().piecesToTakeAway.Add((CheckersPiece)gridData[pos[1]-1, pos[0]+1]);
-
-                            if (!(pos[0]+2 < 0 || pos[0]+2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
-                            {
-                                depth+=1;
-                                //start again from the last position checked
-                                FindValidMoves(depth, new int[2] { pos[0]+2, pos[1]-2 });
-                            }
-
                         }
 
                     }
@@ -167,23 +146,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         }
                     }
                     //is Top Left of that occupied? [if statement runs if No] [checks if pos values are within bounds]
-                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]-2 < 0 || pos[0]-2 > 7) && (gridData[pos[1] - 2, pos[0]-2].GetType() != typeof(CheckersPiece)))
+                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]-2 < 0 || pos[0]-2 > 7) && (gridData[pos[1] + 2, pos[0]-2].GetType() != typeof(CheckersPiece)))
                     {
                         //if its not your piece then add to valid moves
                         if (((CheckersPiece)gridData[pos[1]+1, pos[0]-1]).Player1 != this.Player1)
                         {
-                            validMoves.Add((GridSpace)gridData[pos[1]+2, pos[0]-2]);
-
-                            //add whatever pieces can be taken away by this move, this will use Midpoint Method due to it being depth 1.
-                            validMoves.Last<GridSpace>().piecesToTakeAway.Add((CheckersPiece)gridData[pos[1]+1, pos[0]-1]);
-
-                            //make sure new position isnt out of bounds
-                            if (!(pos[0]-2 < 0 || pos[0]-2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
-                            {
-                                depth+=1;
-                                //start again from the last position checked
-                                FindValidMoves(depth, new int[2] { pos[0]-2, pos[1]+2 });
-                            }
+                            validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0] - 2]);
 
                         }
 
@@ -208,16 +176,6 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0]+2]);
 
-                            //add whatever pieces can be taken away by this move, this will use Midpoint Method due to it being depth 1.
-                            validMoves.Last<GridSpace>().piecesToTakeAway.Add((CheckersPiece)gridData[pos[1] + 1, pos[0]+1]);
-
-                            if (!(pos[0]+2 < 0 || pos[0]+2 > 7 || pos[1]-2 < 0 || pos[1]-2 > 7))
-                            {
-                                depth+=1;
-                                //start again from the last position checked
-                                FindValidMoves(depth, new int[2] { pos[0]+2, pos[1] + 2 });
-                            }
-
                         }
 
                     }
@@ -233,6 +191,11 @@ namespace CSProj.Class_Library.Game.UserControls
         public void ClearValidMoves()
         {
             validMoves.Clear();
+        }
+
+        public List<GridSpace> GetValidMoves()
+        {
+            return validMoves;
         }
 
     }
