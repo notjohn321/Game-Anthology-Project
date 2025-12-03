@@ -104,7 +104,7 @@ namespace CSProj.Class_Library.Game.UserControls
                                 else
                                 {
                                     //white space
-                                    GridData[i, j] = new GridSpace("Images/GridWhite.png", false,false);
+                                    GridData[i, j] = new GridSpace("Images/GridWhite.png", true,false);
                                 }
                             }
                             else

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CSProj.Class_Library.Game.UserControls
@@ -117,9 +118,28 @@ namespace CSProj.Class_Library.Game.UserControls
             newPosX = (thisPosX + swapPosX) / 2;
             newPosY = (thisPosY + swapPosY) / 2;
 
-            gridData[newPosY, newPosX] = null;
+            if (this.White) // if the grid space is white
+            {
+                GridSpace piece = new GridSpace("Images/GridWhite.png", true, false);
+                piece.setPosition(new int[] { newPosY, newPosX });
+                piece.currentGrid = this.currentGrid;
 
-            return true;
+                gridData[newPosY, newPosX] = piece;
+
+            }
+            else
+            {
+                GridSpace piece = new GridSpace("Images/GridBlack.png", false, false);
+                piece.setPosition(new int[] { newPosY, newPosX });
+                piece.currentGrid = this.currentGrid;
+
+                gridData[newPosY, newPosX] = piece;
+            }
+
+
+
+
+                return true;
 
 
         }
