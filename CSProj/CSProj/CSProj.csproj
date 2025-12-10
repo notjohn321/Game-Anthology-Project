@@ -13,6 +13,7 @@
     <None Remove="Images\GridWhite.png" />
     <None Remove="Images\iconTest.png" />
     <None Remove="Images\iconTest2.png" />
+    <None Remove="Images\TestImage3.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,6 +27,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\iconTest2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\TestImage3.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

@@ -94,7 +94,7 @@ namespace CSProj.Class_Library.Game.UserControls
                                 if(i < 3) //top rows are player 2
                                 {
                                     //player 2 piece
-                                    GridData[i, j] = new CheckersPiece("Images/iconTest2.png", false, false);
+                                    GridData[i, j] = new CheckersPiece("Images/TestImage3.png", false, false);
                                 }
                                 else if(i > 4) //bottom rows are player 1
                                 {

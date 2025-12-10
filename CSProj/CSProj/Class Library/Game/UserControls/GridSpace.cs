@@ -82,6 +82,8 @@ namespace CSProj.Class_Library.Game.UserControls
                             main.gameController.setSelectedCheckersPiece(null);
                             main.gameController.setValidMoves(null);
 
+                            
+
                             //swap turns
                             main.gameController.TurnTaken();
                         }
@@ -118,25 +120,34 @@ namespace CSProj.Class_Library.Game.UserControls
             newPosX = (thisPosX + swapPosX) / 2;
             newPosY = (thisPosY + swapPosY) / 2;
 
-            if (this.White) // if the grid space is white
+            GridSpace thisSpace = (GridSpace)gridData[thisPosY, thisPosX];
+
+            if (thisSpace.White) // if the grid space is white
             {
                 GridSpace piece = new GridSpace("Images/GridWhite.png", true, false);
-                piece.setPosition(new int[] { newPosY, newPosX });
-                piece.currentGrid = this.currentGrid;
+                piece.setPosition(new int[] { newPosX, newPosY });
 
                 gridData[newPosY, newPosX] = piece;
+
+                piece.currentGrid = this.currentGrid;
+                piece.currentGrid.setGridData(gridData);
+
 
             }
             else
             {
                 GridSpace piece = new GridSpace("Images/GridBlack.png", false, false);
-                piece.setPosition(new int[] { newPosY, newPosX });
-                piece.currentGrid = this.currentGrid;
+                piece.setPosition(new int[] { newPosX, newPosY });
 
                 gridData[newPosY, newPosX] = piece;
+
+                piece.currentGrid = this.currentGrid;
+                piece.currentGrid.setGridData(gridData);
+
+
             }
 
-
+            
 
 
                 return true;
