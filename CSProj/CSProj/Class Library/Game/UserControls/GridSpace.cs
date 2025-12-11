@@ -28,7 +28,7 @@ namespace CSProj.Class_Library.Game.UserControls
             InitializeComponent();
             setIcon(path);
 
-
+            
 
             White = _White;
             Highlighted = _Highlighted;
@@ -39,20 +39,20 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
-            MessageBox.Show("Clicked Grid Space!!!!!");
-
+            //MessageBox.Show("Clicked Grid Space!!!!!");
+            gridData = main.gameController.currentGrid.returnGridData();
             //check if a piece is selected
-            if(main.gameController.getSelectedCheckersPiece() != null)
+            if (main.gameController.getSelectedCheckersPiece() != null)
             {
                 //update the valid moves list and check if the pieces are the same
                 validMoves = main.gameController.getValidMoves();
                 foreach(GridSpace space in validMoves)
                 {
                     //check if they are the same
-                    if(object.Equals(space, this))
+                    if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
                     {
                         //move the piece
-                        MessageBox.Show("YEESSS YESS YESSS");
+                        //MessageBox.Show("YEESSS YESS YESSS");
                         RemovePieces();
                         MovePiece();
 
@@ -71,18 +71,27 @@ namespace CSProj.Class_Library.Game.UserControls
                             main.gameController.getSelectedCheckersPiece().FindValidMoves(1, new int[] { posX, posY });
                             main.gameController.setValidMoves(main.gameController.getSelectedCheckersPiece().GetValidMoves());
                             validMoves = main.gameController.getValidMoves();
+                            
+                            //fix new grid data
+                            main.gameController.currentGrid.setGridData(gridData);
+
 
                         }
 
                         //if there arent any other valid moves possiblem
                         if (validMoves.Count <= 0)
                         {
+
+    
+
+
                             main.gameController.getSelectedCheckersPiece().Selected = false;
                             main.gameController.getSelectedCheckersPiece().ClearValidMoves();
                             main.gameController.setSelectedCheckersPiece(null);
                             main.gameController.setValidMoves(null);
 
-                            
+
+
 
                             //swap turns
                             main.gameController.TurnTaken();
@@ -157,21 +166,38 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void MovePiece()
         {
+            CheckersPiece selectedPiece = main.gameController.getSelectedCheckersPiece();
             //get position of this piece
             int thisPosY = getPosition()[1];
             int thisPosX = getPosition()[0];
 
             //get position of selectedpiece
-            int swapPosY = main.gameController.getSelectedCheckersPiece().getPosition()[1];
-            int swapPosX = main.gameController.getSelectedCheckersPiece().getPosition()[0];
+            int swapPosY = selectedPiece.getPosition()[1];
+            int swapPosX = selectedPiece.getPosition()[0];
 
             this.setPosition(new int[] { swapPosX, swapPosY });
-            main.gameController.getSelectedCheckersPiece().setPosition(new int[] { thisPosX, thisPosY });
+            selectedPiece.setPosition(new int[] { thisPosX, thisPosY });
 
             //swap them in gridData
             gridData = currentGrid.returnGridData();
 
-            gridData[thisPosY, thisPosX] = main.gameController.getSelectedCheckersPiece();
+            
+
+            //if they are at the end of the board, promote the piece
+            //if player 1 & at the top of board
+            if (selectedPiece.Player1 && thisPosY == 0)
+            {
+                //using gameController since thats a by-reference variable
+                main.gameController.getSelectedCheckersPiece().Promoted = true;
+            }
+            //if player 2 & at the bottom of board
+            else if (!selectedPiece.Player1 && thisPosY == 7)
+            {
+                //using gameController since thats a by-reference variable
+                main.gameController.getSelectedCheckersPiece().Promoted = true;
+            }
+
+            gridData[thisPosY, thisPosX] = selectedPiece;
             gridData[swapPosY, swapPosX] = this;
 
             currentGrid.setGridData(gridData);

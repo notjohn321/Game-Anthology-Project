@@ -39,7 +39,7 @@ namespace CSProj.Class_Library.Game.UserControls
         //Will show the highlighted spots depending on what moves are valid 
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
-            MessageBox.Show("Clicked Checker Piece!!!!!");
+            //MessageBox.Show("Clicked Checker Piece!!!!!");
 
             if (!Selected)
             {
@@ -82,7 +82,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public void FindValidMoves(int depth, int[] pos)
         {
             //get current grid data
-            gridData = currentGrid.returnGridData();
+            gridData = main.gameController.currentGrid.returnGridData();
 
             if ((!Player1 && Promoted) || Player1) // Player 2 Promoted OR player 1, check upwards
             {
@@ -133,10 +133,10 @@ namespace CSProj.Class_Library.Game.UserControls
                     }
                 }
             }
-            else if((Player1 && Promoted) || !Player1) //Player 1 Promoted OR player 2, check downwards
+            if((Player1 && Promoted) || !Player1) //Player 1 Promoted OR player 2, check downwards
             {
                 //is Bottom Left occupied? [if statement runs if No] [first checks if pos values are within bounds]
-                if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]-1 < 0 || pos[0]-1 > 7))
+                if (!(pos[1]+1 < 0 || pos[1]+1 > 7 || pos[0]-1 < 0 || pos[0]-1 > 7))
                 {
                     if (gridData[pos[1]+1, pos[0]-1].GetType() != typeof(CheckersPiece))
                     {
@@ -146,7 +146,7 @@ namespace CSProj.Class_Library.Game.UserControls
                         }
                     }
                     //is Top Left of that occupied? [if statement runs if No] [checks if pos values are within bounds]
-                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]-2 < 0 || pos[0]-2 > 7) && (gridData[pos[1] + 2, pos[0]-2].GetType() != typeof(CheckersPiece)))
+                    else if (!(pos[1]+2 < 0 || pos[1]+2>7 || pos[0]-2 < 0 || pos[0]-2 > 7) && (gridData[pos[1] + 2, pos[0]-2].GetType() != typeof(CheckersPiece)))
                     {
                         //if its not your piece then add to valid moves
                         if (((CheckersPiece)gridData[pos[1]+1, pos[0]-1]).Player1 != this.Player1)
@@ -158,7 +158,7 @@ namespace CSProj.Class_Library.Game.UserControls
                     }
                 }
 
-                if (!(pos[1]-1 < 0 || pos[1]-1 > 7 || pos[0]+1 < 0 || pos[0]+1 > 7))
+                if (!(pos[1]+1 < 0 || pos[1]+1 > 7 || pos[0]+1 < 0 || pos[0]+1 > 7))
                 {
                     //is Top Right occupied?
                     if (gridData[pos[1] + 1, pos[0]+1].GetType() != typeof(CheckersPiece))
@@ -169,7 +169,7 @@ namespace CSProj.Class_Library.Game.UserControls
                         }
                     }
                     //is Top Right of that occupied?
-                    else if (!(pos[1]-2 < 0 || pos[1]-2>7 || pos[0]+2 < 0 || pos[0]+2 > 7) && gridData[pos[1] + 2, pos[0]+2].GetType() != typeof(CheckersPiece))
+                    else if (!(pos[1]+2 < 0 || pos[1]+2>7 || pos[0]+2 < 0 || pos[0]+2 > 7) && gridData[pos[1] + 2, pos[0]+2].GetType() != typeof(CheckersPiece))
                     {
                         //if its not your piece then add to valid moves
                         if (((CheckersPiece)gridData[pos[1] + 1, pos[0]+1]).Player1 != this.Player1)

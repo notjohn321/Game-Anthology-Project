@@ -147,6 +147,7 @@ namespace CSProj.Class_Library.Game.UserControls
                             CheckersPiece piece = (CheckersPiece)GridData[j, i];
                             piece.setPosition(new int[2] {i,j});   //given as X,Y
                             piece.currentGrid = this;
+                            
 
                             //add that piece into the correct rows and columns
                             Grid1.Children.Add(piece);

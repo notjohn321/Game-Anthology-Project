@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CSProj.Class_Library.Game.UserControls;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,11 +20,17 @@ namespace CSProj.Views
     /// </summary>
     public partial class CheckersPage : Page
     {
+
+        public MainWindow main = (MainWindow)Application.Current.MainWindow;
+
+
         public CheckersPage()
         {
             InitializeComponent();
 
             Gridsss.InitializeBoardAsync(8, 8, 0);
+
+            main.gameController.currentGrid = Gridsss;
 
             
         }
