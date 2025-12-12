@@ -3,6 +3,7 @@ using Microsoft.Xaml.Behaviors.Layout;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -15,7 +16,7 @@ namespace CSProj.Class_Library.Game.UserControls
     {
 
         //attributes and constructor
-        bool Highlighted { get; set; }
+        public bool Highlighted { get; set; }
         public bool White { get; set; }
 
         public GameGrid currentGrid {  get; set; }
@@ -61,6 +62,10 @@ namespace CSProj.Class_Library.Game.UserControls
                         //clear valid moves for that piece
                         main.gameController.getSelectedCheckersPiece().ClearValidMoves();
 
+                        //refresh to get rid of highlights
+                        main.gameController.currentGrid.RefreshBoard();
+
+
                         //check if a piece was removed
                         if (RemovePieces())
                         {
@@ -75,6 +80,8 @@ namespace CSProj.Class_Library.Game.UserControls
                             //fix new grid data
                             main.gameController.currentGrid.setGridData(gridData);
 
+                            //refresh to get rid of highlights
+                            main.gameController.currentGrid.RefreshBoard();
 
                         }
 
@@ -91,7 +98,8 @@ namespace CSProj.Class_Library.Game.UserControls
                             main.gameController.setValidMoves(null);
 
 
-
+                            //refresh to get rid of highlights
+                            main.gameController.currentGrid.RefreshBoard();
 
                             //swap turns
                             main.gameController.TurnTaken();

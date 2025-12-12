@@ -53,12 +53,16 @@ namespace CSProj.Class_Library.Game.UserControls
                     MessageBox.Show("NOT your piece.");
                 }
                 main.gameController.setSelectedCheckersPiece(this);
+                
+
             }
             else
             {
-                validMoves.Clear();
+                ClearValidMoves();
                 main.gameController.setSelectedCheckersPiece(null);
             }
+
+            main.gameController.currentGrid.RefreshBoard();
 
             main.gameController.setValidMoves(validMoves);
             Selected = !Selected;
@@ -93,6 +97,12 @@ namespace CSProj.Class_Library.Game.UserControls
                     {
                         if (depth == 0)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]-1, pos[0]-1];
+                            space.Highlighted = true;
+                            gridData[pos[1]-1, pos[0]-1] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]-1]);
 
                         }
@@ -103,6 +113,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         //if its not your piece then add to valid moves
                         if (((CheckersPiece)gridData[pos[1]-1, pos[0]-1]).Player1 != this.Player1)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]-2, pos[0]-2];
+                            space.Highlighted = true;
+                            gridData[pos[1]-2, pos[0]-2] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]-2]);
 
                         }
@@ -117,6 +133,12 @@ namespace CSProj.Class_Library.Game.UserControls
                     {
                         if (depth==0)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]-1, pos[0]+1];
+                            space.Highlighted = true;
+                            gridData[pos[1]-1, pos[0]+1] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]+1]);
                         }
                     }
@@ -126,6 +148,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         //if its not your piece then add to valid moves
                         if (((CheckersPiece)gridData[pos[1]-1, pos[0]+1]).Player1 != this.Player1)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]-2, pos[0]+2];
+                            space.Highlighted = true;
+                            gridData[pos[1]-2, pos[0]+2] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]+2]);
 
                         }
@@ -142,6 +170,12 @@ namespace CSProj.Class_Library.Game.UserControls
                     {
                         if (depth == 0)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]+1, pos[0]-1];
+                            space.Highlighted = true;
+                            gridData[pos[1]+1, pos[0]-1] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1]+1, pos[0]-1]);
                         }
                     }
@@ -151,6 +185,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         //if its not your piece then add to valid moves
                         if (((CheckersPiece)gridData[pos[1]+1, pos[0]-1]).Player1 != this.Player1)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]+2, pos[0]-2];
+                            space.Highlighted = true;
+                            gridData[pos[1]+2, pos[0]-2] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0] - 2]);
 
                         }
@@ -165,6 +205,12 @@ namespace CSProj.Class_Library.Game.UserControls
                     {
                         if (depth==0)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]+1, pos[0]+1];
+                            space.Highlighted = true;
+                            gridData[pos[1]+1, pos[0]+1] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1] + 1, pos[0]+1]);
                         }
                     }
@@ -174,6 +220,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         //if its not your piece then add to valid moves
                         if (((CheckersPiece)gridData[pos[1] + 1, pos[0]+1]).Player1 != this.Player1)
                         {
+                            //set highlighted and add back into gridData
+                            GridSpace space = (GridSpace)gridData[pos[1]+2, pos[0]+2];
+                            space.Highlighted = true;
+                            gridData[pos[1]+2, pos[0]+2] = space;
+
+                            //add move to valid move list
                             validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0]+2]);
 
                         }
@@ -190,6 +242,25 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void ClearValidMoves()
         {
+            foreach(GridSpace space in validMoves)
+            {
+                //get position of space
+                int posX = space.getPosition()[0];
+                int posY = space.getPosition()[1];
+
+                //make it not highlighted
+                space.Highlighted = false;
+                
+                //get grid data
+                gridData = main.gameController.currentGrid.returnGridData();
+
+                //add the updated space
+                gridData[posY, posX] = space;
+
+                //update grid data
+                main.gameController.currentGrid.setGridData(gridData);
+            }
+            //then clear all the moves
             validMoves.Clear();
         }
 

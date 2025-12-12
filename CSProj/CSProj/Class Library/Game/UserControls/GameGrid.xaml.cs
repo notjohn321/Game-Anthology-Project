@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace CSProj.Class_Library.Game.UserControls
 {
@@ -170,6 +171,16 @@ namespace CSProj.Class_Library.Game.UserControls
                         else if (GridData[j,i].GetType() == typeof(GridSpace))
                         {
                             GridSpace piece = (GridSpace)GridData[j,i];
+
+                            if (piece.Highlighted)
+                            {
+                                piece.setIcon("Images/GridWhiteHighlighted.png");
+                            }
+                            else if(!piece.Highlighted && piece.White)
+                            {
+                                piece.setIcon("Images/GridWhite.png");
+                            }
+
                             piece.setPosition(new int[2] { i, j });   //given as X,Y
                             piece.currentGrid = this;
 
