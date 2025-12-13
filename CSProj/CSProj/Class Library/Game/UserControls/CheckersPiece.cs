@@ -41,44 +41,51 @@ namespace CSProj.Class_Library.Game.UserControls
         {
             //MessageBox.Show("Clicked Checker Piece!!!!!");
 
+            //if the piece is not selected
             if (!Selected)
             {
+                //if there is another piece selected, clear valid moves, refresh board, then continue with logic.
+                if (main.gameController.getSelectedCheckersPiece() != null)
+                {
+                    //deselect that piece
+                    main.gameController.getSelectedCheckersPiece().Selected = false;
+
+                    //clear that pieces valid moves and update the gameController
+                    main.gameController.getSelectedCheckersPiece().ClearValidMoves();
+                    main.gameController.setValidMoves(validMoves);
+
+                    //refresh visuals
+                    main.gameController.currentGrid.RefreshBoard();
+
+                }
+
                 //if the players turn in gameController and this pieces player is the same, then they are the same, and should be allowed to be moved.
                 if (main.gameController.ReturnIfPlayer1Turn() == Player1)
                 {
+ 
                     FindValidMoves(0, getPosition());
+                    main.gameController.setSelectedCheckersPiece(this);
+                    Selected = true;
+
                 }
                 else
                 {
                     MessageBox.Show("NOT your piece.");
+                    Selected = false;
+
                 }
-                main.gameController.setSelectedCheckersPiece(this);
-                
 
             }
-            else
+            else //if the piece IS selected, then deselect it and clear the visuals.
             {
                 ClearValidMoves();
                 main.gameController.setSelectedCheckersPiece(null);
+                Selected = false;
             }
 
             main.gameController.currentGrid.RefreshBoard();
 
             main.gameController.setValidMoves(validMoves);
-            Selected = !Selected;
-
-
-
-
-            //testing
-            //foreach(GridSpace space in validMoves)
-            //{
-            //    int[] spacePos = new int[2];
-            //    spacePos = space.getPosition();
-            //    MessageBox.Show(spacePos[0].ToString() + " " + spacePos[1].ToString());
-            //}
-
-            //testing ends
 
         }
 
