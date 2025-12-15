@@ -26,6 +26,9 @@ namespace CSProj.Class_Library.Game.UserControls
         //POSITION IS SET IN x-y COORDINATES
         private int[] Position { get; set; }
 
+        public bool PreviousMove { get; set; }
+        public bool Highlighted { get; set; }
+
         //constructors and get / set commands
         public GamePiece() 
         {

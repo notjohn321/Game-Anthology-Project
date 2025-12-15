@@ -146,7 +146,34 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //initialize a new piece of that type
                             CheckersPiece piece = (CheckersPiece)GridData[j, i];
-                            piece.setPosition(new int[2] {i,j});   //given as X,Y
+
+                            //check if the piece was previously moved
+                            if (piece.PreviousMove)
+                            {
+                                //if player 1 piece
+                                if (piece.Player1)
+                                {
+                                    piece.setIcon("Images/Player1PreviouslyMoved.png");
+                                }
+                                else
+                                {
+                                    piece.setIcon("Images/Player2PreviouslyMoved.png");
+                                }
+
+                            }
+                            else
+                            {
+                                if (piece.Player1)
+                                {
+                                    piece.setIcon("Images/iconTest2.png");
+                                }
+                                else
+                                {
+                                    piece.setIcon("Images/TestImage3.png");
+                                }
+                            }
+
+                            piece.setPosition(new int[2] { i, j });   //given as X,Y
                             piece.currentGrid = this;
                             
 

@@ -14,7 +14,6 @@ namespace CSProj.Class_Library.Game.UserControls
     {
 
         //attributes and constructor
-        public bool Highlighted { get; set; }
         public bool Player1 { get; set; }
         public bool Promoted { get; set; } = false;
         public bool Selected { get; set; } = false;

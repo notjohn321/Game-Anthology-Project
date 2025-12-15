@@ -12,9 +12,27 @@
     <None Remove="Images\GridBlack.png" />
     <None Remove="Images\GridWhite.png" />
     <None Remove="Images\GridWhiteHighlighted.png" />
+    <None Remove="Images\GridWhitePreviouslyMoved.png" />
     <None Remove="Images\iconTest.png" />
     <None Remove="Images\iconTest2.png" />
+    <None Remove="Images\Player1PreviouslyMoved.png" />
+    <None Remove="Images\Player2PreviouslyMoved.png" />
     <None Remove="Images\TestImage3.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Images\Player1PreviouslyMoved.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Player2PreviouslyMoved.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Images\GridWhitePreviouslyMoved.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>

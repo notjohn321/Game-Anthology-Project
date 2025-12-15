@@ -16,7 +16,7 @@ namespace CSProj.Class_Library.Game.UserControls
     {
 
         //attributes and constructor
-        public bool Highlighted { get; set; }
+
         public bool White { get; set; }
 
         public GameGrid currentGrid {  get; set; }
