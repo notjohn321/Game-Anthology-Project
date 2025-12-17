@@ -80,7 +80,7 @@ namespace CSProj.Class_Library.Game.UserControls
                             //fix new grid data
                             main.gameController.currentGrid.setGridData(gridData);
 
-                            //refresh to get rid of highlights
+                            //refresh to get update highlights
                             main.gameController.currentGrid.RefreshBoard();
 
                         }
@@ -88,9 +88,6 @@ namespace CSProj.Class_Library.Game.UserControls
                         //if there arent any other valid moves possiblem
                         if (validMoves.Count <= 0)
                         {
-
-    
-
 
                             main.gameController.getSelectedCheckersPiece().Selected = false;
                             main.gameController.getSelectedCheckersPiece().ClearValidMoves();
@@ -175,6 +172,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public void MovePiece()
         {
             CheckersPiece selectedPiece = main.gameController.getSelectedCheckersPiece();
+
             //get position of this piece
             int thisPosY = getPosition()[1];
             int thisPosX = getPosition()[0];
@@ -183,6 +181,7 @@ namespace CSProj.Class_Library.Game.UserControls
             int swapPosY = selectedPiece.getPosition()[1];
             int swapPosX = selectedPiece.getPosition()[0];
 
+            //set their positions to the new positions of the swap
             this.setPosition(new int[] { swapPosX, swapPosY });
             selectedPiece.setPosition(new int[] { thisPosX, thisPosY });
 
@@ -205,16 +204,23 @@ namespace CSProj.Class_Library.Game.UserControls
                 main.gameController.getSelectedCheckersPiece().Promoted = true;
             }
 
+            //update GridData with the new pieces
             gridData[thisPosY, thisPosX] = selectedPiece;
             gridData[swapPosY, swapPosX] = this;
 
+            //update GridData within the current Grid
             currentGrid.setGridData(gridData);
 
+
+
+            //clear the booleans and the list of previous moves
+            main.gameController.ClearPreviousMoves();
+
+            //enable PreviousMove highlighting on the pieces that moved
             selectedPiece.PreviousMove = true;
             this.PreviousMove = true;
 
-            main.gameController.ClearPreviousMoves();
-
+            //add these new moves as previous moves
             main.gameController.AddToPreviousMoves(this);
             main.gameController.AddToPreviousMoves(selectedPiece);
 

@@ -209,7 +209,7 @@ namespace CSProj.Class_Library.Game.UserControls
                                 piece.setIcon("Images/GridWhite.png");
                             }
 
-                            if (piece.PreviousMove)
+                            if (piece.PreviousMove && !piece.Highlighted)
                             {
                                 piece.setIcon("Images/GridWhitePreviouslyMoved.png");
                             }
