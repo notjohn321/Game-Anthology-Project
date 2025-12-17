@@ -30,6 +30,8 @@ namespace CSProj.Views
 
             Gridsss.InitializeBoardAsync(8, 8, 0);
 
+            CheckersGameTimer.InitializeTimer();
+
             main.gameController.currentGrid = Gridsss;
 
             

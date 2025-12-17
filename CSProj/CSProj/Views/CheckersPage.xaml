@@ -18,6 +18,8 @@
             <RowDefinition Height="90"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
+
+        <checkers:GameTimer Grid.Row="0" Grid.Column="1" x:Name="CheckersGameTimer" Margin="0,0,0,329" Grid.RowSpan="2"></checkers:GameTimer>
         
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="0">Pieces P1</Label>
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="2">Pieces P2</Label>

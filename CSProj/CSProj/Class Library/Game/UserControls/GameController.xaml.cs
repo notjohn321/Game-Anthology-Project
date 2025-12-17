@@ -23,6 +23,7 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes
         private bool player1Turn { get; set; }
         public GameGrid currentGrid { get; set; }
+
         private List<object> PreviousMoveList = new List<object>();
 
         //checkers exclusive
