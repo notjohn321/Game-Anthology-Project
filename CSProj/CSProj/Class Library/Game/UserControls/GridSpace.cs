@@ -210,6 +210,12 @@ namespace CSProj.Class_Library.Game.UserControls
 
             currentGrid.setGridData(gridData);
 
+            selectedPiece.PreviousMove = true;
+            this.PreviousMove = true;
+
+            main.gameController.AddToPreviousMoves(this);
+            main.gameController.AddToPreviousMoves(selectedPiece);
+
             //Refresh board
             currentGrid.RefreshBoard();
 

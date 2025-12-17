@@ -23,9 +23,15 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes
         private bool player1Turn { get; set; }
         public GameGrid currentGrid { get; set; }
+        private List<object> PreviousMoveList { get; set; }
+
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
         private List<GridSpace> validMoves { get; set; }
+
+
+        
+
 
         //constructors and methods
         public GameController()
@@ -53,6 +59,38 @@ namespace CSProj.Class_Library.Game.UserControls
         public void setValidMoves(List<GridSpace> _validMoves)
         {
             validMoves = _validMoves;
+        }
+        
+        public void AddToPreviousMoves(object Object)
+        {
+            PreviousMoveList.Add(Object);
+        }
+
+        public void ClearPreviousMoves()
+        {
+            //declare a var for gridData
+            object[,] gridData = currentGrid.returnGridData();
+
+            foreach (object Piece in PreviousMoveList)
+            {
+                //cast the piece
+                GamePiece GamePieceCast = Piece as GamePiece;
+
+                //find the position of it
+                int posX = GamePieceCast.getPosition()[0];
+                int posY = GamePieceCast.getPosition()[1];
+
+                //change its previous move variable
+                GamePieceCast.PreviousMove = false;
+
+                //update GridData with the new updated piece
+                gridData[posY, posX] = GamePieceCast;
+            }
+            //update gridData
+            currentGrid.setGridData(gridData);
+
+            //clear the list
+            PreviousMoveList.Clear();
         }
 
         //getters

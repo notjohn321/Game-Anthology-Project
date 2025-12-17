@@ -199,6 +199,7 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             GridSpace piece = (GridSpace)GridData[j,i];
 
+
                             if (piece.Highlighted)
                             {
                                 piece.setIcon("Images/GridWhiteHighlighted.png");
@@ -206,6 +207,11 @@ namespace CSProj.Class_Library.Game.UserControls
                             else if(!piece.Highlighted && piece.White)
                             {
                                 piece.setIcon("Images/GridWhite.png");
+                            }
+
+                            if (piece.PreviousMove)
+                            {
+                                piece.setIcon("Images/GridWhitePreviouslyMoved.png");
                             }
 
                             piece.setPosition(new int[2] { i, j });   //given as X,Y
