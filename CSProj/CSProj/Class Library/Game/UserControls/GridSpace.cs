@@ -213,6 +213,8 @@ namespace CSProj.Class_Library.Game.UserControls
             selectedPiece.PreviousMove = true;
             this.PreviousMove = true;
 
+            main.gameController.ClearPreviousMoves();
+
             main.gameController.AddToPreviousMoves(this);
             main.gameController.AddToPreviousMoves(selectedPiece);
 

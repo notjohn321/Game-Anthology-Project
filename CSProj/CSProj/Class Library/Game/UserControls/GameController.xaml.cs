@@ -23,7 +23,7 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes
         private bool player1Turn { get; set; }
         public GameGrid currentGrid { get; set; }
-        private List<object> PreviousMoveList { get; set; }
+        private List<object> PreviousMoveList = new List<object>();
 
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
@@ -71,21 +71,31 @@ namespace CSProj.Class_Library.Game.UserControls
             //declare a var for gridData
             object[,] gridData = currentGrid.returnGridData();
 
-            foreach (object Piece in PreviousMoveList)
+            //check if the list is empty - i.e. move 0 occuring, to prevent crashes
+            if(PreviousMoveList.Count == 0)
             {
-                //cast the piece
-                GamePiece GamePieceCast = Piece as GamePiece;
-
-                //find the position of it
-                int posX = GamePieceCast.getPosition()[0];
-                int posY = GamePieceCast.getPosition()[1];
-
-                //change its previous move variable
-                GamePieceCast.PreviousMove = false;
-
-                //update GridData with the new updated piece
-                gridData[posY, posX] = GamePieceCast;
+                return;
             }
+
+            //in previousMoveList, index 0 is the GridSpace. index 1 is the CheckersPiece
+            GridSpace movedGridSpace = (GridSpace)PreviousMoveList[0];
+            CheckersPiece movedCheckersPiece = (CheckersPiece)PreviousMoveList[1];
+
+            //get x and y positions
+            int grid_posX = movedGridSpace.getPosition()[0];
+            int grid_posY = movedGridSpace.getPosition()[1];
+
+            int piece_posX = movedCheckersPiece.getPosition()[0];
+            int piece_posY = movedCheckersPiece.getPosition()[1];
+
+            //change its previous move variable
+            movedCheckersPiece.PreviousMove = false;
+            movedGridSpace.PreviousMove = false;
+
+            //update GridData with the new updated piece
+            gridData[grid_posY, grid_posX] = movedGridSpace;
+            gridData[piece_posY, piece_posX] = movedCheckersPiece;
+            
             //update gridData
             currentGrid.setGridData(gridData);
 
