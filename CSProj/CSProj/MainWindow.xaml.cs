@@ -7,6 +7,8 @@ using CSProj.Class_Library.Accounts;
 using System.Net;
 using System.Security.Principal;
 using CSProj.Class_Library.Accounts.Statistics;
+using CSProj.Views;
+using System.Windows.Input;
 
 namespace CSProj
 {
@@ -45,8 +47,28 @@ namespace CSProj
             //loads the first page, in this case, the login page.
             this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute));
 
+            //subscribe to the button down event
+            this.KeyDown += MainWindow_KeyDown;
 
-            
+
+        }
+
+        private void MainWindow_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            //check if a game is currently in progress
+            if (!gameController.isGameInProgress())
+            {
+                return;
+            }
+
+            if (e.Key == Key.P)
+            {
+                PausePopUp PauseScreen = new PausePopUp();
+
+                gameController.currentTimer.StopTimer();
+
+                PauseScreen.ShowDialog();
+            }
         }
 
         //This runs whenever we press a button on the hamburger menu

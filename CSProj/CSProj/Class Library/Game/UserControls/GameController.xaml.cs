@@ -26,6 +26,10 @@ namespace CSProj.Class_Library.Game.UserControls
 
         private List<object> PreviousMoveList = new List<object>();
 
+        private bool GameInProgress = false;
+
+        public GameTimer currentTimer { get; set; }
+
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
         private List<GridSpace> validMoves { get; set; }
@@ -55,6 +59,16 @@ namespace CSProj.Class_Library.Game.UserControls
         public void setSelectedCheckersPiece(CheckersPiece _selectedCheckersPiece)
         {
             selectedCheckersPiece = _selectedCheckersPiece;
+        }
+
+        public bool isGameInProgress()
+        {
+            return GameInProgress;
+        }
+
+        public void setGameInProgress(bool value)
+        {
+            GameInProgress = value;
         }
 
         public void setValidMoves(List<GridSpace> _validMoves)

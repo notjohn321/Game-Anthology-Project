@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using CSProj.Class_Library.Game.UserControls;
 
 namespace CSProj.Views
 {
@@ -21,9 +22,23 @@ namespace CSProj.Views
     /// </summary>
     public partial class PausePopUp : MetroWindow
     {
+        public MainWindow main = (MainWindow)Application.Current.MainWindow;
         public PausePopUp()
         {
             InitializeComponent();
+
+            this.KeyDown += PausePopUp_KeyDown;
+
+        }
+
+        private void PausePopUp_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.P)
+            {
+                main.gameController.currentTimer.StartTimer();
+
+                this.Close();
+            }
         }
     }
 }

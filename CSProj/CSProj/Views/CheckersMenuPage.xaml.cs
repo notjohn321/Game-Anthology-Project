@@ -33,7 +33,7 @@ namespace CSProj.Views
         //go to CheckersPage
         public void PlayLocalBTN(object sender, RoutedEventArgs e)
         {
-
+            main.gameController.setGameInProgress(true);
             main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
         }
 

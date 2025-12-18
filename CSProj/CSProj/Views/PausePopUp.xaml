@@ -6,12 +6,21 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CSProj.Views"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ShowTitleBar="False"
+        ShowIconOnTitleBar="False"
+        ShowCloseButton="False"
+        ShowMinButton="False"
+        ShowMaxRestoreButton="False"
+        BorderBrush="Black"
+        BorderThickness="5"
         mc:Ignorable="d"
-        Title="PausePopUp" Height="450" Width="800">
+        Title="PausePopUp" Height="225" Width="400">
     
     <Grid>
-        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="50" FontWeight="Bold" Margin="70">YOU ARE PAUSED</TextBlock>
-        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="50" FontWeight="Bold">PRESS 'P' TO UNPAUSE</TextBlock>
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="30" FontWeight="Bold" Margin="60">YOU ARE PAUSED</TextBlock>
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="30" FontWeight="Bold" Margin="30">PRESS 'P' TO UNPAUSE</TextBlock>
     </Grid>
     
 </controls:MetroWindow>

@@ -8,6 +8,7 @@
                       xmlns:navigation="clr-namespace:CSProj.Navigation"
                       xmlns:local="clr-namespace:CSProj"
                       mc:Ignorable="d"
+                      WindowStartupLocation="CenterScreen"
                       xmlns:game="clr-namespace:CSProj.Class_Library.Game.UserControls"
                       Title="MainWindow" Height="475" Width="790">
 
