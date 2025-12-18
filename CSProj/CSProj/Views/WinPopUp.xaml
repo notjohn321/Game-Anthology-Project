@@ -1,0 +1,70 @@
+﻿<controls:MetroWindow x:Class="CSProj.Views.WinPopUp"
+        xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CSProj.Views"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ShowTitleBar="False"
+        ShowIconOnTitleBar="False"
+        ShowCloseButton="False"
+        ShowMinButton="False"
+        ShowMaxRestoreButton="False"
+        BorderBrush="Black"
+        BorderThickness="5"
+        Title="WinPopUp" Height="400" Width="500">
+    <Grid>
+
+            <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="1" VerticalAlignment="Center" Padding="50,20,0,0" >Time Spent Playing:</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="1" VerticalAlignment="Center" Padding="10,20,0,0" Grid.Column="1" x:Name="TimeText">Time</TextBlock>
+
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Center" Padding="50,10,0,0" >Experience Gained:</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1">EXP</TextBlock>
+
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="3" VerticalAlignment="Center" Padding="110,10,0,0" >Player 1 Elo:</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="3" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1">+- ELO</TextBlock>
+
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="4" VerticalAlignment="Center" Padding="110,10,0,0" >Player 2 Elo:</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="4" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1">+- ELO</TextBlock>
+
+        </Grid>
+        
+        
+        <TextBlock x:Name="Player1WinText" FontSize="50" FontWeight="Bold" HorizontalAlignment="Center" Padding="20">PLAYER 1 WON!</TextBlock>
+        <TextBlock x:Name="Player2WinText" FontSize="50" FontWeight="Bold" HorizontalAlignment="Center" Padding="20">PLAYER 2 WON!</TextBlock>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Button Grid.Row="5" Margin="139,0,180,10" FontSize="20" x:Name="BackToHomeButton" Click="BackHomeBTN">BACK TO HOME</Button>
+        </Grid>
+        
+
+    </Grid>
+    
+    
+</controls:MetroWindow>

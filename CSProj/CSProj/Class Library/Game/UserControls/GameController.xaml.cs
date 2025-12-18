@@ -55,6 +55,65 @@ namespace CSProj.Class_Library.Game.UserControls
             player1Turn = !player1Turn;
         }
 
+        public void EndGame()
+        {
+            GameInProgress = false;
+            player1Turn = true;
+            currentGrid = null;
+            currentTimer = null;
+
+            //checkers
+            selectedCheckersPiece = null;
+            validMoves = null;
+            PreviousMoveList = null;
+        }
+
+        public int CheckersWinCheck() // 0 = Nothing, 1 = P1 win, 2 = P2 win
+        {
+            object[,] gridData = currentGrid.returnGridData();
+            bool player1PiecesThere = false;
+            bool player2PiecesThere = false;
+
+            foreach (var Piece in gridData)
+            {
+                //try to cast to CheckersPiece
+                if(Piece.GetType() == typeof(CheckersPiece))
+                {
+                    CheckersPiece currentPiece = (CheckersPiece)Piece;
+
+                    //if it's player 1, then set P1PiecesThere to true
+                    if (currentPiece.Player1)
+                    {
+                        player1PiecesThere = true;
+                    }
+                    else
+                    {
+                        player2PiecesThere = true;
+                    }
+                }
+               
+
+                //if both pieces are present
+                if (player1PiecesThere && player2PiecesThere)
+                {
+                    return 0;
+                }
+
+            }
+            
+            if (player1PiecesThere && !player2PiecesThere)  //if just p1 pieces there
+            {
+                return 1;
+            }
+            else if (player2PiecesThere && !player1PiecesThere)  //if just p2 pieces there
+            {
+                return 2;
+            }
+
+            //-1 = error occured here
+            return -1;
+        }
+
         //setters
         public void setSelectedCheckersPiece(CheckersPiece _selectedCheckersPiece)
         {

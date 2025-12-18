@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Automation.Peers;
+﻿using CSProj.Views;
+using MahApps.Metro.Automation.Peers;
 using Microsoft.Xaml.Behaviors.Layout;
 using System;
 using System.Collections.Generic;
@@ -58,6 +59,7 @@ namespace CSProj.Class_Library.Game.UserControls
                         MovePiece();
 
                         
+                        
 
                         //clear valid moves for that piece
                         main.gameController.getSelectedCheckersPiece().ClearValidMoves();
@@ -106,6 +108,28 @@ namespace CSProj.Class_Library.Game.UserControls
                     }
                 }
 
+            }
+
+
+            switch (main.gameController.CheckersWinCheck())
+            {
+                case 0:
+                    break;
+                case 1:
+                    main.gameController.currentTimer.StopTimer();
+                    WinPopUp winScreenP1 = new WinPopUp(1);
+                    winScreenP1.ShowDialog();
+
+                    break;
+                case 2:
+                    main.gameController.currentTimer.StopTimer();
+                    WinPopUp winScreenP2 = new WinPopUp(2);
+                    winScreenP2.ShowDialog();
+
+                    break;
+                case -1:
+                    MessageBox.Show("An error has occured, both piece types are not on grid.");
+                    break;
             }
         }
 

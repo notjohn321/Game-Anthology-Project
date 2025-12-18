@@ -42,7 +42,7 @@ namespace CSProj.Class_Library.Game.UserControls
             dispatchTimer.Interval = new TimeSpan(0, 0, 1);
         }
 
-        private string ConvertToTimeFormat(int secondsInput)
+        public string ConvertToTimeFormat(int secondsInput)
         {
             //convert the int into a date time format MM:SS
             int minutes = secondsInput / 60;
@@ -196,7 +196,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
         //getters and setters
 
-        public float getCurrentTime()
+        public int getCurrentTime()
         {
             return CurrentTime;
         }
