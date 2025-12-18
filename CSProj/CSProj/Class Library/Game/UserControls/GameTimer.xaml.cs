@@ -42,27 +42,24 @@ namespace CSProj.Class_Library.Game.UserControls
             dispatchTimer.Interval = new TimeSpan(0, 0, 1);
         }
 
-        private void dispatchTimer_Tick(object sender, EventArgs e)
+        private string ConvertToTimeFormat(int secondsInput)
         {
-            //increment the time the game lasts for
-            CurrentTime++;
-
             //convert the int into a date time format MM:SS
-            int minutes = CurrentTime / 60;
-            int seconds = CurrentTime % 60;
+            int minutes = secondsInput / 60;
+            int seconds = secondsInput % 60;
             string MainTimerString;
 
 
             //makes the UI look good by adding trailing or leading 0s
-            if(minutes < 10 && seconds >= 10)
+            if (minutes < 10 && seconds >= 10)
             {
                 MainTimerString = "0" + minutes + ":" + seconds;
             }
-            else if(minutes < 10 && seconds < 10)
+            else if (minutes < 10 && seconds < 10)
             {
                 MainTimerString = "0" + minutes + ":0" + seconds;
             }
-            else if(minutes >= 10 && seconds < 10)
+            else if (minutes >= 10 && seconds < 10)
             {
                 MainTimerString = minutes + ":0" + seconds;
             }
@@ -70,10 +67,40 @@ namespace CSProj.Class_Library.Game.UserControls
             {
                 MainTimerString = (minutes + ":" + seconds);
             }
-            
-            
+
+            return MainTimerString;
+        }
+
+        private void dispatchTimer_Tick(object sender, EventArgs e)
+        {
+            //fix the P1Time or P2Time size
+            Player1Timer.FontSize = 30;
+            Player2Timer.FontSize = 30;
+
+            if(P1Time == 0) //if time runs out for P1
+            {
+                //GameController set win for P1
+                RanOut();
+                return;
+            }else if (P2Time == 0)
+            {
+                //GameController set win for P2
+                RanOut();
+                return;
+            }
+
+
+            //increment the time the game lasts for
+            CurrentTime++;
+
+            //convert the int into a date time format MM:SS
+            int minutes = CurrentTime / 60;
+            int seconds = CurrentTime % 60;
+
             //update the timer's text
+            string MainTimerString = ConvertToTimeFormat(CurrentTime);
             MainTimer.Text = MainTimerString;
+
 
             //if it's player 1's turn
             if (main.gameController.ReturnIfPlayer1Turn())
@@ -81,13 +108,15 @@ namespace CSProj.Class_Library.Game.UserControls
                 //decrement the time
                 P1Time--;
 
-                //convert into a date time format MM:SS
-                minutes = P1Time / 60;
-                seconds = P1Time % 60;
-                string P1TimeString = "0" + minutes + ":" + seconds;
-                
                 //update the timer's text
+                string P1TimeString = ConvertToTimeFormat(P1Time);
                 Player1Timer.Text = P1TimeString;
+
+                //time running out
+                if(P1Time < 60)
+                {
+                    RunningOut(true);
+                }
 
             }
             else //else if it's player 2's turn
@@ -95,39 +124,60 @@ namespace CSProj.Class_Library.Game.UserControls
                 //decrement the time
                 P2Time--;
 
-                //convert into a date time format MM:SS
-                minutes = P2Time / 60;
-                seconds = P2Time % 60;
-                string P2TimeString = "0" + minutes + ":" + seconds;
-
                 //update the timer's text
+                string P2TimeString = ConvertToTimeFormat(P2Time);
                 Player2Timer.Text = P2TimeString;
+
+                //time running out
+                if (P2Time < 60)
+                {
+                    RunningOut(false);
+                }
             }
+
+
         }
 
 
         //methods
 
-        void RunningOut()
+        void RunningOut(bool Player1)
         {
-
+            //updates the P1 Text
+            if (Player1)
+            {
+                Player1Timer.FontSize += 10;
+            }
+            else //updates the P2 Text
+            {
+                Player2Timer.FontSize += 10;
+            }
         }
 
         void RanOut()
         {
-
+            //play ending sound
+            //do game over screen
+            StopTimer();
         }
 
-        public void InitializeTimer()
+        public void InitializeTimer(int _p1Time, int _p2Time)
         {
             //set the values as needed
             CurrentTime = 0;
-            P1Time = 300;
-            P2Time = 300;
+            P1Time = _p1Time;
+            P2Time = _p2Time;
 
-            //temporary : soon will make it different depending on starting times
-            Player1Timer.Text = "05:00";
-            Player2Timer.Text = "05:00";
+
+            //make the time strings look nice for the User
+            string P1TimeString, P2TimeString;
+
+            P1TimeString = ConvertToTimeFormat(P1Time);
+            P2TimeString = ConvertToTimeFormat(P2Time);
+
+            //update the timer's text
+            Player1Timer.Text = P1TimeString;
+            Player2Timer.Text = P2TimeString;
             MainTimer.Text = "00:00";
 
             //start timer

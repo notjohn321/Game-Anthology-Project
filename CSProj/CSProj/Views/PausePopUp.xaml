@@ -1,0 +1,17 @@
+﻿<controls:MetroWindow 
+        xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+        x:Class="CSProj.Views.PausePopUp"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CSProj.Views"
+        mc:Ignorable="d"
+        Title="PausePopUp" Height="450" Width="800">
+    
+    <Grid>
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="50" FontWeight="Bold" Margin="70">YOU ARE PAUSED</TextBlock>
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="50" FontWeight="Bold">PRESS 'P' TO UNPAUSE</TextBlock>
+    </Grid>
+    
+</controls:MetroWindow>
