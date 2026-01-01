@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media.Imaging;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace CSProj.Class_Library.Game.UserControls
 {
@@ -23,7 +25,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public GameGrid currentGrid {  get; set; }
         private object[,] gridData { get; set; }
         private List<GridSpace> validMoves = new List<GridSpace>();
-        public MainWindow main = (MainWindow)Application.Current.MainWindow;
+        public MainWindow main = (MainWindow)System.Windows.Application.Current.MainWindow;
 
         public GridSpace(string path, bool _White, bool _Highlighted)
         {
@@ -58,8 +60,8 @@ namespace CSProj.Class_Library.Game.UserControls
                         RemovePieces();
                         MovePiece();
 
-                        
-                        
+
+
 
                         //clear valid moves for that piece
                         main.gameController.getSelectedCheckersPiece().ClearValidMoves();
@@ -71,6 +73,10 @@ namespace CSProj.Class_Library.Game.UserControls
                         //check if a piece was removed
                         if (RemovePieces())
                         {
+
+                            //add a piece to the list view for the removed piece.
+                            addPieceToListView();
+
                             //carry out valid move check again
                             int posX = main.gameController.getSelectedCheckersPiece().getPosition()[0];
                             int posY = main.gameController.getSelectedCheckersPiece().getPosition()[1];
@@ -185,10 +191,10 @@ namespace CSProj.Class_Library.Game.UserControls
 
             }
 
-            
 
 
-                return true;
+
+            return true;
 
 
         }
@@ -251,6 +257,33 @@ namespace CSProj.Class_Library.Game.UserControls
             //Refresh board
             currentGrid.RefreshBoard();
 
+        }
+
+        public void addPieceToListView()
+        {
+            //check whose turn it is to make sure the right piece is added
+            if (main.gameController.ReturnIfPlayer1Turn())
+            {
+                //-----------add a black piece to player 1 list view
+
+                //make an image object
+                System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
+
+                //add that image to the listView
+                main.gameController.player1ListView.Items.Add(iconImage);
+                main.gameController.player1ListView.Items.Refresh();
+            }
+            else
+            {
+                //---------add a white piece to player 2 list view
+
+                //make an image object
+                System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
+
+                //add that image to the listView
+                main.gameController.player2ListView.Items.Add(iconImage);
+                main.gameController.player2ListView.Items.Refresh();
+            }
         }
 
     }

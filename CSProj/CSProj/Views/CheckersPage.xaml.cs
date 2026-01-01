@@ -38,6 +38,9 @@ namespace CSProj.Views
             main.gameController.currentGrid = Gridsss;
             main.gameController.currentTimer = CheckersGameTimer;
 
+            //set the listviews in gameController
+            main.gameController.player1ListView = Player1ListView;
+            main.gameController.player2ListView = Player2ListView;
 
             
         }

@@ -27,12 +27,13 @@ namespace CSProj.Class_Library.Game.UserControls
         private List<object> PreviousMoveList = new List<object>();
 
         private bool GameInProgress = false;
-
         public GameTimer currentTimer { get; set; }
 
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
         private List<GridSpace> validMoves { get; set; }
+        public ListView player1ListView { get; set; }
+        public ListView player2ListView { get; set; }
 
 
         
@@ -57,15 +58,20 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void EndGame()
         {
+            //clear all values
             GameInProgress = false;
             player1Turn = true;
             currentGrid = null;
             currentTimer = null;
 
-            //checkers
+            //clear all values related to checkers
             selectedCheckersPiece = null;
             validMoves = null;
             PreviousMoveList = null;
+            player1ListView.Items.Clear();
+            player2ListView.Items.Clear();
+            player1ListView = null;
+            player2ListView = null;
         }
 
         public int CheckersWinCheck() // 0 = Nothing, 1 = P1 win, 2 = P2 win

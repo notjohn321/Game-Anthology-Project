@@ -19,6 +19,22 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
 
+        <ListView Grid.Row="1" x:Name="Player1ListView" Background="Transparent">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\iconTest2.png"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        
+        <ListView Grid.Row="1" Grid.Column="2" x:Name="Player2ListView" Background="Transparent">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\TestImage3.png"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        
         <checkers:GameTimer Grid.Row="0" Grid.Column="1" x:Name="CheckersGameTimer" Margin="0,0,0,329" Grid.RowSpan="2"></checkers:GameTimer>
         
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="0">Pieces P1</Label>
