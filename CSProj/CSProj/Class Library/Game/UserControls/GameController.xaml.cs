@@ -28,12 +28,16 @@ namespace CSProj.Class_Library.Game.UserControls
 
         private bool GameInProgress = false;
         public GameTimer currentTimer { get; set; }
+        public Label player1TurnText { get; set; }
+        public Label player2TurnText {  get; set; }
+
 
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
         private List<GridSpace> validMoves { get; set; }
         public ListView player1ListView { get; set; }
         public ListView player2ListView { get; set; }
+        public bool DoubleMove { get; set; }
 
 
         
@@ -53,7 +57,20 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void TurnTaken()
         {
+            //swap the player turn text.
+            if (player1Turn)
+            {
+                player1TurnText.Visibility = Visibility.Hidden;
+                player2TurnText.Visibility= Visibility.Visible;
+            }
+            else
+            {
+                player1TurnText.Visibility = Visibility.Visible;
+                player2TurnText.Visibility = Visibility.Hidden;
+
+            }
             player1Turn = !player1Turn;
+            
         }
 
         public void EndGame()

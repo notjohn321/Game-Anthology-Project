@@ -1,5 +1,7 @@
-﻿using System;
+﻿using CSProj.Views;
+using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -76,8 +78,10 @@ namespace CSProj.Class_Library.Game.UserControls
             //fix the P1Time or P2Time size
             Player1Timer.FontSize = 30;
             Player2Timer.FontSize = 30;
+            Player1Timer.Foreground = Brushes.Black;
+            Player2Timer.Foreground = Brushes.Black;
 
-            if(P1Time == 0) //if time runs out for P1
+            if (P1Time == 0) //if time runs out for P1
             {
                 //GameController set win for P1
                 RanOut();
@@ -147,17 +151,31 @@ namespace CSProj.Class_Library.Game.UserControls
             if (Player1)
             {
                 Player1Timer.FontSize += 10;
+                Player1Timer.Foreground = Brushes.Red;
             }
             else //updates the P2 Text
             {
                 Player2Timer.FontSize += 10;
+                Player2Timer.Foreground = Brushes.Red;
             }
         }
 
         void RanOut()
         {
             //play ending sound
-            //do game over screen
+            
+            //figure out which player lost due to time
+            if(P1Time == 0)
+            {
+                WinPopUp winScreenP2 = new WinPopUp(2);
+                winScreenP2.ShowDialog();
+            }
+            else if(P2Time == 0)
+            {
+                WinPopUp winScreenP1 = new WinPopUp(1);
+                winScreenP1.ShowDialog();
+            }
+
             StopTimer();
         }
 

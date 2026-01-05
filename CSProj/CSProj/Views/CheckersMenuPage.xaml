@@ -10,6 +10,8 @@
       Title="CheckersMenuPage">
 
     <Grid>
+        <Label FontSize="25" VerticalAlignment="Top" HorizontalAlignment="Right" FontWeight="Bold" Margin="20">Remember: Press 'p' to Pause!</Label>
+
         <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
@@ -30,6 +32,7 @@
         <Label Grid.Row="1" FontSize="20" VerticalAlignment="Center">ELO [Local]</Label>
         <Label Grid.Row="1" FontSize="20" VerticalAlignment="Bottom">ELO [AI]</Label>
 
+            
         <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Top">2222</Label>
         <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Center">2222]</Label>
         <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Bottom">2222]</Label>

@@ -44,6 +44,9 @@ namespace CSProj.Class_Library.Game.UserControls
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
             //MessageBox.Show("Clicked Grid Space!!!!!");
+
+            
+
             gridData = main.gameController.currentGrid.returnGridData();
             //check if a piece is selected
             if (main.gameController.getSelectedCheckersPiece() != null)
@@ -101,13 +104,17 @@ namespace CSProj.Class_Library.Game.UserControls
                             main.gameController.getSelectedCheckersPiece().ClearValidMoves();
                             main.gameController.setSelectedCheckersPiece(null);
                             main.gameController.setValidMoves(null);
-
+                            main.gameController.DoubleMove = false;
 
                             //refresh to get rid of highlights
                             main.gameController.currentGrid.RefreshBoard();
 
                             //swap turns
                             main.gameController.TurnTaken();
+                        }
+                        else
+                        {
+                            main.gameController.DoubleMove = true;
                         }
 
                         break;
@@ -226,12 +233,14 @@ namespace CSProj.Class_Library.Game.UserControls
             {
                 //using gameController since thats a by-reference variable
                 main.gameController.getSelectedCheckersPiece().Promoted = true;
+
             }
             //if player 2 & at the bottom of board
             else if (!selectedPiece.Player1 && thisPosY == 7)
             {
                 //using gameController since thats a by-reference variable
                 main.gameController.getSelectedCheckersPiece().Promoted = true;
+                
             }
 
             //update GridData with the new pieces

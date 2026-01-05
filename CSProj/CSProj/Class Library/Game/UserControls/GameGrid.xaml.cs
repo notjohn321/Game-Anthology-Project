@@ -95,12 +95,12 @@ namespace CSProj.Class_Library.Game.UserControls
                                 if(i < 3) //top rows are player 2
                                 {
                                     //player 2 piece
-                                    GridData[i, j] = new CheckersPiece("Images/TestImage3.png", false, false);
+                                    GridData[i, j] = new CheckersPiece("Images/Player2Piece.png", false, false);
                                 }
                                 else if(i > 4) //bottom rows are player 1
                                 {
                                     //player 1 piece
-                                    GridData[i,j] = new CheckersPiece("Images/iconTest2.png", true, false);
+                                    GridData[i,j] = new CheckersPiece("Images/Player1Piece.png", true, false);
                                 }
                                 else
                                 {
@@ -153,23 +153,60 @@ namespace CSProj.Class_Library.Game.UserControls
                                 //if player 1 piece
                                 if (piece.Player1)
                                 {
-                                    piece.setIcon("Images/Player1PreviouslyMoved.png");
+                                    //check if promoted
+                                    if (piece.Promoted)
+                                    {
+                                        piece.setIcon("Images/Player1PiecePromotedPreviouslyMoved.png");
+                                    }
+                                    else
+                                    {
+                                        piece.setIcon("Images/Player1PreviouslyMoved.png");
+                                    }
+
                                 }
                                 else
                                 {
-                                    piece.setIcon("Images/Player2PreviouslyMoved.png");
+                                    //check if promoted
+                                    if (piece.Promoted) 
+                                    {
+                                        piece.setIcon("Images/Player2PiecePromotedPreviouslyMoved.png");
+                                    }
+                                    else
+                                    {
+                                        piece.setIcon("Images/Player2PreviouslyMoved.png");
+                                    }
+                                    
                                 }
 
                             }
                             else
                             {
+                                //check which colour it should be
                                 if (piece.Player1)
                                 {
-                                    piece.setIcon("Images/iconTest2.png");
+                                    //check if its promoted
+                                    if (piece.Promoted)
+                                    {
+                                        piece.setIcon("Images/Player1PiecePromoted.png");
+                                    }
+                                    else
+                                    {
+                                        piece.setIcon("Images/Player1Piece.png");
+                                    }
+                                    
                                 }
                                 else
                                 {
-                                    piece.setIcon("Images/TestImage3.png");
+                                    //check if its promoted
+                                    if (piece.Promoted)
+                                    {
+                                        piece.setIcon("Images/Player2PiecePromoted.png");
+                                    }
+                                    else
+                                    {
+                                        piece.setIcon("Images/Player2Piece.png");
+                                    }
+                                    
                                 }
                             }
 
@@ -234,11 +271,6 @@ namespace CSProj.Class_Library.Game.UserControls
 
                 }
             }
-        }
-
-        public void HighlightValidMoves()
-        {
-
         }
 
         //battleships exclusive

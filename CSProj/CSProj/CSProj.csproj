@@ -14,14 +14,30 @@
     <None Remove="Images\GridWhiteHighlighted.png" />
     <None Remove="Images\GridWhitePreviouslyMoved.png" />
     <None Remove="Images\iconTest.png" />
-    <None Remove="Images\iconTest2.png" />
+    <None Remove="Images\Player1Piece.png" />
+    <None Remove="Images\Player1PiecePromoted.png" />
+    <None Remove="Images\Player1PiecePromotedPreviouslyMoved.png" />
     <None Remove="Images\Player1PreviouslyMoved.png" />
+    <None Remove="Images\Player2Piece.png" />
+    <None Remove="Images\Player2PiecePromoted.png" />
+    <None Remove="Images\Player2PiecePromotedPreviouslyMoved.png" />
     <None Remove="Images\Player2PreviouslyMoved.png" />
-    <None Remove="Images\TestImage3.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Images\Player1PiecePromoted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Player1PiecePromotedPreviouslyMoved.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Player1PreviouslyMoved.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Player2PiecePromoted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Player2PiecePromotedPreviouslyMoved.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Player2PreviouslyMoved.png">
@@ -48,10 +64,10 @@
     <Content Include="Images\iconTest.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\iconTest2.png">
+    <Content Include="Images\Player1Piece.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\TestImage3.png">
+    <Content Include="Images\Player2Piece.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

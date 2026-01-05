@@ -22,7 +22,7 @@
         <ListView Grid.Row="1" x:Name="Player1ListView" Background="Transparent">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\TestImage3.png"/>
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Player2Piece.png"/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
@@ -30,7 +30,7 @@
         <ListView Grid.Row="1" Grid.Column="2" x:Name="Player2ListView" Background="Transparent">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\iconTest2.png"/>
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Player1Piece.png"/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
@@ -39,6 +39,9 @@
         
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="0">Pieces P1</Label>
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="2">Pieces P2</Label>
+
+        <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="0" Visibility="Visible" x:Name="Player1TurnTXT" Foreground="IndianRed">Player 1 Turn</Label>
+        <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="2" Visibility="Hidden" x:Name="Player2TurnTXT" Foreground="IndianRed">Player 2 Turn</Label>
         
         <checkers:GameGrid Grid.Row="1" Grid.Column="1" x:Name="Gridsss"></checkers:GameGrid>
 

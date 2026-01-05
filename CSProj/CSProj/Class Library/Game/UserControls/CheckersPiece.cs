@@ -38,7 +38,12 @@ namespace CSProj.Class_Library.Game.UserControls
         //Will show the highlighted spots depending on what moves are valid 
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
-            //MessageBox.Show("Clicked Checker Piece!!!!!");
+
+            //check if there is a double move occuring
+            if (main.gameController.DoubleMove)
+            {
+                return;
+            }
 
             //if the piece is not selected
             if (!Selected)

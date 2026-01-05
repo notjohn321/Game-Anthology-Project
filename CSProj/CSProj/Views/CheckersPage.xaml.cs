@@ -42,6 +42,11 @@ namespace CSProj.Views
             main.gameController.player1ListView = Player1ListView;
             main.gameController.player2ListView = Player2ListView;
 
+            //set the Turn Labels
+            main.gameController.player1TurnText = Player1TurnTXT;
+            main.gameController.player2TurnText = Player2TurnTXT;
+
+
             
         }
 
