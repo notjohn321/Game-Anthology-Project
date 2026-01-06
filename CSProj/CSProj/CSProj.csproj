@@ -25,49 +25,49 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Images\Player1PiecePromoted.png">
+    <Content Include="Images\Checkers\Player1PiecePromoted.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Player1PiecePromotedPreviouslyMoved.png">
+    <Content Include="Images\Checkers\Player1PiecePromotedPreviouslyMoved.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Player1PreviouslyMoved.png">
+    <Content Include="Images\Checkers\Player1PreviouslyMoved.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Player2PiecePromoted.png">
+    <Content Include="Images\Checkers\Player2PiecePromoted.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Player2PiecePromotedPreviouslyMoved.png">
+    <Content Include="Images\Checkers\Player2PiecePromotedPreviouslyMoved.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Player2PreviouslyMoved.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="Images\GridWhitePreviouslyMoved.png">
+    <Content Include="Images\Checkers\Player2PreviouslyMoved.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Images\GridBlack.png">
+    <Content Include="Images\Checkers\GridWhitePreviouslyMoved.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\GridWhite.png">
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Images\Checkers\GridBlack.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\GridWhiteHighlighted.png">
+    <Content Include="Images\Checkers\GridWhite.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\iconTest.png">
+    <Content Include="Images\Checkers\GridWhiteHighlighted.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Player1Piece.png">
+    <Content Include="Images\Checkers\iconTest.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Player2Piece.png">
+    <Content Include="Images\Checkers\Player1Piece.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Checkers\Player2Piece.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

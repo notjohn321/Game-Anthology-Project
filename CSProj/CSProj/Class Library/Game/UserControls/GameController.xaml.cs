@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CSProj.Class_Library.Accounts;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -30,6 +31,8 @@ namespace CSProj.Class_Library.Game.UserControls
         public GameTimer currentTimer { get; set; }
         public Label player1TurnText { get; set; }
         public Label player2TurnText {  get; set; }
+        public PlayerAccount player1Account { get; set; }
+        public PlayerAccount player2Account { get; set; }
 
 
         //checkers exclusive
@@ -83,12 +86,9 @@ namespace CSProj.Class_Library.Game.UserControls
 
             //clear all values related to checkers
             selectedCheckersPiece = null;
-            validMoves = null;
-            PreviousMoveList = null;
+            PreviousMoveList.Clear();
             player1ListView.Items.Clear();
             player2ListView.Items.Clear();
-            player1ListView = null;
-            player2ListView = null;
         }
 
         public int CheckersWinCheck() // 0 = Nothing, 1 = P1 win, 2 = P2 win

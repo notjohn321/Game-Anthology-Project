@@ -175,7 +175,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
             if (thisSpace.White) // if the grid space is white
             {
-                GridSpace piece = new GridSpace("Images/GridWhite.png", true, false);
+                GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
                 piece.setPosition(new int[] { newPosX, newPosY });
 
                 gridData[newPosY, newPosX] = piece;
@@ -187,7 +187,7 @@ namespace CSProj.Class_Library.Game.UserControls
             }
             else
             {
-                GridSpace piece = new GridSpace("Images/GridBlack.png", false, false);
+                GridSpace piece = new GridSpace("Images/Checkers/GridBlack.png", false, false);
                 piece.setPosition(new int[] { newPosX, newPosY });
 
                 gridData[newPosY, newPosX] = piece;

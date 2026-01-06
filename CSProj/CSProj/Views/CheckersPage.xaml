@@ -22,7 +22,7 @@
         <ListView Grid.Row="1" x:Name="Player1ListView" Background="Transparent">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Player2Piece.png"/>
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Checkers\Player2Piece.png"/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
@@ -30,7 +30,7 @@
         <ListView Grid.Row="1" Grid.Column="2" x:Name="Player2ListView" Background="Transparent">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Player1Piece.png"/>
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Checkers\Player1Piece.png"/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>

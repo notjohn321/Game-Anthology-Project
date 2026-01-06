@@ -30,12 +30,22 @@ namespace CSProj.Views
 
         }
 
-        //go to CheckersPage
+        //Open Local Player Grid to sign in
         public void PlayLocalBTN(object sender, RoutedEventArgs e)
         {
-            main.gameController.setGameInProgress(true);
-            main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
+            LocalPlayGrid.Visibility = Visibility.Visible;
+
         }
 
+        //submitted account details and pressed send
+        public void PlayWithAccount(object sender, RoutedEventArgs e)
+        {
+            //validate account
+            //if account found, add that account to gamecontroller and then move on
+            //otherwise throw error
+
+            //main.gameController.setGameInProgress(true);
+            //main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
+        }
     }
 }

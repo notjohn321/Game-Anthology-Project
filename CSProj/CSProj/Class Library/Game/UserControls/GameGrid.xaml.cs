@@ -95,23 +95,23 @@ namespace CSProj.Class_Library.Game.UserControls
                                 if(i < 3) //top rows are player 2
                                 {
                                     //player 2 piece
-                                    GridData[i, j] = new CheckersPiece("Images/Player2Piece.png", false, false);
+                                    GridData[i, j] = new CheckersPiece("Images/Checkers/Player2Piece.png", false, false);
                                 }
                                 else if(i > 4) //bottom rows are player 1
                                 {
                                     //player 1 piece
-                                    GridData[i,j] = new CheckersPiece("Images/Player1Piece.png", true, false);
+                                    GridData[i,j] = new CheckersPiece("Images/Checkers/Player1Piece.png", true, false);
                                 }
                                 else
                                 {
                                     //white space
-                                    GridData[i, j] = new GridSpace("Images/GridWhite.png", true,false);
+                                    GridData[i, j] = new GridSpace("Images/Checkers/GridWhite.png", true,false);
                                 }
                             }
                             else
                             {
                                 //black space
-                                GridData[i,j] = new GridSpace("Images/GridBlack.png", false, false); ;
+                                GridData[i,j] = new GridSpace("Images/Checkers/GridBlack.png", false, false); ;
                             }
                             
 
@@ -156,11 +156,11 @@ namespace CSProj.Class_Library.Game.UserControls
                                     //check if promoted
                                     if (piece.Promoted)
                                     {
-                                        piece.setIcon("Images/Player1PiecePromotedPreviouslyMoved.png");
+                                        piece.setIcon("Images/Checkers/Player1PiecePromotedPreviouslyMoved.png");
                                     }
                                     else
                                     {
-                                        piece.setIcon("Images/Player1PreviouslyMoved.png");
+                                        piece.setIcon("Images/Checkers/Player1PreviouslyMoved.png");
                                     }
 
                                 }
@@ -169,11 +169,11 @@ namespace CSProj.Class_Library.Game.UserControls
                                     //check if promoted
                                     if (piece.Promoted) 
                                     {
-                                        piece.setIcon("Images/Player2PiecePromotedPreviouslyMoved.png");
+                                        piece.setIcon("Images/Checkers/Player2PiecePromotedPreviouslyMoved.png");
                                     }
                                     else
                                     {
-                                        piece.setIcon("Images/Player2PreviouslyMoved.png");
+                                        piece.setIcon("Images/Checkers/Player2PreviouslyMoved.png");
                                     }
                                     
                                 }
@@ -187,11 +187,11 @@ namespace CSProj.Class_Library.Game.UserControls
                                     //check if its promoted
                                     if (piece.Promoted)
                                     {
-                                        piece.setIcon("Images/Player1PiecePromoted.png");
+                                        piece.setIcon("Images/Checkers/Player1PiecePromoted.png");
                                     }
                                     else
                                     {
-                                        piece.setIcon("Images/Player1Piece.png");
+                                        piece.setIcon("Images/Checkers/Player1Piece.png");
                                     }
                                     
                                 }
@@ -200,11 +200,11 @@ namespace CSProj.Class_Library.Game.UserControls
                                     //check if its promoted
                                     if (piece.Promoted)
                                     {
-                                        piece.setIcon("Images/Player2PiecePromoted.png");
+                                        piece.setIcon("Images/Checkers/Player2PiecePromoted.png");
                                     }
                                     else
                                     {
-                                        piece.setIcon("Images/Player2Piece.png");
+                                        piece.setIcon("Images/Checkers/Player2Piece.png");
                                     }
                                     
                                 }
@@ -239,16 +239,16 @@ namespace CSProj.Class_Library.Game.UserControls
 
                             if (piece.Highlighted)
                             {
-                                piece.setIcon("Images/GridWhiteHighlighted.png");
+                                piece.setIcon("Images/Checkers/GridWhiteHighlighted.png");
                             }
                             else if(!piece.Highlighted && piece.White)
                             {
-                                piece.setIcon("Images/GridWhite.png");
+                                piece.setIcon("Images/Checkers/GridWhite.png");
                             }
 
                             if (piece.PreviousMove && !piece.Highlighted)
                             {
-                                piece.setIcon("Images/GridWhitePreviouslyMoved.png");
+                                piece.setIcon("Images/Checkers/GridWhitePreviouslyMoved.png");
                             }
 
                             piece.setPosition(new int[2] { i, j });   //given as X,Y
