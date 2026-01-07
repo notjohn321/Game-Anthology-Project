@@ -45,7 +45,7 @@
                 <Button Grid.Column="2" Grid.Row="2" x:Name="SubmitAccountBTN" Click="PlayWithAccount">SUBMIT</Button>
             </Grid>
 
-            <Button Grid.Row="2" FontSize="20" FontWeight="Bold">PLAY AGAINST GUEST</Button>
+            <Button Grid.Row="2" FontSize="20" FontWeight="Bold" Click="PlayWithGuest">PLAY AGAINST GUEST</Button>
         </Grid>
         
         <Grid>

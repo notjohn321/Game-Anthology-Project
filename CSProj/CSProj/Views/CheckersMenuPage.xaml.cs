@@ -1,4 +1,6 @@
-﻿using CSProj.Navigation;
+﻿using CSProj.Class_Library.Accounts;
+using CSProj.Class_Library.Game.UserControls;
+using CSProj.Navigation;
 using CSProj.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -23,6 +25,7 @@ namespace CSProj.Views
     public partial class CheckersMenuPage : Page
     {
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
+        public AccountCommands accountCommands = new AccountCommands();
 
         public CheckersMenuPage()
         {
@@ -40,12 +43,57 @@ namespace CSProj.Views
         //submitted account details and pressed send
         public void PlayWithAccount(object sender, RoutedEventArgs e)
         {
-            //validate account
-            //if account found, add that account to gamecontroller and then move on
-            //otherwise throw error
+            //find account via details
+            string username = usernameTB.Text;
+            string password = passwordTB.Password;
 
-            //main.gameController.setGameInProgress(true);
-            //main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
+            PlayerAccount player2Account = new PlayerAccount();
+            player2Account = accountCommands.AccountViaDetails(username, password);
+
+
+            //if there is a null error, the details are wrong, so popup saying something's wrong
+            if(player2Account.ID == -1)
+            {
+                MessageBox.Show("Details Do Not Match Any Accounts");
+                return;
+            }
+            else
+            {
+                //set account details in gameController
+                main.gameController.player1Account = main._PlayerAccount;
+                main.gameController.player2Account = player2Account;
+
+                //if the two accounts are the same, then that must be stopped to prevent glitching.
+                if(accountCommands.AccountsMatch(main.gameController.player1Account, main.gameController.player2Account))
+                {
+                    MessageBox.Show("Both Accounts Are The Same.");
+                    main.gameController.player1Account = null;
+                    main.gameController.player2Account = null;
+                    return;
+                }
+                
+
+                //start the game and change pages
+                main.gameController.setGameInProgress(true);
+                main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
+            }
+
+
+        }
+
+        public void PlayWithGuest(object sender, RoutedEventArgs e)
+        {
+            //set player 2 as guest, and find the player 1 account
+            PlayerAccount player2Account = new PlayerAccount(-2, "Guest", "Guest");
+            PlayerAccount player1Account = main._PlayerAccount;
+
+            //set those within gamecontroller
+            main.gameController.player1Account = player1Account;
+            main.gameController.player2Account = player2Account;
+
+            //start the game and change pages
+            main.gameController.setGameInProgress(true);
+            main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
         }
     }
 }
