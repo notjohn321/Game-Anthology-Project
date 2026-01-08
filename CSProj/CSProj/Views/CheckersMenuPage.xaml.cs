@@ -60,11 +60,21 @@ namespace CSProj.Views
             else
             {
                 //set account details in gameController
-                main.gameController.player1Account = main._PlayerAccount;
-                main.gameController.player2Account = player2Account;
+                //if player 1 = white...
+                if (PlayerOneWhiteBool.IsChecked == true)
+                {
+                    main.gameController.player1Account = main._PlayerAccount;
+                    main.gameController.player2Account = player2Account;
+                }
+                else
+                {
+                    main.gameController.player2Account = main._PlayerAccount;
+                    main.gameController.player1Account = player2Account;
+                }
+
 
                 //if the two accounts are the same, then that must be stopped to prevent glitching.
-                if(accountCommands.AccountsMatch(main.gameController.player1Account, main.gameController.player2Account))
+                if (accountCommands.AccountsMatch(main.gameController.player1Account, main.gameController.player2Account))
                 {
                     MessageBox.Show("Both Accounts Are The Same.");
                     main.gameController.player1Account = null;
@@ -87,9 +97,18 @@ namespace CSProj.Views
             PlayerAccount player2Account = new PlayerAccount(-2, "Guest", "Guest");
             PlayerAccount player1Account = main._PlayerAccount;
 
-            //set those within gamecontroller
-            main.gameController.player1Account = player1Account;
-            main.gameController.player2Account = player2Account;
+            //set account details in gameController
+            //if player 1 = white...
+            if (PlayerOneWhiteBool.IsChecked == true)
+            {
+                main.gameController.player1Account = player1Account;
+                main.gameController.player2Account = player2Account;
+            }
+            else
+            {
+                main.gameController.player2Account = player1Account;
+                main.gameController.player1Account = player2Account;
+            }
 
             //start the game and change pages
             main.gameController.setGameInProgress(true);
