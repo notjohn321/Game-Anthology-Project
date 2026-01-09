@@ -36,8 +36,11 @@
             <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="1" VerticalAlignment="Center" Padding="50,20,0,0" >Time Spent Playing:</TextBlock>
             <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="1" VerticalAlignment="Center" Padding="10,20,0,0" Grid.Column="1" x:Name="TimeText">Time</TextBlock>
 
-            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Center" Padding="50,10,0,0" >Experience Gained:</TextBlock>
-            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1">EXP</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Top" Padding="110,06,0,0" >Player 1 EXP:</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Top" Padding="10,06,0,0" Grid.Column="1" x:Name="Player1EXPText">EXP</TextBlock>
+
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Bottom" Padding="110,0,0,0" >Player 2 EXP:</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Bottom" Padding="10,10,0,0" Grid.Column="1" x:Name="Player2EXPText">EXP</TextBlock>
 
             <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="3" VerticalAlignment="Center" Padding="110,10,0,0" >Player 1 Elo:</TextBlock>
             <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="3" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1">+- ELO</TextBlock>

@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls;
+﻿using CSProj.Class_Library.Game;
+using MahApps.Metro.Controls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +22,7 @@ namespace CSProj.Views
     public partial class WinPopUp : MetroWindow
     {
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
+        private LevellingSystem levellingSystem = new LevellingSystem();
 
         public WinPopUp(int playerWon)
         {
@@ -40,6 +42,13 @@ namespace CSProj.Views
 
             //convert to time, and use the current time to convert it.
             TimeText.Text = main.gameController.currentTimer.ConvertToTimeFormat(main.gameController.currentTimer.getCurrentTime());
+
+            //find the EXP gain from each player
+
+            int[] expGained  = levellingSystem.CalculateEXPGainedCheckers();
+
+            Player1EXPText.Text = "+" + expGained[0];
+            Player2EXPText.Text = "+" + expGained[1];
             
         }
 
