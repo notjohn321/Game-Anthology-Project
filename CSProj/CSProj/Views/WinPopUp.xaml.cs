@@ -44,9 +44,9 @@ namespace CSProj.Views
             TimeText.Text = main.gameController.currentTimer.ConvertToTimeFormat(main.gameController.currentTimer.getCurrentTime());
 
             //find the EXP gain from each player
-
             int[] expGained  = levellingSystem.CalculateEXPGainedCheckers();
 
+            //set the text correctly
             Player1EXPText.Text = "+" + expGained[0];
             Player2EXPText.Text = "+" + expGained[1];
             

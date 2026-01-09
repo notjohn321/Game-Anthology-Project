@@ -4,6 +4,7 @@ using Microsoft.Xaml.Behaviors.Layout;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,15 +25,15 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public GameGrid currentGrid {  get; set; }
         private object[,] gridData { get; set; }
-        private List<GridSpace> validMoves = new List<GridSpace>();
+        public List<GridSpace> validMoves = new List<GridSpace>();
         public MainWindow main = (MainWindow)System.Windows.Application.Current.MainWindow;
 
+        
         public GridSpace(string path, bool _White, bool _Highlighted)
         {
             InitializeComponent();
             setIcon(path);
 
-            
 
             White = _White;
             Highlighted = _Highlighted;
@@ -40,12 +41,9 @@ namespace CSProj.Class_Library.Game.UserControls
 
 
         //methods
-
+        
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
-            //MessageBox.Show("Clicked Grid Space!!!!!");
-
-            
 
             gridData = main.gameController.currentGrid.returnGridData();
             //check if a piece is selected
@@ -115,6 +113,112 @@ namespace CSProj.Class_Library.Game.UserControls
                         else
                         {
                             main.gameController.DoubleMove = true;
+                        }
+
+                        break;
+                    }
+                }
+
+            }
+
+
+            switch (main.gameController.CheckersWinCheck())
+            {
+                case 0:
+                    break;
+                case 1:
+                    main.gameController.currentTimer.StopTimer();
+                    WinPopUp winScreenP1 = new WinPopUp(1);
+                    winScreenP1.ShowDialog();
+
+                    break;
+                case 2:
+                    main.gameController.currentTimer.StopTimer();
+                    WinPopUp winScreenP2 = new WinPopUp(2);
+                    winScreenP2.ShowDialog();
+
+                    break;
+                case -1:
+                    MessageBox.Show("An error has occured, both piece types are not on grid.");
+                    break;
+            }
+        }
+
+        public void ClickedPieceAI()
+        {
+            gridData = main.gameController.currentGrid.returnGridData();
+            //check if a piece is selected
+            if (main.gameController.getSelectedCheckersPiece() != null)
+            {
+                //update the valid moves list and check if the pieces are the same
+                validMoves = main.gameController.getValidMoves();
+                foreach (GridSpace space in validMoves)
+                {
+                    //check if they are the same
+                    if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
+                    {
+                        //move the piece
+                        RemovePieces();
+                        MovePiece();
+
+
+
+
+                        //clear valid moves for that piece
+                        main.gameController.getSelectedCheckersPiece().ClearValidMoves();
+
+                        //refresh to get rid of highlights
+                        main.gameController.currentGrid.RefreshBoard();
+
+
+                        //check if a piece was removed
+                        if (RemovePieces())
+                        {
+
+                            //add a piece to the list view for the removed piece.
+                            addPieceToListView();
+
+                            //carry out valid move check again
+                            int posX = main.gameController.getSelectedCheckersPiece().getPosition()[0];
+                            int posY = main.gameController.getSelectedCheckersPiece().getPosition()[1];
+
+                            main.gameController.getSelectedCheckersPiece().FindValidMoves(1, new int[] { posX, posY });
+                            main.gameController.setValidMoves(main.gameController.getSelectedCheckersPiece().GetValidMoves());
+                            validMoves = main.gameController.getValidMoves();
+
+                            //fix new grid data
+                            main.gameController.currentGrid.setGridData(gridData);
+
+                            //refresh to get update highlights
+                            main.gameController.currentGrid.RefreshBoard();
+
+                        }
+
+                        //if there arent any other valid moves possiblem
+                        if (validMoves.Count <= 0)
+                        {
+
+                            main.gameController.getSelectedCheckersPiece().Selected = false;
+                            main.gameController.getSelectedCheckersPiece().ClearValidMoves();
+                            main.gameController.setSelectedCheckersPiece(null);
+                            main.gameController.setValidMoves(null);
+                            main.gameController.DoubleMove = false;
+
+                            //refresh to get rid of highlights
+                            main.gameController.currentGrid.RefreshBoard();
+
+                            //swap turns
+                            main.gameController.TurnTaken();
+                        }
+                        else
+                        {
+                            main.gameController.DoubleMove = true;
+
+                            //cast and find the nearest space to move to
+                            GridSpace movableSpace = main.gameController.getValidMoves()[0];
+
+                            //move to it
+                            movableSpace.ClickedPieceAI();
                         }
 
                         break;

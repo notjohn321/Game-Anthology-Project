@@ -1,4 +1,5 @@
 ﻿using CSProj.Class_Library.Accounts;
+using CSProj.Class_Library.AI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,7 +44,8 @@ namespace CSProj.Class_Library.Game.UserControls
         public bool DoubleMove { get; set; }
 
 
-        
+        //AI
+        public CheckersOpponent opp = new CheckersOpponent();
 
 
         //constructors and methods
@@ -63,16 +65,19 @@ namespace CSProj.Class_Library.Game.UserControls
             //swap the player turn text.
             if (player1Turn)
             {
+                player1Turn = !player1Turn;
                 player1TurnText.Visibility = Visibility.Hidden;
                 player2TurnText.Visibility= Visibility.Visible;
+                opp.MovePiece();
             }
             else
             {
+                player1Turn = !player1Turn;
                 player1TurnText.Visibility = Visibility.Visible;
                 player2TurnText.Visibility = Visibility.Hidden;
 
             }
-            player1Turn = !player1Turn;
+            
             
         }
 
