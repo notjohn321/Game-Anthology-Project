@@ -57,7 +57,6 @@ namespace CSProj.Class_Library.Game.UserControls
                     if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
                     {
                         //move the piece
-                        //MessageBox.Show("YEESSS YESS YESSS");
                         RemovePieces();
                         MovePiece();
 
@@ -151,79 +150,84 @@ namespace CSProj.Class_Library.Game.UserControls
             if (main.gameController.getSelectedCheckersPiece() != null)
             {
                 //update the valid moves list and check if the pieces are the same
-                validMoves = main.gameController.getValidMoves();
-                foreach (GridSpace space in validMoves)
+                validMoves = main.gameController.getSelectedCheckersPiece().GetValidMoves();
+
+                if(validMoves.Count != 0 )
                 {
-                    //check if they are the same
-                    if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
+                    foreach (GridSpace space in validMoves)
                     {
-                        //move the piece
-                        RemovePieces();
-                        MovePiece();
-
-
-
-
-                        //clear valid moves for that piece
-                        main.gameController.getSelectedCheckersPiece().ClearValidMoves();
-
-                        //refresh to get rid of highlights
-                        main.gameController.currentGrid.RefreshBoard();
-
-
-                        //check if a piece was removed
-                        if (RemovePieces())
+                        //check if they are the same
+                        if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
                         {
+                            //move the piece
+                            RemovePieces();
+                            MovePiece();
 
-                            //add a piece to the list view for the removed piece.
-                            addPieceToListView();
 
-                            //carry out valid move check again
-                            int posX = main.gameController.getSelectedCheckersPiece().getPosition()[0];
-                            int posY = main.gameController.getSelectedCheckersPiece().getPosition()[1];
 
-                            main.gameController.getSelectedCheckersPiece().FindValidMoves(1, new int[] { posX, posY });
-                            main.gameController.setValidMoves(main.gameController.getSelectedCheckersPiece().GetValidMoves());
-                            validMoves = main.gameController.getValidMoves();
 
-                            //fix new grid data
-                            main.gameController.currentGrid.setGridData(gridData);
-
-                            //refresh to get update highlights
-                            main.gameController.currentGrid.RefreshBoard();
-
-                        }
-
-                        //if there arent any other valid moves possiblem
-                        if (validMoves.Count <= 0)
-                        {
-
-                            main.gameController.getSelectedCheckersPiece().Selected = false;
+                            //clear valid moves for that piece
                             main.gameController.getSelectedCheckersPiece().ClearValidMoves();
-                            main.gameController.setSelectedCheckersPiece(null);
-                            main.gameController.setValidMoves(null);
-                            main.gameController.DoubleMove = false;
 
                             //refresh to get rid of highlights
                             main.gameController.currentGrid.RefreshBoard();
 
-                            //swap turns
-                            main.gameController.TurnTaken();
+
+                            //check if a piece was removed
+                            if (RemovePieces())
+                            {
+
+                                //add a piece to the list view for the removed piece.
+                                addPieceToListView();
+
+                                //carry out valid move check again
+                                int posX = main.gameController.getSelectedCheckersPiece().getPosition()[0];
+                                int posY = main.gameController.getSelectedCheckersPiece().getPosition()[1];
+
+                                main.gameController.getSelectedCheckersPiece().FindValidMoves(1, new int[] { posX, posY });
+                                main.gameController.setValidMoves(main.gameController.getSelectedCheckersPiece().GetValidMoves());
+                                validMoves = main.gameController.getValidMoves();
+
+                                //fix new grid data
+                                main.gameController.currentGrid.setGridData(gridData);
+
+                                //refresh to get update highlights
+                                main.gameController.currentGrid.RefreshBoard();
+
+                            }
+
+                            //if there arent any other valid moves possiblem
+                            if (validMoves.Count <= 0)
+                            {
+
+                                main.gameController.getSelectedCheckersPiece().Selected = false;
+                                main.gameController.getSelectedCheckersPiece().ClearValidMoves();
+                                main.gameController.setSelectedCheckersPiece(null);
+                                main.gameController.setValidMoves(null);
+                                main.gameController.DoubleMove = false;
+
+                                //refresh to get rid of highlights
+                                main.gameController.currentGrid.RefreshBoard();
+
+                                //swap turns
+                                main.gameController.TurnTaken();
+                            }
+                            else
+                            {
+                                main.gameController.DoubleMove = true;
+
+                                //cast and find the nearest space to move to
+                                GridSpace movableSpace = main.gameController.getValidMoves()[0];
+
+                                //move to it
+                                movableSpace.ClickedPieceAI();
+                            }
+
+                            break;
                         }
-                        else
-                        {
-                            main.gameController.DoubleMove = true;
-
-                            //cast and find the nearest space to move to
-                            GridSpace movableSpace = main.gameController.getValidMoves()[0];
-
-                            //move to it
-                            movableSpace.ClickedPieceAI();
-                        }
-
-                        break;
                     }
                 }
+                
 
             }
 

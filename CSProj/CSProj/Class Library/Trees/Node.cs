@@ -10,41 +10,164 @@ namespace CSProj.Class_Library.Trees
     public class Node
     {
         //stores the forwards and backwards pointers
-        int BackwardPointer {  get; set; }
-        int ForewardsPointer { get; set; }
+        public int BackwardPointer {  get; set; }
+        public int ForewardsPointer { get; set; }
+
+        //score of the node
+        public int NodeScore { get; set; } = 0;
 
         //also stores the griddata
-        object[,] gridData {  get; set; }
+        public object[,] gridData {  get; set; }
+
+        //stores the moves piece and the space it moved to
+        public CheckersPiece movedPiece { get; set; }
+        public GridSpace movedSpace { get; set; }
+
 
         //this function turns a given gridData into an integer score for the AI to interpret
-        public int TurnIntoScore()
+        public void TurnIntoScore()
         {
-            int scoreToReturn = 0;
-
-            //things to keep track of
-            //-does it allow for a piece to be taken                                 ++   checked
-            //-does it allow for YOUR piece to be taken                              --   checked
-            //-does it move your piece towards the center of the board or the edge?  +    checked
-            //-are your pieces safe                                                  +    checked
-            //-does it promote your piece                                            +++  checked
-            //-does it allow for the other piece to be promoted                      ---  checked
-
-            //go through each checkers piece
-            //click it
-            //use valid moves as an indicator to see if it would be a good move or not
-            //also use position, if pieces are at a select specific spaces then they lose points. otherwise they gain points
-
-
             //piece taking will be handled in the tree via the use of getNumberOfPieces
             //piece promotion will be dealt with in a similar manner
 
-            //-are there any remaining player 1 pieces?                             +++++++
+            //iterate through pieces
+            foreach(var piece in gridData)
+            {
+                //make sure it's a checkers piece
+                if (piece.GetType() == typeof(CheckersPiece))
+                {
+                    //cast the piece
+                    CheckersPiece ch_piece = (CheckersPiece)piece;
+
+
+                    //-------does this move move your piece towards the center of the board?        
+
+                    //get the position of the piece
+                    int[] position = ch_piece.getPosition();
+
+                    //compare with good positions for the piece
+                    if (position[0] == 2 && position[1] == 3)
+                    {
+                        NodeScore += 3;
+                    }
+                    else if (position[0] == 3 && position[1] == 3)
+                    {
+                        NodeScore += 3;
+                    }
+                    else if (position[0] == 2 && position[1] == 4)
+                    {
+                        NodeScore += 4;
+                    }
+                    else if (position[0] == 3 && position[1] == 4)
+                    {
+                        NodeScore += 4;
+                    }
+
+
+                    //-----------------does it allow for YOUR piece to be taken?                            
+
+                    //check certain corners to see if they can take
+                    //top left corner
+                    if (!(position[1] - 1 < 0 || position[1] - 1 > 7 || position[0] - 1 < 0 || position[0] - 1 > 7))
+                    {
+                        if (gridData[position[1] - 1, position[0] - 1].GetType() == typeof(CheckersPiece))
+                        {
+                            CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] - 1, position[0] - 1];
+
+                            //check if it's an enemy
+                            if (comparisonPiece.Player1)
+                            {
+                                //check if they have > 1 valid moves
+                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
+
+                                if (comparisonPiece.GetValidMoves().Count() > 1)
+                                {
+                                    //this means that they can most likely take your piece
+                                    NodeScore -= 6;
+                                }
+                            }
+
+                        }
+                    }
+
+                    //top right corner
+                    if (!(position[1] - 1 < 0 || position[1] - 1 > 7 || position[0] + 1 < 0 || position[0] + 1 > 7))
+                    {
+                        if (gridData[position[1] - 1, position[0] + 1].GetType() == typeof(CheckersPiece))
+                        {
+                            CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] - 1, position[0] + 1];
+
+                            //check if it's an enemy
+                            if (comparisonPiece.Player1)
+                            {
+                                //check if they have > 1 valid moves
+                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
+
+                                if (comparisonPiece.GetValidMoves().Count() > 1)
+                                {
+                                    //this means that they can most likely take your piece
+                                    NodeScore -= 6;
+                                }
+                            }
+
+                        }
+                    }
+
+                    //bottom left corner
+                    if (!(position[1] + 1 < 0 || position[1] + 1 > 7 || position[0] - 1 < 0 || position[0] - 1 > 7))
+                    {
+                        if (gridData[position[1] + 1, position[0] - 1].GetType() == typeof(CheckersPiece))
+                        {
+                            CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] + 1, position[0] - 1];
+
+                            //check if it's an enemy
+                            if (comparisonPiece.Player1)
+                            {
+                                //check if they have > 1 valid moves
+                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
+
+                                if (comparisonPiece.GetValidMoves().Count() > 1)
+                                {
+                                    //this means that they can most likely take your piece
+                                    NodeScore -= 6;
+                                }
+                            }
+
+                        }
+                    }
+
+                    //bottom right corner
+                    if (!(position[1] + 1 < 0 || position[1] + 1 > 7 || position[0] + 1 < 0 || position[0] + 1 > 7))
+                    {
+                        if (gridData[position[1] + 1, position[0] + 1].GetType() == typeof(CheckersPiece))
+                        {
+                            CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] + 1, position[0] + 1];
+
+                            //check if it's an enemy
+                            if (comparisonPiece.Player1)
+                            {
+                                //check if they have > 1 valid moves
+                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
+
+                                if (comparisonPiece.GetValidMoves().Count() > 1)
+                                {
+                                    //this means that they can most likely take your piece
+                                    NodeScore -= 6;
+                                }
+                            }
+
+                        }
+                    }
+
+                }
+            }
+
+            //------------are there any remaining player 1 pieces?                            
             if (getNumberOfPieces()[0] == 0)
             {
-                scoreToReturn += 20;
+                NodeScore += 20;
             }
             
-            return 0;
         }
         
         //returns number of pieces
