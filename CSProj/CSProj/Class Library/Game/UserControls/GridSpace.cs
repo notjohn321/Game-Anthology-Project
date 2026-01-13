@@ -141,6 +141,8 @@ namespace CSProj.Class_Library.Game.UserControls
                     MessageBox.Show("An error has occured, both piece types are not on grid.");
                     break;
             }
+
+
         }
 
         public void ClickedPieceAI()
