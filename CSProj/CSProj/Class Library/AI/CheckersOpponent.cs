@@ -22,6 +22,9 @@ namespace CSProj.Class_Library.AI
         }
     }
 
+    //-previous move needs to be set to true for the things
+    //-remainder gets marked as yes, and it adds a space inbetween even though its not a jump????
+    
     //each game variable has its own score attatched to it
     //this will then be used to give each board a Score
     //this score will be used to determine which board / move to go with
