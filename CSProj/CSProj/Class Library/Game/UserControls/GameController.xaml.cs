@@ -65,14 +65,14 @@ namespace CSProj.Class_Library.Game.UserControls
             //swap the player turn text.
             if (player1Turn)
             {
-                player1Turn = !player1Turn;
+                player1Turn = false;
                 player1TurnText.Visibility = Visibility.Hidden;
                 player2TurnText.Visibility= Visibility.Visible;
                 opp.MovePiece();
             }
             else
             {
-                player1Turn = !player1Turn;
+                player1Turn = true;
                 player1TurnText.Visibility = Visibility.Visible;
                 player2TurnText.Visibility = Visibility.Hidden;
 

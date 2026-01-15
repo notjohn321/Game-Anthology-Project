@@ -87,6 +87,9 @@ namespace CSProj.Class_Library.Trees
                                 }
                             }
 
+                            //clear to fix visual bug
+                            comparisonPiece.ClearValidMoves();
+
                         }
                     }
 
@@ -109,6 +112,9 @@ namespace CSProj.Class_Library.Trees
                                     NodeScore -= 6;
                                 }
                             }
+
+                            //clear to fix visual bug
+                            comparisonPiece.ClearValidMoves();
 
                         }
                     }
@@ -133,6 +139,9 @@ namespace CSProj.Class_Library.Trees
                                 }
                             }
 
+                            //clear to fix visual bug
+                            comparisonPiece.ClearValidMoves();
+
                         }
                     }
 
@@ -155,6 +164,9 @@ namespace CSProj.Class_Library.Trees
                                     NodeScore -= 6;
                                 }
                             }
+
+                            //clear to fix visual bug
+                            comparisonPiece.ClearValidMoves();
 
                         }
                     }

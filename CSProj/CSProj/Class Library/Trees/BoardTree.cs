@@ -29,7 +29,7 @@ namespace CSProj.Class_Library.Trees
             rootNode.ForewardsPointer = 1;
             rootNode.movedPiece = null;
             rootNode.movedSpace = null;
-            rootNode.gridData = main.gameController.currentGrid.returnGridData();
+            rootNode.gridData = gridData;
 
             MoveTree.Add(rootNode);
 
@@ -46,24 +46,70 @@ namespace CSProj.Class_Library.Trees
                     //make sure it's the players piece
                     if (!ch_piece.Player1)
                     {
+                        //get the start position of the piece
+                        int[] startPos = ch_piece.getPosition();
+
                         //check if there are any moves
-                        ch_piece.FindValidMoves(0,ch_piece.getPosition());
+                        ch_piece.FindValidMoves(0,startPos);
 
                         //go through each valid move
-                        foreach (GridSpace Move in ch_piece.GetValidMoves())
+                        foreach (GridSpace Move in ch_piece.GetValidMoves().ToList())
                         {
-                            //carry out the move virtually & get the grid data from that
-                            object[,] newGridData = VirtualMove(gridData, ch_piece, Move);
+                            // ----------------- INITIAL SCORE FINDER ---------------
+
+                            //undo the move that just occured
+                            ch_piece.setPosition(startPos);
 
                             //make a node from the existing data
                             Node newNode = new Node();
-                            newNode.gridData = newGridData;
                             newNode.BackwardPointer = 0;
                             newNode.movedPiece = ch_piece;
                             newNode.movedSpace = Move;
 
+                            //carry out the move virtually & get the grid data from that
+                            object[,] newGridData = VirtualMove(rootNode.gridData, ch_piece, Move);
+                            //update that in the NewNode
+                            newNode.gridData = newGridData;
+
+
                             //sets the score of the node
                             newNode.TurnIntoScore();
+
+                            //-----------PIECE COMPARISON CHECKS ---------------
+                            int[] piecesOfNodeBefore = MoveTree[newNode.BackwardPointer].getNumberOfPieces();
+                            int[] piecesOfCurrentNode = newNode.getNumberOfPieces();
+
+                            
+                            //index 0 is player 1 pieces
+                            if(piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                            {
+                                newNode.NodeScore += 15;
+                            }
+                            //index 1 is player 1 promoted pieces
+                            if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                            {
+                                newNode.NodeScore += 30;
+                            }
+                            else
+                            {
+                                newNode.NodeScore -= 10;
+                            }
+                            //index 2 is player 2 pieces
+                            if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
+                            {
+                                newNode.NodeScore -= 15;
+                            }
+                            //index 3 is player 2 promoted pieces
+                            if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                            {
+                                newNode.NodeScore -= 10;
+                            }
+                            else
+                            {
+                                newNode.NodeScore += 25;
+                            }
+
+
 
                             //add to the list
                             MoveTree.Add(newNode);
@@ -81,83 +127,80 @@ namespace CSProj.Class_Library.Trees
         //carries out a move virtually and returns the gridData for that move
         public object[,] VirtualMove(object[,] gridData, CheckersPiece pieceToMove, GridSpace spaceToMove)
         {
-            // --------------------------- REMOVE PIECE ---------------------
-            //get position of this piece
-            int thisPosY = spaceToMove.getPosition()[1];
-            int thisPosX = spaceToMove.getPosition()[0];
+            // ----------------------- GETTING PIECE INFO ------------------------
+            //get position of the space
+            int spacePosY = spaceToMove.getPosition()[1];
+            int spacePosX = spaceToMove.getPosition()[0];
 
-            //get position of selectedpiece
-            int swapPosY = pieceToMove.getPosition()[1];
-            int swapPosX = pieceToMove.getPosition()[0];
+            //get position of checkers piece
+            int CheckersPosY = pieceToMove.getPosition()[1];
+            int CheckersPosX = pieceToMove.getPosition()[0];
 
             //midpoint positions
-            int newPosX = 0;
-            int newPosY = 0;
+            int RemovePosX = 0;
+            int RemovePosY = 0;
 
-            //check if there is a remainder when finding the midpoint, if there is, then its not a hop over a piece.
-            if ((thisPosX + swapPosX) % 2 == 0 && (thisPosY + swapPosY) % 2 == 0)
+            //check if there is a remainder when finding the midpoint, if there is, then its not hopping over a piece.
+            if ((spacePosY + CheckersPosY) % 2 == 0 && (spacePosX + CheckersPosX) % 2 == 0)
             {
-                newPosX = (thisPosX + swapPosX) / 2;
-                newPosY = (thisPosY + swapPosY) / 2;
+                RemovePosX = (spacePosX + CheckersPosX) / 2;
+                RemovePosY = (spacePosY + CheckersPosY) / 2;
+            }
 
-                GridSpace thisSpace = (GridSpace)gridData[thisPosY, thisPosX];
 
-                if (thisSpace.White) // if the grid space is white
+
+            // ------------------------- MAKE NEW GRID DATA-------------------------
+
+            object[,] newGridData = new object[8,8];
+
+            for(int y = 0; y < 8; y++)
+            {
+                for(int x = 0; x < 8; x++)
                 {
-                    GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
-                    piece.setPosition(new int[] { newPosX, newPosY });
+                    //check if the x and y positions match the checkers pieces current position
+                    if (y == CheckersPosY && x == CheckersPosX)
+                    {
+                        newGridData[y, x] = spaceToMove;
+                    }
+                    //check if the x and y positions match the empty space's current position
+                    else if (y == spacePosY && x == spacePosX)
+                    {
+                        newGridData[y, x] = pieceToMove;
+                    }
+                    //check if the x and y positions match the position to remove the current piece
+                    else if (y == RemovePosY && x == RemovePosX && RemovePosY != 0 && RemovePosX != 0)
+                    {
+                        //make a new space
+                        GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
+                        int[] newSpacePos = { RemovePosX, RemovePosY };
+                        piece.setPosition(newSpacePos);
 
-                    gridData[newPosY, newPosX] = piece;
-
-                }
-                else
-                {
-                    GridSpace piece = new GridSpace("Images/Checkers/GridBlack.png", false, false);
-                    piece.setPosition(new int[] { newPosX, newPosY });
-
-                    gridData[newPosY, newPosX] = piece;
-
+                        newGridData[y,x] = piece;
+                    }
+                    //otherwise, just copy from griddata
+                    else
+                    {
+                        newGridData[y,x] = gridData[y,x];
+                    }
                 }
             }
 
-            // ------------------------- MOVE PIECE -------------------------
 
-
-            //set their positions to the new positions of the swap
-            spaceToMove.setPosition(new int[] { swapPosX, swapPosY });
-            pieceToMove.setPosition(new int[] { thisPosX, thisPosY });
-
-
-            //if they are at the end of the board, promote the piece
-            //if player 1 & at the top of board
-            if (pieceToMove.Player1 && thisPosY == 0)
-            {
-                //using gameController since thats a by-reference variable
-                pieceToMove.Promoted = true;
-
-            }
-            
-            //update GridData with the new pieces
-            gridData[thisPosY, thisPosX] = pieceToMove;
-            gridData[swapPosY, swapPosX] = spaceToMove;
-
-            //return the finalized grid data
-            return gridData;
-
-
+            return newGridData;
 
         }
 
         public void CarryOutBestMove()
         {
             
-            int topScore = -9999999;
+            int topScore = -999999999;
             CheckersPiece BestPiece = null;
             GridSpace MoveSpace = null;
 
+
             //go through each node
             foreach (Node node in MoveTree)
-            {
+            {    
                 //avoid root node
                 if (node.movedPiece != null)
                 {

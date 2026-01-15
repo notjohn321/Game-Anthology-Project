@@ -18,7 +18,7 @@ namespace CSProj.Class_Library.AI
         {
             boardTree.GenerateTree();
             boardTree.CarryOutBestMove();
-            main.gameController.TurnTaken();
+
         }
     }
 
@@ -33,7 +33,6 @@ namespace CSProj.Class_Library.AI
     //we using search trees
     //alpha beta pruning
 
-    //i could potentially try using a simplified griddata with only numbers, that would make comparisons and scoring really easy
 
     
 
