@@ -177,7 +177,7 @@ namespace CSProj.Class_Library.Trees
             //------------are there any remaining player 1 pieces?                            
             if (getNumberOfPieces()[0] == 0)
             {
-                NodeScore += 20;
+                NodeScore += 40;
             }
             
         }

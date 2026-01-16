@@ -12,6 +12,32 @@
     <Grid>
         <Label FontSize="25" VerticalAlignment="Top" HorizontalAlignment="Right" FontWeight="Bold" Margin="20">Remember: Press 'p' to Pause!</Label>
 
+        <Grid Margin="292,99,0,0" x:Name="AIPlayGrid" Visibility="Visible">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Label HorizontalAlignment="Center" FontWeight="Bold" FontSize="30">FIXED DIFFICULTY</Label>
+            <Label Grid.Row="2" HorizontalAlignment="Center" FontWeight="Bold" FontSize="30">CHOSEN DIFFICULTY</Label>
+            <Label Grid.Row="5" HorizontalAlignment="Center" FontWeight="Bold" FontSize="30">ELO BASED</Label>
+
+            <Button Grid.Row="1" Margin="0,0,300,0">PLAY EASY</Button>
+            <Button Margin="0,50,0,0" HorizontalAlignment="Center" Grid.RowSpan="2" Width="148">PLAY MEDIUM</Button>
+            <Button Grid.Row="1" Margin="300,0,0,0">PLAY HARD</Button>
+
+            <Slider Grid.Row="3"></Slider>
+            <Button Grid.Row="4" Margin="0,0,231,50" Grid.RowSpan="2" HorizontalAlignment="Center">PLAY CHOSEN DIFFICULTY</Button>
+            <Label Grid.Row="4" HorizontalAlignment="Right">ELO SCORE HERE</Label>
+
+            <Button Grid.Row="7" HorizontalAlignment="Center">PLAY ELO BASED</Button>
+        </Grid>
+
         <Grid Margin="292,99,0,0" x:Name="LocalPlayGrid" Visibility="Hidden">
             <Grid.ColumnDefinitions/>
             <Grid.RowDefinitions>
@@ -21,7 +47,7 @@
             </Grid.RowDefinitions>
 
             <Label FontWeight="Bold" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Top">Enter Second Account Details</Label>
-            
+
             <Grid x:Name="ValidationFields" Grid.Row="1">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
@@ -46,39 +72,40 @@
                 <Button Grid.Column="2" Grid.Row="2" x:Name="SubmitAccountBTN" Click="PlayWithAccount">SUBMIT</Button>
             </Grid>
 
+
             <CheckBox Grid.Column="2" Grid.Row="2" FontWeight="Bold" FontSize="20" Margin="85,0,50,0" Background="Transparent" x:Name="PlayerOneWhiteBool">ACCOUNT 1 = PLAYER 1?</CheckBox>
             <Button Grid.Row="2" FontSize="20" FontWeight="Bold" Click="PlayWithGuest" Margin="0,80,0,-80" >PLAY AGAINST GUEST</Button>
         </Grid>
-        
+
         <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="250"/>
-            <ColumnDefinition Width="500"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-        </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="500"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
 
-        <Label HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="40" FontWeight="Bold">CHECKERS</Label>
-        
-        <Label Grid.Row="1" FontSize="20" VerticalAlignment="Top">Level</Label>
-        <Label Grid.Row="1" FontSize="20" VerticalAlignment="Center">ELO [Local]</Label>
-        <Label Grid.Row="1" FontSize="20" VerticalAlignment="Bottom">ELO [AI]</Label>
+            <Label HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="40" FontWeight="Bold">CHECKERS</Label>
 
-            
-        <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Top">2222</Label>
-        <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Center">2222]</Label>
-        <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Bottom">2222]</Label>
+            <Label Grid.Row="1" FontSize="20" VerticalAlignment="Top">Level</Label>
+            <Label Grid.Row="1" FontSize="20" VerticalAlignment="Center">ELO [Local]</Label>
+            <Label Grid.Row="1" FontSize="20" VerticalAlignment="Bottom">ELO [AI]</Label>
 
-        <Button Grid.Row="2" FontSize="30" Click="PlayLocalBTN">PLAY LOCAL</Button>
-        <Button Grid.Row="3" FontSize="30">PLAY AI</Button>
+
+            <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Top">2222</Label>
+            <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Center">2222]</Label>
+            <Label Grid.Row="1" FontSize="20" HorizontalAlignment="Right"  VerticalAlignment="Bottom">2222]</Label>
+
+            <Button Grid.Row="2" FontSize="30" Click="PlayLocalBTN">PLAY LOCAL</Button>
+            <Button Grid.Row="3" FontSize="30" Click="PlayAIBTN">PLAY AI</Button>
 
         </Grid>
-        
+
     </Grid>
 
 </Page>

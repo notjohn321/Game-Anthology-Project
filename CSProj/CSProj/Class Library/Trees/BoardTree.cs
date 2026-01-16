@@ -102,7 +102,7 @@ namespace CSProj.Class_Library.Trees
                             //index 3 is player 2 promoted pieces
                             if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
                             {
-                                newNode.NodeScore -= 10;
+                                newNode.NodeScore -= 15;
                             }
                             else
                             {
