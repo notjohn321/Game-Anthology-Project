@@ -24,17 +24,20 @@ namespace CSProj.Class_Library.Game.UserControls
     {
         //attributes
         private bool player1Turn { get; set; }
+        public bool versusAI { get; set; } = false;
+
+        private bool GameInProgress = false;
         public GameGrid currentGrid { get; set; }
 
         private List<object> PreviousMoveList = new List<object>();
 
-        private bool GameInProgress = false;
+        
         public GameTimer currentTimer { get; set; }
         public Label player1TurnText { get; set; }
         public Label player2TurnText {  get; set; }
         public PlayerAccount player1Account { get; set; }
         public PlayerAccount player2Account { get; set; }
-
+        
 
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
@@ -68,7 +71,12 @@ namespace CSProj.Class_Library.Game.UserControls
                 player1Turn = false;
                 player1TurnText.Visibility = Visibility.Hidden;
                 player2TurnText.Visibility= Visibility.Visible;
-                opp.MovePiece();
+                
+                //if you're playing against an AI, carry out an AI move.
+                if (versusAI)
+                {
+                    opp.MovePiece();
+                }
             }
             else
             {

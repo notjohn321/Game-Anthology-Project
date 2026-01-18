@@ -11,7 +11,7 @@ namespace CSProj.Class_Library.Trees
     {
         //stores the forwards and backwards pointers
         public int BackwardPointer {  get; set; }
-        public int ForewardsPointer { get; set; }
+        public List<int> ForewardsPointer = new List<int>();
 
         //score of the node
         public int NodeScore { get; set; } = 0;

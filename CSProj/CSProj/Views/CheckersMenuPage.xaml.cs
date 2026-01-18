@@ -36,8 +36,19 @@ namespace CSProj.Views
         //Open Local Player Grid to sign in
         public void PlayLocalBTN(object sender, RoutedEventArgs e)
         {
+            AIPlayGrid.Visibility = Visibility.Hidden;
             LocalPlayGrid.Visibility = Visibility.Visible;
 
+        }
+
+        public void PlayAIBTN(object sender, RoutedEventArgs e)
+        {
+            AIPlayGrid.Visibility = Visibility.Visible;
+            LocalPlayGrid.Visibility = Visibility.Hidden;
+
+            main.gameController.versusAI = true;
+            main.gameController.setGameInProgress(true);
+            main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
         }
 
         //submitted account details and pressed send
@@ -81,9 +92,10 @@ namespace CSProj.Views
                     main.gameController.player2Account = null;
                     return;
                 }
-                
+
 
                 //start the game and change pages
+                main.gameController.versusAI = false;
                 main.gameController.setGameInProgress(true);
                 main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
             }
@@ -111,8 +123,11 @@ namespace CSProj.Views
             }
 
             //start the game and change pages
+            main.gameController.versusAI = false;
             main.gameController.setGameInProgress(true);
             main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
         }
+
+
     }
 }

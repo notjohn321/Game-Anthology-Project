@@ -2,6 +2,7 @@
 using CSProj.Views;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,31 +27,51 @@ namespace CSProj.Class_Library.Trees
             //root node
             Node rootNode = new Node();
             rootNode.BackwardPointer = -1;
-            rootNode.ForewardsPointer = 1;
             rootNode.movedPiece = null;
             rootNode.movedSpace = null;
             rootNode.gridData = gridData;
 
             MoveTree.Add(rootNode);
 
-            //this is depth of 0 aka just the checkers move
+            //this is depth of 0 aka just the AI's move
+            CreateNodes(gridData, false, 0, 3);
+
+            //for each new node made, add a list of new moves from that
+            foreach(int pointerToNode in rootNode.ForewardsPointer.ToList())
+            {
+                PredictPlayerMoves(pointerToNode);
+            }
+
+            Console.WriteLine("testing");
+
+
+        }
+
+        public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int alphaArraySize)
+        {
+            //'n' number of lowest scores depending on difficulty
+            int[] alpha = new int[alphaArraySize];
+
+            //index of node corresponding to lowest score
+            int[] alphaIndex = new int[alphaArraySize];   
+                
             //go through each piece
-            foreach(object piece in gridData)
+            foreach (object piece in gridData)
             {
                 //make sure that the piece is a checkers piece
-                if(piece.GetType() == typeof(CheckersPiece))
+                if (piece.GetType() == typeof(CheckersPiece))
                 {
                     //cast to CheckersPiece
                     CheckersPiece ch_piece = (CheckersPiece)piece;
 
                     //make sure it's the players piece
-                    if (!ch_piece.Player1)
+                    if (ch_piece.Player1 == Player1)
                     {
                         //get the start position of the piece
                         int[] startPos = ch_piece.getPosition();
 
                         //check if there are any moves
-                        ch_piece.FindValidMoves(0,startPos);
+                        ch_piece.FindValidMoves(0, startPos);
 
                         //go through each valid move
                         foreach (GridSpace Move in ch_piece.GetValidMoves().ToList())
@@ -62,12 +83,12 @@ namespace CSProj.Class_Library.Trees
 
                             //make a node from the existing data
                             Node newNode = new Node();
-                            newNode.BackwardPointer = 0;
+                            newNode.BackwardPointer = BackwardsPointer;
                             newNode.movedPiece = ch_piece;
                             newNode.movedSpace = Move;
 
                             //carry out the move virtually & get the grid data from that
-                            object[,] newGridData = VirtualMove(rootNode.gridData, ch_piece, Move);
+                            object[,] newGridData = VirtualMove(MoveTree[BackwardsPointer].gridData, ch_piece, Move);
                             //update that in the NewNode
                             newNode.gridData = newGridData;
 
@@ -79,9 +100,9 @@ namespace CSProj.Class_Library.Trees
                             int[] piecesOfNodeBefore = MoveTree[newNode.BackwardPointer].getNumberOfPieces();
                             int[] piecesOfCurrentNode = newNode.getNumberOfPieces();
 
-                            
+
                             //index 0 is player 1 pieces
-                            if(piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                            if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
                             {
                                 newNode.NodeScore += 15;
                             }
@@ -109,10 +130,10 @@ namespace CSProj.Class_Library.Trees
                                 newNode.NodeScore += 25;
                             }
 
-
-
                             //add to the list
                             MoveTree.Add(newNode);
+
+                            
                         }
                         ch_piece.ClearValidMoves();
                     }
@@ -121,6 +142,67 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
+            //populate alpha with high
+            for(int i = 0; i <alpha.Length; i++)
+            {
+                alpha[i] = 999;
+            }
+
+            bool ShouldSkip = false;
+
+            //get rid of the worst moves
+            for(int i = 0; i < alpha.Length; i++)
+            {
+                ShouldSkip = false;
+                //go through moves array
+                for(int j = 0; j < MoveTree.Count; j++)
+                {
+                    //if the current node's value is less than one of the ones in the alpha array then replace it.
+                    if(MoveTree[j].NodeScore < alpha[i])
+                    {
+                        ShouldSkip = false;
+                        //make sure its the right moves
+                        if (MoveTree[j].BackwardPointer == BackwardsPointer)
+                        {
+                            //make sure you're not adding the same move in as previous
+                            foreach(int index in alphaIndex)
+                            {
+                                if(index == j)
+                                {
+                                    ShouldSkip = true;        
+                                }
+                            }
+
+                            if (!ShouldSkip)
+                            {
+                                alpha[i] = MoveTree[j].NodeScore;
+                                alphaIndex[i] = j;
+                            }
+                            
+                        }
+
+                    }
+                }
+            }
+
+            //remove move from movetree
+            //iterate through all the 'bad' indexes
+            for (int i = 0; i < alphaIndex.Length; i++)
+            {
+                //due to the indexes shifting we must remove a multiple of 'i' from each index in alpha index
+                MoveTree.RemoveAt(alphaIndex[i] - i);
+            }
+
+            //add forwards pointers for each move
+            for(int i = 0; i < MoveTree.Count; i++)
+            {
+                //make sure we're looking at the right moves
+                if (MoveTree[i].BackwardPointer == BackwardsPointer)
+                {
+                    //add that as a forwards pointer
+                    MoveTree[BackwardsPointer].ForewardsPointer.Add(i);
+                }
+            }
 
         }
 
@@ -190,6 +272,20 @@ namespace CSProj.Class_Library.Trees
 
         }
 
+        public void PredictPlayerMoves(int parentNodePointer)
+        {
+            Node node = MoveTree[parentNodePointer];
+            
+            //take the grid data from the node
+            object[,] gridData = node.gridData;
+
+            //make nodes for all the possible moves of the player
+            CreateNodes(gridData, true, parentNodePointer,5);
+
+
+
+            
+        }
         public void CarryOutBestMove()
         {
             
