@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Net.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -41,8 +42,6 @@ namespace CSProj.Class_Library.Trees
             {
                 PredictPlayerMoves(pointerToNode);
             }
-
-            Console.WriteLine("testing");
 
 
         }
@@ -293,23 +292,50 @@ namespace CSProj.Class_Library.Trees
             CheckersPiece BestPiece = null;
             GridSpace MoveSpace = null;
 
+            int currentScore = 0;
+            int NodesTraversed = 0;
 
-            //go through each node
-            foreach (Node node in MoveTree)
-            {    
-                //avoid root node
-                if (node.movedPiece != null)
+            bool EndNode = false;
+
+            //this updates the scores to be averages of the moves to figure out which one is the best    
+            //start backwards
+            for(int i = MoveTree.Count; i > 0; i++)
+            {
+                Node currentNode = MoveTree[i];
+                NodesTraversed = 0;
+                currentNode = 0;
+
+                //do until you're at the root node
+                do
                 {
-                    //find the best pieces
-                    if (node.NodeScore > topScore)
+                    currentScore += currentNode.NodeScore;
+                    NodesTraversed++;
+                    
+                    if(currentNode.BackwardPointer == -1)
                     {
-                        topScore = node.NodeScore;
-                        BestPiece = node.movedPiece;
-                        MoveSpace = node.movedSpace;
+                        EndNode = true;
                     }
-                }
-                
+
+                } while (!EndNode)
             }
+            //add node scores up until the node has a backwards node of 0
+            //then go through the next move
+                
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
            
             //set the checkers piece that is moving
             main.gameController.setSelectedCheckersPiece(BestPiece);

@@ -27,15 +27,15 @@
             <Label Grid.Row="2" HorizontalAlignment="Center" FontWeight="Bold" FontSize="30">CHOSEN DIFFICULTY</Label>
             <Label Grid.Row="5" HorizontalAlignment="Center" FontWeight="Bold" FontSize="30">ELO BASED</Label>
 
-            <Button Grid.Row="1" Margin="0,0,300,0">PLAY EASY</Button>
-            <Button Margin="0,50,0,0" HorizontalAlignment="Center" Grid.RowSpan="2" Width="148">PLAY MEDIUM</Button>
-            <Button Grid.Row="1" Margin="300,0,0,0">PLAY HARD</Button>
+            <Button Grid.Row="1" Margin="0,0,300,0" Click="PlayAIEasyBTN">PLAY EASY</Button>
+            <Button Margin="0,50,0,0" HorizontalAlignment="Center" Grid.RowSpan="2" Width="148" Click="PlayAIMediumBTN">PLAY MEDIUM</Button>
+            <Button Grid.Row="1" Margin="300,0,0,0" Click="PlayAIHardBTN">PLAY HARD</Button>
 
             <Slider Grid.Row="3" Maximum="400" Minimum="50" x:Name="DifficultySlider" SmallChange="1" TickFrequency="1" IsSnapToTickEnabled="True"/>
-            <Button Grid.Row="4" Margin="0,0,231,50" Grid.RowSpan="2" HorizontalAlignment="Center">PLAY CHOSEN DIFFICULTY</Button>
+            <Button Grid.Row="4" Margin="0,0,231,50" Grid.RowSpan="2" HorizontalAlignment="Center" Click="PlayAIDifficultyBTN">PLAY CHOSEN DIFFICULTY</Button>
             <Label Grid.Row="4" HorizontalAlignment="Left" x:Name="ChosenDifficultyLabel" Margin="300,0,0,50" FontWeight="Bold" FontSize="20" VerticalAlignment="Center" Grid.RowSpan="2" Width="121" Content="{Binding ElementName=DifficultySlider, Path=Value}"></Label>
 
-            <Button Grid.Row="7" HorizontalAlignment="Center">PLAY ELO BASED</Button>
+            <Button Grid.Row="7" HorizontalAlignment="Center" Click="PlayAIEloBTN">PLAY ELO BASED</Button>
         </Grid>
 
         <Grid Margin="292,99,0,0" x:Name="LocalPlayGrid" Visibility="Hidden">

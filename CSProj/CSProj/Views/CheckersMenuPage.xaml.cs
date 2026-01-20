@@ -41,16 +41,47 @@ namespace CSProj.Views
 
         }
 
+        //----------------- AI PLAY BUTTONS -------------------
+
         public void PlayAIBTN(object sender, RoutedEventArgs e)
         {
             AIPlayGrid.Visibility = Visibility.Visible;
             LocalPlayGrid.Visibility = Visibility.Hidden;
+        }
 
+        public void PlayAIEasyBTN(object sender, RoutedEventArgs e)
+        {
+
+            PlayAI();
+        }
+
+        public void PlayAIMediumBTN(object sender, RoutedEventArgs e)
+        {
+            PlayAI();
+        }
+
+        public void PlayAIHardBTN(object sender, RoutedEventArgs e)
+        {
+            PlayAI();
+        }
+
+        public void PlayAIDifficultyBTN(object sender, RoutedEventArgs e)
+        {
+            PlayAI();
+        }
+
+        public void PlayAIEloBTN(object sender, RoutedEventArgs e)
+        {
+            PlayAI();
+        }
+
+        public void PlayAI()
+        {
             main.gameController.versusAI = true;
             main.gameController.setGameInProgress(true);
             main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
         }
-
+        //--------------- LOCAL PLAY BUTTONS ------------------------
         //submitted account details and pressed send
         public void PlayWithAccount(object sender, RoutedEventArgs e)
         {
