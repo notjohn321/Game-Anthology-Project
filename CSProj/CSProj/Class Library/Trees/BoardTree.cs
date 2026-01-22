@@ -103,7 +103,7 @@ namespace CSProj.Class_Library.Trees
                             //index 0 is player 1 pieces
                             if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
                             {
-                                newNode.NodeScore += 15;
+                                newNode.NodeScore += 25;
                             }
                             //index 1 is player 1 promoted pieces
                             if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
@@ -141,10 +141,28 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
+            //find out whether there's enough moves to result in alpha removal
+            if(MoveTree.Count - 1 <= alphaArraySize)
+            {
+                //add forwards pointers for each move
+                for (int i = 0; i < MoveTree.Count; i++)
+                {
+                    //make sure we're looking at the right moves
+                    if (MoveTree[i].BackwardPointer == BackwardsPointer)
+                    {
+                        //add that as a forwards pointer
+                        MoveTree[BackwardsPointer].ForewardsPointer.Add(i);
+                    }
+                }
+
+                //return out
+                return;
+            }
+
             //populate alpha with high
             for(int i = 0; i <alpha.Length; i++)
             {
-                alpha[i] = 999;
+                alpha[i] = 9999;
             }
 
             bool ShouldSkip = false;
@@ -189,11 +207,16 @@ namespace CSProj.Class_Library.Trees
             for (int i = 0; i < alphaIndex.Length; i++)
             {
                 //due to the indexes shifting we must remove a multiple of 'i' from each index in alpha index
-                MoveTree.RemoveAt(alphaIndex[i] - i);
+                //make sure it wont result in a -ve
+                if(alphaIndex[i] - i > 0)
+                {
+                    MoveTree.RemoveAt(alphaIndex[i] - i);
+                }
+
             }
 
             //add forwards pointers for each move
-            for(int i = 0; i < MoveTree.Count; i++)
+            for (int i = 0; i < MoveTree.Count; i++)
             {
                 //make sure we're looking at the right moves
                 if (MoveTree[i].BackwardPointer == BackwardsPointer)
@@ -279,7 +302,7 @@ namespace CSProj.Class_Library.Trees
             object[,] gridData = node.gridData;
 
             //make nodes for all the possible moves of the player
-            CreateNodes(gridData, true, parentNodePointer,5);
+            CreateNodes(gridData, true, parentNodePointer,3);
 
 
 
@@ -297,6 +320,8 @@ namespace CSProj.Class_Library.Trees
 
             bool EndNode = false;
 
+            int testcounter = 0;
+
             //this updates the scores to be averages of the moves to figure out which one is the best    
             //start backwards
             for(int i = MoveTree.Count-1; i > 0; i--)
@@ -308,6 +333,8 @@ namespace CSProj.Class_Library.Trees
                 //do until you're at the root node
                 do
                 {
+                    testcounter++;
+
                     currentScore += currentNode.NodeScore;
                     NodesTraversed++;
 
@@ -326,6 +353,11 @@ namespace CSProj.Class_Library.Trees
                     }
 
                     currentNode = MoveTree[currentNode.BackwardPointer];
+                    
+                    if (testcounter == 90)
+                    {
+                        EndNode = true;
+                    }
 
                 } while (!EndNode);
             }
@@ -349,30 +381,11 @@ namespace CSProj.Class_Library.Trees
             //select the piece
             main.gameController.setSelectedCheckersPiece(BestPiece);
             
-            //click the space
-            MoveSpace.ClickedPieceAI();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-           
-            //set the checkers piece that is moving
-            main.gameController.setSelectedCheckersPiece(BestPiece);
-
             //find which gridspace the piece clicked
             BestPiece.FindValidMoves(0, BestPiece.getPosition());
 
             List<GridSpace> validMoves = BestPiece.GetValidMoves();
+
             //compare till found
             foreach (GridSpace moves in validMoves.ToList())
             {
