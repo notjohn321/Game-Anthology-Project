@@ -299,29 +299,58 @@ namespace CSProj.Class_Library.Trees
 
             //this updates the scores to be averages of the moves to figure out which one is the best    
             //start backwards
-            for(int i = MoveTree.Count; i > 0; i++)
+            for(int i = MoveTree.Count-1; i > 0; i--)
             {
                 Node currentNode = MoveTree[i];
                 NodesTraversed = 0;
-                currentNode = 0;
+                currentScore = 0;
 
                 //do until you're at the root node
                 do
                 {
                     currentScore += currentNode.NodeScore;
                     NodesTraversed++;
-                    
-                    if(currentNode.BackwardPointer == -1)
+
+                    //if you're at the end node
+                    if (MoveTree[currentNode.BackwardPointer].BackwardPointer == -1)
                     {
+                        //stop the loop
                         EndNode = true;
+                        //set its score to the average of that branch
+                        int averageScore = currentScore / NodesTraversed;
+
+                        //add that score to the node just above the root node
+                        currentNode.NodeScore += averageScore;
+
+                        
                     }
 
-                } while (!EndNode)
+                    currentNode = MoveTree[currentNode.BackwardPointer];
+
+                } while (!EndNode);
             }
-            //add node scores up until the node has a backwards node of 0
-            //then go through the next move
-                
             
+            //find the best node and carry out that move
+            foreach(Node node in MoveTree)
+            {
+                //make sure we're on the first layer of nodes
+                if(node.BackwardPointer == 0)
+                {
+                    if(node.NodeScore > topScore)
+                    {
+                        //set top values
+                        topScore = node.NodeScore;
+                        BestPiece = node.movedPiece;
+                        MoveSpace = node.movedSpace;
+                    }
+                }
+            }
+
+            //select the piece
+            main.gameController.setSelectedCheckersPiece(BestPiece);
+            
+            //click the space
+            MoveSpace.ClickedPieceAI();
 
 
 
