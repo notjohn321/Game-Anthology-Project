@@ -35,7 +35,7 @@ namespace CSProj.Class_Library.Trees
             MoveTree.Add(rootNode);
 
             //this is depth of 0 aka just the AI's move
-            CreateNodes(gridData, false, 0, 3);
+            CreateNodes(gridData, false, 0, 1);
 
             //for each new node made, add a list of new moves from that
             foreach(int pointerToNode in rootNode.ForewardsPointer.ToList())
@@ -43,6 +43,7 @@ namespace CSProj.Class_Library.Trees
                 PredictPlayerMoves(pointerToNode);
             }
 
+            Console.WriteLine("check MOVETREE");
 
         }
 
@@ -103,30 +104,30 @@ namespace CSProj.Class_Library.Trees
                             //index 0 is player 1 pieces
                             if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
                             {
-                                newNode.NodeScore += 25;
+                                newNode.NodeScore += 75;
                             }
                             //index 1 is player 1 promoted pieces
                             if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
                             {
-                                newNode.NodeScore += 30;
+                                newNode.NodeScore += 70;
                             }
                             else
                             {
-                                newNode.NodeScore -= 10;
+                                newNode.NodeScore -= 20;
                             }
                             //index 2 is player 2 pieces
                             if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
                             {
-                                newNode.NodeScore -= 15;
+                                newNode.NodeScore -= 35;
                             }
                             //index 3 is player 2 promoted pieces
                             if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
                             {
-                                newNode.NodeScore -= 15;
+                                newNode.NodeScore -= 35;
                             }
                             else
                             {
-                                newNode.NodeScore += 25;
+                                newNode.NodeScore += 75;
                             }
 
                             //add to the list
@@ -302,7 +303,7 @@ namespace CSProj.Class_Library.Trees
             object[,] gridData = node.gridData;
 
             //make nodes for all the possible moves of the player
-            CreateNodes(gridData, true, parentNodePointer,3);
+            CreateNodes(gridData, true, parentNodePointer,1);
 
 
 
