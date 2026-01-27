@@ -1,5 +1,6 @@
 ﻿using CSProj.Class_Library.Game.UserControls;
 using CSProj.Views;
+using Microsoft.Xaml.Behaviors.Layout;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -19,7 +20,7 @@ namespace CSProj.Class_Library.Trees
         //will contain the nodes
         List<Node> MoveTree = new List<Node>();
 
-        public void GenerateTree()
+        public void GenerateTree(int AI_DIFFICULTY)
         {
             MoveTree.Clear();
             //set gridData
@@ -28,33 +29,110 @@ namespace CSProj.Class_Library.Trees
             //root node
             Node rootNode = new Node();
             rootNode.BackwardPointer = -1;
+            rootNode.DepthOfNode = -1;
             rootNode.movedPiece = null;
             rootNode.movedSpace = null;
             rootNode.gridData = gridData;
 
             MoveTree.Add(rootNode);
 
-            //this is depth of 0 aka just the AI's move
-            CreateNodes(gridData, false, 0, 1);
 
-            //for each new node made, add a list of new moves from that
-            foreach(int pointerToNode in rootNode.ForewardsPointer.ToList())
+            
+            //this is depth of 0 aka just the AI's move
+            CreateNodes(gridData, false, 0, 0);
+            //-------------------------------------------------VERY EASY DEPTH ENDS HERE
+
+
+            //predict player
+            if (AI_DIFFICULTY > 0)
             {
-                PredictPlayerMoves(pointerToNode);
+                for(int i = 0; i < MoveTree.Count; i++)
+                {
+                    Node node = MoveTree[i];
+
+                    if(node.DepthOfNode == 0)
+                    {
+                        //predict moves from that node
+                        CreateNodes(node.gridData, true, i, 1);
+                    }
+                }
+            }
+            //-------------------------------------------------EASY DEPTH ENDS HERE
+
+            Console.Write("");
+
+            //AI move
+            if (AI_DIFFICULTY > 1)
+            {
+                //go through each move that has a depth of 1
+                for (int i = 0; i < MoveTree.Count; i++)
+                {
+                    Node node = MoveTree[i];
+
+                    if (node.DepthOfNode == 1)
+                    {
+                        //make nodes for that node
+                        CreateNodes(node.gridData, false, i, 2);
+                    }
+                }
             }
 
-            Console.WriteLine("check MOVETREE");
+            //-------------------------------------------------MEDIUM DEPTH ENDS HERE
+            
+            //player move
+            if(AI_DIFFICULTY > 2)
+            {
+                //go through each move that has a depth of 2
+                for (int i = 0; i < MoveTree.Count; i++)
+                {
+                    Node node = MoveTree[i];
+
+                    if (node.DepthOfNode == 2)
+                    {
+                        CreateNodes(node.gridData, true, i, 3);
+                    }
+                }
+            }
+
+
+            Console.WriteLine("");
+            //-------------------------------------------------HARD DEPTH ENDS HERE
+            if (AI_DIFFICULTY > 3)
+            {
+                //go through each move that has a depth of 2
+                for (int i = 0; i < MoveTree.Count; i++)
+                {
+                    Node node = MoveTree[i];
+
+                    if (node.DepthOfNode == 3)
+                    {
+                        CreateNodes(node.gridData, false, i, 4);
+                    }
+                }
+            }
+            //-------------------------------------------------DIFFICULT DEPTH ENDS HERE
+            if(AI_DIFFICULTY > 4)
+            {
+                //go through each move that has a depth of 2
+                for (int i = 0; i < MoveTree.Count; i++)
+                {
+                    Node node = MoveTree[i];
+
+                    if (node.DepthOfNode == 4)
+                    {
+                        CreateNodes(node.gridData, true, i, 5);
+                    }
+                }
+            }
+            //-------------------------------------------------VERY DIFFICULT DEPTH ENDS HERE
+
+
 
         }
 
-        public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int alphaArraySize)
+        public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int Depth)
         {
-            //'n' number of lowest scores depending on difficulty
-            int[] alpha = new int[alphaArraySize];
-
-            //index of node corresponding to lowest score
-            int[] alphaIndex = new int[alphaArraySize];   
-                
+           
             //go through each piece
             foreach (object piece in gridData)
             {
@@ -86,6 +164,7 @@ namespace CSProj.Class_Library.Trees
                             newNode.BackwardPointer = BackwardsPointer;
                             newNode.movedPiece = ch_piece;
                             newNode.movedSpace = Move;
+                            newNode.DepthOfNode = Depth;
 
                             //carry out the move virtually & get the grid data from that
                             object[,] newGridData = VirtualMove(MoveTree[BackwardsPointer].gridData, ch_piece, Move);
@@ -95,6 +174,12 @@ namespace CSProj.Class_Library.Trees
 
                             //sets the score of the node
                             newNode.TurnIntoScore();
+
+                            //sets the score negative to show that its a good move for the human opponent
+                            if (Player1)
+                            {
+                                newNode.NodeScore = newNode.NodeScore * -1;
+                            }
 
                             //-----------PIECE COMPARISON CHECKS ---------------
                             int[] piecesOfNodeBefore = MoveTree[newNode.BackwardPointer].getNumberOfPieces();
@@ -140,80 +225,6 @@ namespace CSProj.Class_Library.Trees
 
 
                 }
-            }
-
-            //find out whether there's enough moves to result in alpha removal
-            if(MoveTree.Count - 1 <= alphaArraySize)
-            {
-                //add forwards pointers for each move
-                for (int i = 0; i < MoveTree.Count; i++)
-                {
-                    //make sure we're looking at the right moves
-                    if (MoveTree[i].BackwardPointer == BackwardsPointer)
-                    {
-                        //add that as a forwards pointer
-                        MoveTree[BackwardsPointer].ForewardsPointer.Add(i);
-                    }
-                }
-
-                //return out
-                return;
-            }
-
-            //populate alpha with high
-            for(int i = 0; i <alpha.Length; i++)
-            {
-                alpha[i] = 9999;
-            }
-
-            bool ShouldSkip = false;
-
-            //get rid of the worst moves
-            for(int i = 0; i < alpha.Length; i++)
-            {
-                ShouldSkip = false;
-                //go through moves array
-                for(int j = 0; j < MoveTree.Count; j++)
-                {
-                    //if the current node's value is less than one of the ones in the alpha array then replace it.
-                    if(MoveTree[j].NodeScore < alpha[i])
-                    {
-                        ShouldSkip = false;
-                        //make sure its the right moves
-                        if (MoveTree[j].BackwardPointer == BackwardsPointer)
-                        {
-                            //make sure you're not adding the same move in as previous
-                            foreach(int index in alphaIndex)
-                            {
-                                if(index == j)
-                                {
-                                    ShouldSkip = true;        
-                                }
-                            }
-
-                            if (!ShouldSkip)
-                            {
-                                alpha[i] = MoveTree[j].NodeScore;
-                                alphaIndex[i] = j;
-                            }
-                            
-                        }
-
-                    }
-                }
-            }
-
-            //remove move from movetree
-            //iterate through all the 'bad' indexes
-            for (int i = 0; i < alphaIndex.Length; i++)
-            {
-                //due to the indexes shifting we must remove a multiple of 'i' from each index in alpha index
-                //make sure it wont result in a -ve
-                if(alphaIndex[i] - i > 0)
-                {
-                    MoveTree.RemoveAt(alphaIndex[i] - i);
-                }
-
             }
 
             //add forwards pointers for each move
@@ -295,7 +306,7 @@ namespace CSProj.Class_Library.Trees
 
         }
 
-        public void PredictPlayerMoves(int parentNodePointer)
+        public void PredictPlayerMoves(int parentNodePointer, int Depth )
         {
             Node node = MoveTree[parentNodePointer];
             
@@ -303,25 +314,40 @@ namespace CSProj.Class_Library.Trees
             object[,] gridData = node.gridData;
 
             //make nodes for all the possible moves of the player
-            CreateNodes(gridData, true, parentNodePointer,1);
+            CreateNodes(gridData, true, parentNodePointer, Depth);
 
 
 
             
         }
-        public void CarryOutBestMove()
+        public void CarryOutBestMove(int AI_DIFFICULTY)
         {
             
             int topScore = -999999999;
-            CheckersPiece BestPiece = null;
-            GridSpace MoveSpace = null;
-
             int currentScore = 0;
             int NodesTraversed = 0;
 
             bool EndNode = false;
 
-            int testcounter = 0;
+            CheckersPiece BestPiece = null;
+            GridSpace MoveSpace = null;
+            Random r = new Random();
+
+            List<Node> AIMoveList = new List<Node> ();
+
+            //difficulty biases
+            float[] difficultyBias =
+            {
+                0.0f,    //really easy
+                0.15f,    //easy
+                0.35f,   //medium
+                0.55f,   //hard
+                0.75f,   //difficult
+                1.0f     //really difficult
+            };
+
+            //find the bias we'll be using
+            float bias = difficultyBias[AI_DIFFICULTY];
 
             //this updates the scores to be averages of the moves to figure out which one is the best    
             //start backwards
@@ -334,8 +360,6 @@ namespace CSProj.Class_Library.Trees
                 //do until you're at the root node
                 do
                 {
-                    testcounter++;
-
                     currentScore += currentNode.NodeScore;
                     NodesTraversed++;
 
@@ -352,32 +376,36 @@ namespace CSProj.Class_Library.Trees
 
                         
                     }
-
                     currentNode = MoveTree[currentNode.BackwardPointer];
-                    
-                    if (testcounter == 90)
-                    {
-                        EndNode = true;
-                    }
+
 
                 } while (!EndNode);
             }
             
-            //find the best node and carry out that move
+            //make a list of all the first movement nodes
             foreach(Node node in MoveTree)
             {
-                //make sure we're on the first layer of nodes
-                if(node.BackwardPointer == 0)
+                //make sure you're looking at depth 0
+                if (node.BackwardPointer == 0)
                 {
-                    if(node.NodeScore > topScore)
-                    {
-                        //set top values
-                        topScore = node.NodeScore;
-                        BestPiece = node.movedPiece;
-                        MoveSpace = node.movedSpace;
-                    }
+                    //add to AI move list
+                    AIMoveList.Add(node);
                 }
             }
+
+            //sort them by score, with best move being at index 0 
+            AIMoveList = InsertionSortList(AIMoveList);
+
+
+            //finds the value from the bias
+            float value = MathF.Pow(r.NextSingle(), (1.0f + bias) * 4.0f);
+
+            //converts to int
+            int indexOfMove = (int)(value * AIMoveList.Count);
+
+            //set moved pieces
+            BestPiece = AIMoveList[indexOfMove].movedPiece;
+            MoveSpace = AIMoveList[indexOfMove].movedSpace;
 
             //select the piece
             main.gameController.setSelectedCheckersPiece(BestPiece);
@@ -396,6 +424,27 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
+
+        }
+
+        private List<Node> InsertionSortList(List<Node> nodeList)
+        {
+            //starts at 0 and goes right
+            for(int i = 0; i < nodeList.Count - 1; i++)
+            {
+                //starts at right and goes left
+                for(int j = i + 1; j > 0; j--)
+                {
+                    //swap if the element at j-1 is < element at j
+                    if (nodeList[j-1].NodeScore < nodeList[j].NodeScore)
+                    {
+                        Node temp = nodeList[j - 1];
+                        nodeList[j-1] = nodeList[j];
+                        nodeList[j] = temp;
+                    }
+                }
+            }
+            return nodeList;
         }
     }
 }

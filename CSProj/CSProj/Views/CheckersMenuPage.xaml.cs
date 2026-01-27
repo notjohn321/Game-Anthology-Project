@@ -51,27 +51,41 @@ namespace CSProj.Views
 
         public void PlayAIEasyBTN(object sender, RoutedEventArgs e)
         {
-
+            //sets elo to 220 and finds difficulty
+            main.gameController.opp.setELO(220);
+            main.gameController.opp.findDifficulty();
             PlayAI();
         }
 
         public void PlayAIMediumBTN(object sender, RoutedEventArgs e)
         {
+            //sets elo to 375 and finds difficulty
+            main.gameController.opp.setELO(375);
+            main.gameController.opp.findDifficulty();
             PlayAI();
         }
 
         public void PlayAIHardBTN(object sender, RoutedEventArgs e)
         {
+            //sets elo to 600 and finds difficulty
+            main.gameController.opp.setELO(600);
+            main.gameController.opp.findDifficulty();
             PlayAI();
         }
 
         public void PlayAIDifficultyBTN(object sender, RoutedEventArgs e)
         {
+            //sets elo to the players ELO and finds difficulty            UPDATE WHEN PLAYER ELO GETS MANAGED
+            main.gameController.opp.setELO(220);
+            main.gameController.opp.findDifficulty();
             PlayAI();
         }
 
         public void PlayAIEloBTN(object sender, RoutedEventArgs e)
         {
+            //sets elo to the value of the difficulty slider and finds difficulty
+            main.gameController.opp.setELO((int)DifficultySlider.Value);
+            main.gameController.opp.findDifficulty();
             PlayAI();
         }
 
