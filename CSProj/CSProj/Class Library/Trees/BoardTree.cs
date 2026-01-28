@@ -36,7 +36,7 @@ namespace CSProj.Class_Library.Trees
 
             MoveTree.Add(rootNode);
 
-
+            
             
             //this is depth of 0 aka just the AI's move
             CreateNodes(gridData, false, 0, 0);
@@ -175,10 +175,9 @@ namespace CSProj.Class_Library.Trees
                             //sets the score of the node
                             newNode.TurnIntoScore();
 
-                            //sets the score negative to show that its a good move for the human opponent
                             if (Player1)
                             {
-                                newNode.NodeScore = newNode.NodeScore * -1;
+                                newNode.NodeScore *= -1;
                             }
 
                             //-----------PIECE COMPARISON CHECKS ---------------

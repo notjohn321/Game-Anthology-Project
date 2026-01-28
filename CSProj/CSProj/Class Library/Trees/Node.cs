@@ -30,8 +30,7 @@ namespace CSProj.Class_Library.Trees
         //this function turns a given gridData into an integer score for the AI to interpret
         public void TurnIntoScore()
         {
-            //piece taking will be handled in the tree via the use of getNumberOfPieces
-            //piece promotion will be dealt with in a similar manner
+
 
             //iterate through pieces
             foreach(var piece in gridData)
@@ -82,16 +81,9 @@ namespace CSProj.Class_Library.Trees
                             CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] - 1, position[0] - 1];
 
                             //check if it's an enemy
-                            if (comparisonPiece.Player1)
+                            if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                //check if they have > 1 valid moves
-                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
-
-                                if (comparisonPiece.GetValidMoves().Count() > 1)
-                                {
-                                    //this means that they can most likely take your piece
-                                    NodeScore -= 25;
-                                }
+                                NodeScore -= 25;
                             }
 
                             //clear to fix visual bug
@@ -108,16 +100,9 @@ namespace CSProj.Class_Library.Trees
                             CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] - 1, position[0] + 1];
 
                             //check if it's an enemy
-                            if (comparisonPiece.Player1)
+                            if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                //check if they have > 1 valid moves
-                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
-
-                                if (comparisonPiece.GetValidMoves().Count() > 1)
-                                {
-                                    //this means that they can most likely take your piece
-                                    NodeScore -= 25;
-                                }
+                                NodeScore -= 25;
                             }
 
                             //clear to fix visual bug
@@ -134,17 +119,12 @@ namespace CSProj.Class_Library.Trees
                             CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] + 1, position[0] - 1];
 
                             //check if it's an enemy
-                            if (comparisonPiece.Player1)
+                            if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                //check if they have > 1 valid moves
-                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
-
-                                if (comparisonPiece.GetValidMoves().Count() > 1)
-                                {
-                                    //this means that they can most likely take your piece
-                                    NodeScore -= 25;
-                                }
+                                NodeScore -= 25;
                             }
+                        
+                            
 
                             //clear to fix visual bug
                             comparisonPiece.ClearValidMoves();
@@ -160,16 +140,9 @@ namespace CSProj.Class_Library.Trees
                             CheckersPiece comparisonPiece = (CheckersPiece)gridData[position[1] + 1, position[0] + 1];
 
                             //check if it's an enemy
-                            if (comparisonPiece.Player1)
+                            if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                //check if they have > 1 valid moves
-                                comparisonPiece.FindValidMoves(0, comparisonPiece.getPosition());
-
-                                if (comparisonPiece.GetValidMoves().Count() > 1)
-                                {
-                                    //this means that they can most likely take your piece
-                                    NodeScore -= 25;
-                                }
+                                NodeScore -= 25;
                             }
 
                             //clear to fix visual bug
@@ -182,7 +155,7 @@ namespace CSProj.Class_Library.Trees
             }
 
             //------------are there any remaining player 1 pieces?                            
-            if (getNumberOfPieces()[0] == 0)
+            if (getNumberOfPieces()[0] == 0 && getNumberOfPieces()[1] == 0)
             {
                 NodeScore += 9999;
             }
