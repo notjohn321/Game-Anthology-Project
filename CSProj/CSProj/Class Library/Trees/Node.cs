@@ -51,19 +51,23 @@ namespace CSProj.Class_Library.Trees
                     //compare with good positions for the piece
                     if (position[0] == 2 && position[1] == 3)
                     {
-                        NodeScore += 3;
+                        NodeScore += 15;
                     }
                     else if (position[0] == 3 && position[1] == 3)
                     {
-                        NodeScore += 3;
+                        NodeScore += 15;
                     }
                     else if (position[0] == 2 && position[1] == 4)
                     {
-                        NodeScore += 4;
+                        NodeScore += 20;
                     }
                     else if (position[0] == 3 && position[1] == 4)
                     {
-                        NodeScore += 4;
+                        NodeScore += 20;
+                    }
+                    else
+                    {
+                        NodeScore -= 20;
                     }
 
 
@@ -86,7 +90,7 @@ namespace CSProj.Class_Library.Trees
                                 if (comparisonPiece.GetValidMoves().Count() > 1)
                                 {
                                     //this means that they can most likely take your piece
-                                    NodeScore -= 6;
+                                    NodeScore -= 25;
                                 }
                             }
 
@@ -112,7 +116,7 @@ namespace CSProj.Class_Library.Trees
                                 if (comparisonPiece.GetValidMoves().Count() > 1)
                                 {
                                     //this means that they can most likely take your piece
-                                    NodeScore -= 6;
+                                    NodeScore -= 25;
                                 }
                             }
 
@@ -138,7 +142,7 @@ namespace CSProj.Class_Library.Trees
                                 if (comparisonPiece.GetValidMoves().Count() > 1)
                                 {
                                     //this means that they can most likely take your piece
-                                    NodeScore -= 6;
+                                    NodeScore -= 25;
                                 }
                             }
 
@@ -164,7 +168,7 @@ namespace CSProj.Class_Library.Trees
                                 if (comparisonPiece.GetValidMoves().Count() > 1)
                                 {
                                     //this means that they can most likely take your piece
-                                    NodeScore -= 6;
+                                    NodeScore -= 25;
                                 }
                             }
 
@@ -180,7 +184,7 @@ namespace CSProj.Class_Library.Trees
             //------------are there any remaining player 1 pieces?                            
             if (getNumberOfPieces()[0] == 0)
             {
-                NodeScore += 40;
+                NodeScore += 9999;
             }
             
         }

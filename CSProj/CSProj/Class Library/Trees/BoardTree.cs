@@ -189,30 +189,30 @@ namespace CSProj.Class_Library.Trees
                             //index 0 is player 1 pieces
                             if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
                             {
-                                newNode.NodeScore += 75;
+                                newNode.NodeScore += 95;
                             }
                             //index 1 is player 1 promoted pieces
                             if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
                             {
-                                newNode.NodeScore += 70;
+                                newNode.NodeScore += 125;
                             }
                             else
                             {
-                                newNode.NodeScore -= 20;
+                                newNode.NodeScore -= 50;
                             }
                             //index 2 is player 2 pieces
                             if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
                             {
-                                newNode.NodeScore -= 35;
+                                newNode.NodeScore -= 55;
                             }
                             //index 3 is player 2 promoted pieces
                             if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
                             {
-                                newNode.NodeScore -= 35;
+                                newNode.NodeScore -= 125;
                             }
                             else
                             {
-                                newNode.NodeScore += 75;
+                                newNode.NodeScore += 15;
                             }
 
                             //add to the list
