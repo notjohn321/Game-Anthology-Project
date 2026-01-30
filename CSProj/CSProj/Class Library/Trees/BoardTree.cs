@@ -90,6 +90,7 @@ namespace CSProj.Class_Library.Trees
                     if (node.DepthOfNode == 2)
                     {
                         CreateNodes(node.gridData, true, i, 3);
+
                     }
                 }
             }
@@ -117,15 +118,18 @@ namespace CSProj.Class_Library.Trees
                 for (int i = 0; i < MoveTree.Count; i++)
                 {
                     Node node = MoveTree[i];
-
+            
                     if (node.DepthOfNode == 4)
                     {
-                        CreateNodes(node.gridData, true, i, 5);
+                       CreateNodes(node.gridData, true, i, 5);
+                        
                     }
                 }
             }
+
             //-------------------------------------------------VERY DIFFICULT DEPTH ENDS HERE
 
+            Console.Write("0");
 
 
         }

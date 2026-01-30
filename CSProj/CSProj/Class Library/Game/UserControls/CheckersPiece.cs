@@ -253,7 +253,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void ClearValidMoves()
         {
-            foreach(GridSpace space in validMoves)
+            foreach(GridSpace space in validMoves.ToList())
             {
                 //get position of space
                 int posX = space.getPosition()[0];
