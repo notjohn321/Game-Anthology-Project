@@ -17,6 +17,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public bool Player1 { get; set; }
         public bool Promoted { get; set; } = false;
         public bool Selected { get; set; } = false;
+        private string Path { get; set; }
 
         //movement logic
         public GameGrid currentGrid { get; set; }
@@ -24,12 +25,16 @@ namespace CSProj.Class_Library.Game.UserControls
         
         private List<GridSpace> validMoves = new List<GridSpace>();
 
-        private MainWindow main = (MainWindow)Application.Current.MainWindow;        
+
+        public MainWindow main => (MainWindow)Application.Current.MainWindow;        
         
-        public CheckersPiece(string path, bool _Player1,bool _Highlighted)
+        public CheckersPiece(string _path, bool _Player1,bool _Highlighted)
         {
             InitializeComponent();
-            setIcon(path);
+
+            Path = _path;
+            setIcon(Path);
+
             Player1 = _Player1;
             Highlighted = _Highlighted;
         }
@@ -94,10 +99,18 @@ namespace CSProj.Class_Library.Game.UserControls
         }
 
         //finds the valid grid spaces
-        public void FindValidMoves(int depth, int[] pos)
+        public void FindValidMoves(int depth, int[] pos, bool simulateOnly = false, object[,]? gridData = null)
         {
+
             //get current grid data
-            gridData = main.gameController.currentGrid.returnGridData();
+            if (!simulateOnly)
+            {
+                gridData = main.gameController.currentGrid.returnGridData();
+            }
+            
+            
+            
+
 
             if ((!Player1 && Promoted) || Player1) // Player 2 Promoted OR player 1, check upwards
             {
@@ -110,11 +123,17 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]-1, pos[0]-1];
-                            space.Highlighted = true;
-                            gridData[pos[1]-1, pos[0]-1] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] - 1, pos[0] - 1] = space;
+                            }
+
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]-1]);
+                            validMoves.Add(space);
 
                         }
                     }
@@ -126,11 +145,16 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]-2, pos[0]-2];
-                            space.Highlighted = true;
-                            gridData[pos[1]-2, pos[0]-2] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] - 2, pos[0] - 2] = space;
+                            }
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]-2]);
+                            validMoves.Add(space);
 
                         }
 
@@ -146,11 +170,17 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]-1, pos[0]+1];
-                            space.Highlighted = true;
-                            gridData[pos[1]-1, pos[0]+1] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] - 1, pos[0] + 1] = space;
+                            }
+
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]+1]);
+                            validMoves.Add(space);
                         }
                     }
                     //is Top Right of that occupied?
@@ -161,11 +191,17 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]-2, pos[0]+2];
-                            space.Highlighted = true;
-                            gridData[pos[1]-2, pos[0]+2] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] - 2, pos[0] + 2] = space;
+                            }
+
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]+2]);
+                            validMoves.Add(space);
 
                         }
 
@@ -183,11 +219,16 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]+1, pos[0]-1];
-                            space.Highlighted = true;
-                            gridData[pos[1]+1, pos[0]-1] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] + 1, pos[0] - 1] = space;
+                            }
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]+1, pos[0]-1]);
+                            validMoves.Add(space);
                         }
                     }
                     //is Top Left of that occupied? [if statement runs if No] [checks if pos values are within bounds]
@@ -198,11 +239,17 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]+2, pos[0]-2];
-                            space.Highlighted = true;
-                            gridData[pos[1]+2, pos[0]-2] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] + 2, pos[0] - 2] = space;
+
+                            }
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0] - 2]);
+                            validMoves.Add(space);
 
                         }
 
@@ -218,11 +265,17 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]+1, pos[0]+1];
-                            space.Highlighted = true;
-                            gridData[pos[1]+1, pos[0]+1] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] + 1, pos[0] + 1] = space;
+                            }
+
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1] + 1, pos[0]+1]);
+                            validMoves.Add(space);
                         }
                     }
                     //is Top Right of that occupied?
@@ -233,11 +286,17 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             //set highlighted and add back into gridData
                             GridSpace space = (GridSpace)gridData[pos[1]+2, pos[0]+2];
-                            space.Highlighted = true;
-                            gridData[pos[1]+2, pos[0]+2] = space;
+
+                            //check simulation
+                            if (!simulateOnly)
+                            {
+                                space.Highlighted = true;
+                                gridData[pos[1] + 2, pos[0] + 2] = space;
+                            }
+
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0]+2]);
+                            validMoves.Add(space);
 
                         }
 
@@ -253,7 +312,11 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void ClearValidMoves()
         {
-            foreach(GridSpace space in validMoves.ToList())
+
+            //get grid data
+            gridData = main.gameController.currentGrid.returnGridData();
+
+            foreach (GridSpace space in validMoves.ToList())
             {
                 //get position of space
                 int posX = space.getPosition()[0];
@@ -261,9 +324,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
                 //make it not highlighted
                 space.Highlighted = false;
-                
-                //get grid data
-                gridData = main.gameController.currentGrid.returnGridData();
+
 
                 //add the updated space
                 gridData[posY, posX] = space;

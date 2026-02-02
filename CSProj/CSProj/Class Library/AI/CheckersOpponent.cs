@@ -11,7 +11,7 @@ namespace CSProj.Class_Library.AI
 {
     public class CheckersOpponent()
     {
-        private MainWindow main = (MainWindow)Application.Current.MainWindow;
+        private MainWindow main => (MainWindow)Application.Current.MainWindow;
         private BoardTree boardTree = new BoardTree();
         private int ELO { get; set; }
 
