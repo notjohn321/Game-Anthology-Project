@@ -1,4 +1,5 @@
-﻿using CSProj.Class_Library.Game.UserControls;
+﻿using ControlzEx.Standard;
+using CSProj.Class_Library.Game.UserControls;
 using CSProj.Views;
 using Microsoft.Xaml.Behaviors.Layout;
 using System;
@@ -9,6 +10,7 @@ using System.Net.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Xml.Schema;
 
 namespace CSProj.Class_Library.Trees
 {
@@ -136,6 +138,9 @@ namespace CSProj.Class_Library.Trees
 
         public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int Depth)
         {
+            int newNodesAdded = 0;
+            int[] scoresOfRemovedNodes = { -99999, -99999, -99999, -99999 };
+            Node[] NodesToRemove = new Node[4];
            
             //go through each piece
             foreach (object piece in gridData)
@@ -220,6 +225,7 @@ namespace CSProj.Class_Library.Trees
 
                             //add to the list
                             MoveTree.Add(newNode);
+                            newNodesAdded++;
 
                             
                         }
@@ -230,6 +236,55 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
+            //-----------get rid of the two worst moves
+            bool addedNode = false;
+
+            //make sure its at a high level
+            if(Depth >= 4)
+            {
+                //make sure there's enough moves to remove
+                if(newNodesAdded > 4)
+                {
+                    //find the two worst moves by iterating through the list
+                    foreach(Node move in MoveTree)
+                    {
+                        //check the correct moves
+                        if(move.BackwardPointer == BackwardsPointer)
+                        {
+                            addedNode = false;
+                            for(int i = 0; i < scoresOfRemovedNodes.Length; i++)
+                            {
+                                //check if an item was added already
+                                if (!addedNode)
+                                {
+                                    //check if the score is lower
+                                    if (move.NodeScore < scoresOfRemovedNodes[i])
+                                    {
+                                        //check if the spot is empty
+                                        if (NodesToRemove[i].gridData == null)
+                                        {
+                                            //add to the relevant lists
+                                            NodesToRemove[i] = move;
+                                            scoresOfRemovedNodes[i] = move.NodeScore;
+                                            addedNode = true;
+                                        }
+                                        else if (NodesToRemove[i].gridData != move.gridData) //check to make sure they're different moves
+                                        {
+                                            //add to the relevant lists
+                                            NodesToRemove[i] = move;
+                                            scoresOfRemovedNodes[i] = move.NodeScore;
+                                            addedNode = true;
+                                        }
+
+                                    }
+                                }
+                                
+                            }
+                        }
+                    }
+                }
+            }
+            
             //add forwards pointers for each move
             for (int i = 0; i < MoveTree.Count; i++)
             {
@@ -429,6 +484,7 @@ namespace CSProj.Class_Library.Trees
 
 
         }
+
 
         private List<Node> InsertionSortList(List<Node> nodeList)
         {
