@@ -100,7 +100,6 @@ namespace CSProj.Class_Library.Trees
                     if (node.DepthOfNode == 2)
                     {
                         CreateNodes(node.gridData, true, i, 3);
-
                     }
                 }
             }
@@ -122,9 +121,25 @@ namespace CSProj.Class_Library.Trees
                 }
             }
             //-------------------------------------------------DIFFICULT DEPTH ENDS HERE
+<<<<<<< HEAD
 
+=======
+            if(AI_DIFFICULTY > 4)
+            {
+                //go through each move that has a depth of 2
+                for (int i = 0; i < MoveTree.Count; i++)
+                {
+                    Node node = MoveTree[i];
 
-            Console.Write("0");
+                    if (node.DepthOfNode == 4)
+                    {
+                        CreateNodes(node.gridData, true, i, 5);
+                    }
+                }
+            }
+            //-------------------------------------------------VERY DIFFICULT DEPTH ENDS HERE
+>>>>>>> parent of 3608648 (fix this bs)
+
 
 
 

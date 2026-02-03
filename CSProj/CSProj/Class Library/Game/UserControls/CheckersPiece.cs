@@ -312,11 +312,15 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void ClearValidMoves()
         {
+<<<<<<< HEAD
 
             //get grid data
             gridData = main.gameController.currentGrid.returnGridData();
 
             foreach (GridSpace space in validMoves.ToList())
+=======
+            foreach(GridSpace space in validMoves)
+>>>>>>> parent of 3608648 (fix this bs)
             {
                 //get position of space
                 int posX = space.getPosition()[0];
