@@ -1,5 +1,4 @@
-﻿using ControlzEx.Standard;
-using CSProj.Class_Library.Game.UserControls;
+﻿using CSProj.Class_Library.Game.UserControls;
 using CSProj.Views;
 using Microsoft.Xaml.Behaviors.Layout;
 using System;
@@ -10,7 +9,6 @@ using System.Net.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Xml.Schema;
 
 namespace CSProj.Class_Library.Trees
 {
@@ -147,10 +145,14 @@ namespace CSProj.Class_Library.Trees
 
         public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int Depth)
         {
+<<<<<<< HEAD
             int newNodesAdded = 0;
             int[] scoresOfRemovedNodes = { -99999, -99999, -99999, -99999 };
             Node[] NodesToRemove = new Node[4];
 
+=======
+           
+>>>>>>> parent of e21998b (add paralellism next)
             //go through each piece
             foreach (object piece in gridData)
             {
@@ -236,9 +238,12 @@ namespace CSProj.Class_Library.Trees
 
                             //add to move tree
                             MoveTree.Add(newNode);
+<<<<<<< HEAD
 
 
                             newNodesAdded++;
+=======
+>>>>>>> parent of e21998b (add paralellism next)
 
 
                         }
@@ -249,6 +254,7 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
+<<<<<<< HEAD
             //-----------get rid of the two worst moves
             bool addedNode = false;
 
@@ -318,6 +324,8 @@ namespace CSProj.Class_Library.Trees
 
 
 
+=======
+>>>>>>> parent of e21998b (add paralellism next)
             //add forwards pointers for each move
             for (int i = 0; i < MoveTree.Count; i++)
             {
@@ -522,7 +530,6 @@ namespace CSProj.Class_Library.Trees
 
 
         }
-
 
         private List<Node> InsertionSortList(List<Node> nodeList)
         {
