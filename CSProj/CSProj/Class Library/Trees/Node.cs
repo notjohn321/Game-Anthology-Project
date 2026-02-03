@@ -28,9 +28,17 @@ namespace CSProj.Class_Library.Trees
 
 
         //this function turns a given gridData into an integer score for the AI to interpret
-        public void TurnIntoScore()
+        public void TurnIntoScore(int tactic)
         {
+            //set up all the different tactics possible
+            int[][] scoreModifiers = new int[3][];
+            scoreModifiers[0] = new int[9] { 15, 15, 20, 20, 15, 25, 25, 25, 25 }; //normal
+            scoreModifiers[1] = new int[9] { 20, 20, 10, 10, 5, 5, 5, 5, 5 };      //aggresive
+            scoreModifiers[2] = new int[9] { 10, 10, 20, 20, 10, 35, 35, 35, 35 };  //defensive
 
+            //set the scores
+            int[] tacticChosenScores = new int[9];
+            tacticChosenScores = scoreModifiers[tactic];
 
             //iterate through pieces
             foreach(var piece in gridData)
@@ -50,23 +58,23 @@ namespace CSProj.Class_Library.Trees
                     //compare with good positions for the piece
                     if (position[0] == 2 && position[1] == 3)
                     {
-                        NodeScore += 15;
+                        NodeScore += tacticChosenScores[0];  //15
                     }
                     else if (position[0] == 3 && position[1] == 3)
                     {
-                        NodeScore += 15;
+                        NodeScore += tacticChosenScores[1];  //15
                     }
                     else if (position[0] == 2 && position[1] == 4)
                     {
-                        NodeScore += 20;
+                        NodeScore += tacticChosenScores[2];  //20
                     }
                     else if (position[0] == 3 && position[1] == 4)
                     {
-                        NodeScore += 20;
+                        NodeScore += tacticChosenScores[3];  //20
                     }
                     else
                     {
-                        NodeScore -= 20;
+                        NodeScore -= tacticChosenScores[4];  //20
                     }
 
 
@@ -83,7 +91,7 @@ namespace CSProj.Class_Library.Trees
                             //check if it's an enemy
                             if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                NodeScore -= 25;
+                                NodeScore -= tacticChosenScores[5];  //25
                             }
 
                             //clear to fix visual bug
@@ -102,7 +110,7 @@ namespace CSProj.Class_Library.Trees
                             //check if it's an enemy
                             if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                NodeScore -= 25;
+                                NodeScore -= tacticChosenScores[6];  //25
                             }
 
                             //clear to fix visual bug
@@ -121,7 +129,7 @@ namespace CSProj.Class_Library.Trees
                             //check if it's an enemy
                             if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                NodeScore -= 25;
+                                NodeScore -= tacticChosenScores[7];  //25
                             }
                         
                             
@@ -142,7 +150,7 @@ namespace CSProj.Class_Library.Trees
                             //check if it's an enemy
                             if (comparisonPiece.Player1 != ch_piece.Player1)
                             {
-                                NodeScore -= 25;
+                                NodeScore -= tacticChosenScores[8];  //25
                             }
 
                             //clear to fix visual bug
@@ -157,7 +165,7 @@ namespace CSProj.Class_Library.Trees
             //------------are there any remaining player 1 pieces?                            
             if (getNumberOfPieces()[0] == 0 && getNumberOfPieces()[1] == 0)
             {
-                NodeScore += 9999;
+                NodeScore += 999999999;
             }
             
         }

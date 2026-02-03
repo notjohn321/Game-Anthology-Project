@@ -16,13 +16,18 @@ namespace CSProj.Class_Library.Trees
     {
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
         private object[,] gridData {  get; set; }
-
+        private int AI_DIFFICULTY;
         //will contain the nodes
         List<Node> MoveTree = new List<Node>();
 
         public void GenerateTree(int AI_DIFFICULTY)
         {
+            //set the difficulty
+            this.AI_DIFFICULTY = AI_DIFFICULTY;
+
+            //clear the tree
             MoveTree.Clear();
+
             //set gridData
             gridData = main.gameController.currentGrid.returnGridData();
 
@@ -46,7 +51,8 @@ namespace CSProj.Class_Library.Trees
             //predict player
             if (AI_DIFFICULTY > 0)
             {
-                for(int i = 0; i < MoveTree.Count; i++)
+                int bound = MoveTree.Count;
+                for(int i = 0; i < bound; i++)
                 {
                     Node node = MoveTree[i];
 
@@ -64,8 +70,9 @@ namespace CSProj.Class_Library.Trees
             //AI move
             if (AI_DIFFICULTY > 1)
             {
+                int bound = MoveTree.Count;
                 //go through each move that has a depth of 1
-                for (int i = 0; i < MoveTree.Count; i++)
+                for (int i = 0; i < bound; i++)
                 {
                     Node node = MoveTree[i];
 
@@ -82,8 +89,9 @@ namespace CSProj.Class_Library.Trees
             //player move
             if(AI_DIFFICULTY > 2)
             {
+                int bound = MoveTree.Count;
                 //go through each move that has a depth of 2
-                for (int i = 0; i < MoveTree.Count; i++)
+                for (int i = 0; i < bound; i++)
                 {
                     Node node = MoveTree[i];
 
@@ -95,13 +103,12 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
-
-            Console.WriteLine("");
             //-------------------------------------------------HARD DEPTH ENDS HERE
             if (AI_DIFFICULTY > 3)
             {
-                //go through each move that has a depth of 2
-                for (int i = 0; i < MoveTree.Count; i++)
+                int bound = MoveTree.Count;
+                //go through each move that has a depth of 3
+                for (int i = 0; i < bound; i++)
                 {
                     Node node = MoveTree[i];
 
@@ -112,22 +119,7 @@ namespace CSProj.Class_Library.Trees
                 }
             }
             //-------------------------------------------------DIFFICULT DEPTH ENDS HERE
-            if(AI_DIFFICULTY > 4)
-            {
-                //go through each move that has a depth of 2
-                for (int i = 0; i < MoveTree.Count; i++)
-                {
-                    Node node = MoveTree[i];
             
-                    if (node.DepthOfNode == 4)
-                    {
-                       CreateNodes(node.gridData, true, i, 5);
-                        
-                    }
-                }
-            }
-
-            //-------------------------------------------------VERY DIFFICULT DEPTH ENDS HERE
 
             Console.Write("0");
 
@@ -136,6 +128,8 @@ namespace CSProj.Class_Library.Trees
 
         public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int Depth)
         {
+            //used to determine if we can get rid of moves later
+            int newNodesAdded = 0;
            
             //go through each piece
             foreach (object piece in gridData)
@@ -175,9 +169,7 @@ namespace CSProj.Class_Library.Trees
                             //update that in the NewNode
                             newNode.gridData = newGridData;
 
-
-                            //sets the score of the node
-                            newNode.TurnIntoScore();
+                            FindNodeTotalScore(newNode);
 
                             if (Player1)
                             {
@@ -185,41 +177,11 @@ namespace CSProj.Class_Library.Trees
                             }
 
                             //-----------PIECE COMPARISON CHECKS ---------------
-                            int[] piecesOfNodeBefore = MoveTree[newNode.BackwardPointer].getNumberOfPieces();
-                            int[] piecesOfCurrentNode = newNode.getNumberOfPieces();
-
-
-                            //index 0 is player 1 pieces
-                            if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
-                            {
-                                newNode.NodeScore += 95;
-                            }
-                            //index 1 is player 1 promoted pieces
-                            if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
-                            {
-                                newNode.NodeScore += 125;
-                            }
-                            else
-                            {
-                                newNode.NodeScore -= 50;
-                            }
-                            //index 2 is player 2 pieces
-                            if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
-                            {
-                                newNode.NodeScore -= 55;
-                            }
-                            //index 3 is player 2 promoted pieces
-                            if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
-                            {
-                                newNode.NodeScore -= 125;
-                            }
-                            else
-                            {
-                                newNode.NodeScore += 15;
-                            }
+                            FindNodeTotalScore(newNode);
 
                             //add to the list
                             MoveTree.Add(newNode);
+                            newNodesAdded++;
 
                             
                         }
@@ -229,6 +191,67 @@ namespace CSProj.Class_Library.Trees
 
                 }
             }
+
+            //------------find the worst moves
+            //flag
+            bool addedNode = false;
+            //lists
+            int[] ScoresOfRemovedNodes = { 999999, 999999, 999999 };
+            Node[] NodesToRemove = new Node[3];
+
+            //only runs at high difficulties for performance
+            if(Depth < 3)
+            {
+                //make sure theres enough nodes to remove
+                if(newNodesAdded > 3)
+                {
+                    //go through each move
+                    foreach(Node Move in MoveTree)
+                    {
+                        //check if its the right move
+                        if(Move.BackwardPointer == BackwardsPointer)
+                        {
+                            addedNode = false;
+                            for(int i = 0; i < ScoresOfRemovedNodes.Length; i++)
+                            {
+                                //check if an item was already added
+                                if (addedNode)
+                                {
+                                    break;
+
+                                }
+
+                                //check if score is lower
+                                if (Move.NodeScore < ScoresOfRemovedNodes[i])
+                                {
+                                    //check if spot is empty
+                                    if (NodesToRemove[i] == null)
+                                    {
+                                        NodesToRemove[i] = Move;
+                                        ScoresOfRemovedNodes[i] = Move.NodeScore;
+                                        addedNode = true;
+                                    }
+
+                                }
+                            }
+                        }
+                    }
+                }
+
+
+
+                //remove the worst moves
+                foreach (Node node in NodesToRemove)
+                {
+                    if (node != null)
+                    {
+                        MoveTree.Remove(node);
+                    }
+                }
+            }
+
+            
+
 
             //add forwards pointers for each move
             for (int i = 0; i < MoveTree.Count; i++)
@@ -241,6 +264,264 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
+        }
+
+
+        public void FindNodeTotalScore(Node newNode)
+        {
+
+            //find all the pieces in each node
+            int[] piecesOfNodeBefore = MoveTree[newNode.BackwardPointer].getNumberOfPieces();
+            int[] piecesOfCurrentNode = newNode.getNumberOfPieces();
+
+            //determines accuracy of tactic
+            bool PicksCorrectTactic = false;
+
+            //difficulty biases
+            float[] difficultyBias =
+            {
+                0.0f,    //really easy
+                0.15f,   //easy
+                0.45f,   //medium
+                0.75f,   //hard
+                0.85f,   //difficult
+                1.0f     //really difficult
+            };
+
+            //find the bias we'll be using
+            float bias = difficultyBias[AI_DIFFICULTY];
+
+            //get the probability here
+            Random rnd = new Random();
+
+            //find out if the bot has picked the right tactic
+            if (rnd.NextSingle() < bias)
+            {
+                PicksCorrectTactic = true;
+            }
+
+            //determine what tactic the bot should be playing
+            if (PicksCorrectTactic)
+            {
+
+                //if the bot has significantly more pieces...
+                if (piecesOfNodeBefore[0] + piecesOfNodeBefore[1] < piecesOfNodeBefore[2] + piecesOfNodeBefore[3] + 2)
+                {
+                    //play agressive
+                    newNode.TurnIntoScore(1);
+                }
+                else if (piecesOfNodeBefore[0] + piecesOfNodeBefore[1] + 2 > piecesOfNodeBefore[2] + piecesOfNodeBefore[3]) //if the bot has significantly less...
+                {
+                    //play defensive
+                    newNode.TurnIntoScore(2);
+                }
+                else
+                {
+                    //play normally
+                    newNode.TurnIntoScore(0);
+                }
+            }
+
+
+            switch (AI_DIFFICULTY)
+            {
+                case 0:        //really easy
+                    #region 0
+                    //index 0 is player 1 pieces
+                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                    {
+                        newNode.NodeScore += 95;
+                    }
+                    //index 1 is player 1 promoted pieces
+                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                    {
+                        newNode.NodeScore += 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore -= 50;
+                    }
+                    //index 2 is player 2 pieces
+                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
+                    {
+                        newNode.NodeScore -= 55;
+                    }
+                    //index 3 is player 2 promoted pieces
+                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                    {
+                        newNode.NodeScore -= 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore += 15;
+                    }
+                    break;
+                #endregion
+                case 1:        //easy
+                    #region 1
+                    //index 0 is player 1 pieces
+                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                    {
+                        newNode.NodeScore += 95;
+                    }
+                    //index 1 is player 1 promoted pieces
+                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                    {
+                        newNode.NodeScore += 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore -= 50;
+                    }
+                    //index 2 is player 2 pieces
+                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
+                    {
+                        newNode.NodeScore -= 55;
+                    }
+                    //index 3 is player 2 promoted pieces
+                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                    {
+                        newNode.NodeScore -= 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore += 15;
+                    }
+                    break;
+                    #endregion
+                case 2:        //medium
+                    #region 2
+                    //index 0 is player 1 pieces
+                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                    {
+                        newNode.NodeScore += 95;
+                    }
+                    //index 1 is player 1 promoted pieces
+                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                    {
+                        newNode.NodeScore += 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore -= 50;
+                    }
+                    //index 2 is player 2 pieces
+                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
+                    {
+                        newNode.NodeScore -= 55;
+                    }
+                    //index 3 is player 2 promoted pieces
+                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                    {
+                        newNode.NodeScore -= 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore += 15;
+                    }
+                    break;
+                #endregion
+                case 3:        //hard
+                    #region 3
+                    //index 0 is player 1 pieces
+                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                    {
+                        newNode.NodeScore += 95;
+                    }
+                    //index 1 is player 1 promoted pieces
+                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                    {
+                        newNode.NodeScore += 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore -= 50;
+                    }
+                    //index 2 is player 2 pieces
+                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
+                    {
+                        newNode.NodeScore -= 55;
+                    }
+                    //index 3 is player 2 promoted pieces
+                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                    {
+                        newNode.NodeScore -= 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore += 15;
+                    }
+                    break;
+                #endregion
+                case 4:        //difficult
+                    #region 4
+                    //index 0 is player 1 pieces
+                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                    {
+                        newNode.NodeScore += 95;
+                    }
+                    //index 1 is player 1 promoted pieces
+                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                    {
+                        newNode.NodeScore += 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore -= 50;
+                    }
+                    //index 2 is player 2 pieces
+                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
+                    {
+                        newNode.NodeScore -= 55;
+                    }
+                    //index 3 is player 2 promoted pieces
+                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                    {
+                        newNode.NodeScore -= 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore += 15;
+                    }
+                    break;
+                #endregion
+                case 5:        //really difficult
+                    #region 5
+                    //index 0 is player 1 pieces
+                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                    {
+                        newNode.NodeScore += 95;
+                    }
+                    //index 1 is player 1 promoted pieces
+                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                    {
+                        newNode.NodeScore += 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore -= 50;
+                    }
+                    //index 2 is player 2 pieces
+                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
+                    {
+                        newNode.NodeScore -= 55;
+                    }
+                    //index 3 is player 2 promoted pieces
+                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                    {
+                        newNode.NodeScore -= 125;
+                    }
+                    else
+                    {
+                        newNode.NodeScore += 15;
+                    }
+                    break;
+                #endregion
+                default:
+                    break;
+            }
+
+            
         }
 
         //carries out a move virtually and returns the gridData for that move
