@@ -22,29 +22,24 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes and constructor
 
         public bool White { get; set; }
-        public string Path { get; set; }
 
         public GameGrid currentGrid {  get; set; }
         private object[,] gridData { get; set; }
         public List<GridSpace> validMoves = new List<GridSpace>();
-        public MainWindow main => (MainWindow)System.Windows.Application.Current.MainWindow;
+        public MainWindow main = (MainWindow)System.Windows.Application.Current.MainWindow;
+
         
-        
-        public GridSpace(string _Path, bool _White, bool _Highlighted)
+        public GridSpace(string path, bool _White, bool _Highlighted)
         {
             InitializeComponent();
-
-            Path = _Path;
-            setIcon(Path);
+            setIcon(path);
 
 
             White = _White;
             Highlighted = _Highlighted;
-
-
         }
 
-        
+
         //methods
         
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
@@ -409,7 +404,6 @@ namespace CSProj.Class_Library.Game.UserControls
                 main.gameController.player2ListView.Items.Refresh();
             }
         }
-
 
     }
 }

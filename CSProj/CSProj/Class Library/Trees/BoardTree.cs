@@ -14,18 +14,17 @@ namespace CSProj.Class_Library.Trees
 {
     public class BoardTree
     {
-        private MainWindow main => (MainWindow)Application.Current.MainWindow;
-        private object[,] gridData { get; set; }
+        private MainWindow main = (MainWindow)Application.Current.MainWindow;
+        private object[,] gridData {  get; set; }
 
         //will contain the nodes
         List<Node> MoveTree = new List<Node>();
 
-        public async void GenerateTree(int AI_DIFFICULTY)
+        public void GenerateTree(int AI_DIFFICULTY)
         {
             MoveTree.Clear();
-
+            //set gridData
             gridData = main.gameController.currentGrid.returnGridData();
-
 
             //root node
             Node rootNode = new Node();
@@ -37,15 +36,8 @@ namespace CSProj.Class_Library.Trees
 
             MoveTree.Add(rootNode);
 
-
-            //VERY HIGH DIFFICULTY CHECK TO DETERMINE AI SCORING
-            if (AI_DIFFICULTY > 4)
-            {
-
-
-            }
-
-
+            
+            
             //this is depth of 0 aka just the AI's move
             CreateNodes(gridData, false, 0, 0);
             //-------------------------------------------------VERY EASY DEPTH ENDS HERE
@@ -54,11 +46,11 @@ namespace CSProj.Class_Library.Trees
             //predict player
             if (AI_DIFFICULTY > 0)
             {
-                for (int i = 0; i < MoveTree.Count; i++)
+                for(int i = 0; i < MoveTree.Count; i++)
                 {
                     Node node = MoveTree[i];
 
-                    if (node.DepthOfNode == 0)
+                    if(node.DepthOfNode == 0)
                     {
                         //predict moves from that node
                         CreateNodes(node.gridData, true, i, 1);
@@ -67,7 +59,7 @@ namespace CSProj.Class_Library.Trees
             }
             //-------------------------------------------------EASY DEPTH ENDS HERE
 
-
+            Console.Write("");
 
             //AI move
             if (AI_DIFFICULTY > 1)
@@ -86,9 +78,9 @@ namespace CSProj.Class_Library.Trees
             }
 
             //-------------------------------------------------MEDIUM DEPTH ENDS HERE
-
+            
             //player move
-            if (AI_DIFFICULTY > 2)
+            if(AI_DIFFICULTY > 2)
             {
                 //go through each move that has a depth of 2
                 for (int i = 0; i < MoveTree.Count; i++)
@@ -98,6 +90,7 @@ namespace CSProj.Class_Library.Trees
                     if (node.DepthOfNode == 2)
                     {
                         CreateNodes(node.gridData, true, i, 3);
+
                     }
                 }
             }
@@ -107,7 +100,7 @@ namespace CSProj.Class_Library.Trees
             //-------------------------------------------------HARD DEPTH ENDS HERE
             if (AI_DIFFICULTY > 3)
             {
-                //go through each move that has a depth of 3
+                //go through each move that has a depth of 2
                 for (int i = 0; i < MoveTree.Count; i++)
                 {
                     Node node = MoveTree[i];
@@ -119,40 +112,31 @@ namespace CSProj.Class_Library.Trees
                 }
             }
             //-------------------------------------------------DIFFICULT DEPTH ENDS HERE
-<<<<<<< HEAD
-
-=======
             if(AI_DIFFICULTY > 4)
             {
                 //go through each move that has a depth of 2
                 for (int i = 0; i < MoveTree.Count; i++)
                 {
                     Node node = MoveTree[i];
-
+            
                     if (node.DepthOfNode == 4)
                     {
-                        CreateNodes(node.gridData, true, i, 5);
+                       CreateNodes(node.gridData, true, i, 5);
+                        
                     }
                 }
             }
+
             //-------------------------------------------------VERY DIFFICULT DEPTH ENDS HERE
->>>>>>> parent of 3608648 (fix this bs)
 
-
+            Console.Write("0");
 
 
         }
 
         public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int Depth)
         {
-<<<<<<< HEAD
-            int newNodesAdded = 0;
-            int[] scoresOfRemovedNodes = { -99999, -99999, -99999, -99999 };
-            Node[] NodesToRemove = new Node[4];
-
-=======
            
->>>>>>> parent of e21998b (add paralellism next)
             //go through each piece
             foreach (object piece in gridData)
             {
@@ -169,16 +153,15 @@ namespace CSProj.Class_Library.Trees
                         int[] startPos = ch_piece.getPosition();
 
                         //check if there are any moves
-                        ch_piece.FindValidMoves(0, startPos, simulateOnly: true, gridData);
-                        List<GridSpace> validMoves = ch_piece.GetValidMoves();
+                        ch_piece.FindValidMoves(0, startPos);
 
                         //go through each valid move
-                        foreach (GridSpace Move in validMoves.ToList())
+                        foreach (GridSpace Move in ch_piece.GetValidMoves().ToList())
                         {
                             // ----------------- INITIAL SCORE FINDER ---------------
 
                             //undo the move that just occured
-                            //ch_piece.setPosition(startPos);
+                            ch_piece.setPosition(startPos);
 
                             //make a node from the existing data
                             Node newNode = new Node();
@@ -235,17 +218,10 @@ namespace CSProj.Class_Library.Trees
                                 newNode.NodeScore += 15;
                             }
 
-
-                            //add to move tree
+                            //add to the list
                             MoveTree.Add(newNode);
-<<<<<<< HEAD
 
-
-                            newNodesAdded++;
-=======
->>>>>>> parent of e21998b (add paralellism next)
-
-
+                            
                         }
                         ch_piece.ClearValidMoves();
                     }
@@ -254,78 +230,6 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
-<<<<<<< HEAD
-            //-----------get rid of the two worst moves
-            bool addedNode = false;
-
-            //make sure its at a high level
-            if (Depth >= 4)
-            {
-                //make sure there's enough moves to remove
-                if (newNodesAdded > 4)
-                {
-                    //find the two worst moves by iterating through the list
-                    foreach (Node move in MoveTree)
-                    {
-                        //check the correct moves
-                        if (move.BackwardPointer == BackwardsPointer)
-                        {
-                            addedNode = false;
-                            for (int i = 0; i < scoresOfRemovedNodes.Length; i++)
-                            {
-                                //check if an item was added already
-                                if (!addedNode)
-                                {
-                                    //check if the score is lower
-                                    if (move.NodeScore < scoresOfRemovedNodes[i])
-                                    {
-                                        //check if the spot is empty
-                                        if (NodesToRemove[i].gridData == null)
-                                        {
-                                            //add to the relevant lists
-                                            NodesToRemove[i] = move;
-                                            scoresOfRemovedNodes[i] = move.NodeScore;
-                                            addedNode = true;
-                                        }
-                                        else if (NodesToRemove[i].gridData != move.gridData) //check to make sure they're different moves
-                                        {
-                                            //add to the relevant lists
-                                            NodesToRemove[i] = move;
-                                            scoresOfRemovedNodes[i] = move.NodeScore;
-                                            addedNode = true;
-                                        }
-
-                                    }
-                                }
-
-                            }
-                        }
-                    }
-
-                    //remove worst nodes
-                    foreach (Node node in MoveTree)
-                    {
-                        foreach (Node nodeToRemove in NodesToRemove)
-                        {
-                            if (nodeToRemove == null)
-                            {
-                                continue;
-                            }
-                            //make sure they match
-                            if (node.gridData == nodeToRemove.gridData)
-                            {
-                                MoveTree.Remove(node);
-                            }
-                        }
-                    }
-
-                }
-            }
-
-
-
-=======
->>>>>>> parent of e21998b (add paralellism next)
             //add forwards pointers for each move
             for (int i = 0; i < MoveTree.Count; i++)
             {
@@ -366,11 +270,11 @@ namespace CSProj.Class_Library.Trees
 
             // ------------------------- MAKE NEW GRID DATA-------------------------
 
-            object[,] newGridData = new object[8, 8];
+            object[,] newGridData = new object[8,8];
 
-            for (int y = 0; y < 8; y++)
+            for(int y = 0; y < 8; y++)
             {
-                for (int x = 0; x < 8; x++)
+                for(int x = 0; x < 8; x++)
                 {
                     //check if the x and y positions match the checkers pieces current position
                     if (y == CheckersPosY && x == CheckersPosX)
@@ -390,12 +294,12 @@ namespace CSProj.Class_Library.Trees
                         int[] newSpacePos = { RemovePosX, RemovePosY };
                         piece.setPosition(newSpacePos);
 
-                        newGridData[y, x] = piece;
+                        newGridData[y,x] = piece;
                     }
                     //otherwise, just copy from griddata
                     else
                     {
-                        newGridData[y, x] = gridData[y, x];
+                        newGridData[y,x] = gridData[y,x];
                     }
                 }
             }
@@ -405,10 +309,10 @@ namespace CSProj.Class_Library.Trees
 
         }
 
-        public void PredictPlayerMoves(int parentNodePointer, int Depth)
+        public void PredictPlayerMoves(int parentNodePointer, int Depth )
         {
             Node node = MoveTree[parentNodePointer];
-
+            
             //take the grid data from the node
             object[,] gridData = node.gridData;
 
@@ -417,11 +321,11 @@ namespace CSProj.Class_Library.Trees
 
 
 
-
+            
         }
         public void CarryOutBestMove(int AI_DIFFICULTY)
         {
-
+            
             int topScore = -999999999;
             int currentScore = 0;
             int NodesTraversed = 0;
@@ -432,7 +336,7 @@ namespace CSProj.Class_Library.Trees
             GridSpace MoveSpace = null;
             Random r = new Random();
 
-            List<Node> AIMoveList = new List<Node>();
+            List<Node> AIMoveList = new List<Node> ();
 
             //difficulty biases
             float[] difficultyBias =
@@ -450,9 +354,8 @@ namespace CSProj.Class_Library.Trees
 
             //this updates the scores to be averages of the moves to figure out which one is the best    
             //start backwards
-            for (int i = MoveTree.Count - 1; i > 0; i--)
+            for(int i = MoveTree.Count-1; i > 0; i--)
             {
-                EndNode = false;
                 Node currentNode = MoveTree[i];
                 NodesTraversed = 0;
                 currentScore = 0;
@@ -474,16 +377,16 @@ namespace CSProj.Class_Library.Trees
                         //add that score to the node just above the root node
                         currentNode.NodeScore += averageScore;
 
-
+                        
                     }
                     currentNode = MoveTree[currentNode.BackwardPointer];
 
 
                 } while (!EndNode);
             }
-
+            
             //make a list of all the first movement nodes
-            foreach (Node node in MoveTree)
+            foreach(Node node in MoveTree)
             {
                 //make sure you're looking at depth 0
                 if (node.BackwardPointer == 0)
@@ -509,7 +412,7 @@ namespace CSProj.Class_Library.Trees
 
             //select the piece
             main.gameController.setSelectedCheckersPiece(BestPiece);
-
+            
             //find which gridspace the piece clicked
             BestPiece.FindValidMoves(0, BestPiece.getPosition());
 
@@ -525,32 +428,26 @@ namespace CSProj.Class_Library.Trees
             }
 
 
-
-
-
-
         }
 
         private List<Node> InsertionSortList(List<Node> nodeList)
         {
             //starts at 0 and goes right
-            for (int i = 0; i < nodeList.Count - 1; i++)
+            for(int i = 0; i < nodeList.Count - 1; i++)
             {
                 //starts at right and goes left
-                for (int j = i + 1; j > 0; j--)
+                for(int j = i + 1; j > 0; j--)
                 {
                     //swap if the element at j-1 is < element at j
-                    if (nodeList[j - 1].NodeScore < nodeList[j].NodeScore)
+                    if (nodeList[j-1].NodeScore < nodeList[j].NodeScore)
                     {
                         Node temp = nodeList[j - 1];
-                        nodeList[j - 1] = nodeList[j];
+                        nodeList[j-1] = nodeList[j];
                         nodeList[j] = temp;
                     }
                 }
             }
             return nodeList;
         }
-
-
     }
 }
