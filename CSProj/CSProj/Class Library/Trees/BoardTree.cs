@@ -274,6 +274,9 @@ namespace CSProj.Class_Library.Trees
             int[] piecesOfNodeBefore = MoveTree[newNode.BackwardPointer].getNumberOfPieces();
             int[] piecesOfCurrentNode = newNode.getNumberOfPieces();
 
+            //tactic
+            int tactic = 0;
+
             //determines accuracy of tactic
             bool PicksCorrectTactic = false;
 
@@ -309,218 +312,127 @@ namespace CSProj.Class_Library.Trees
                 {
                     //play agressive
                     newNode.TurnIntoScore(1);
+                    tactic = 1;
                 }
                 else if (piecesOfNodeBefore[0] + piecesOfNodeBefore[1] + 2 > piecesOfNodeBefore[2] + piecesOfNodeBefore[3]) //if the bot has significantly less...
                 {
                     //play defensive
                     newNode.TurnIntoScore(2);
+                    tactic = 2;
                 }
                 else
                 {
                     //play normally
                     newNode.TurnIntoScore(0);
+                    tactic = 0;
                 }
             }
 
 
-            switch (AI_DIFFICULTY)
-            {
-                case 0:        //really easy
-                    #region 0
-                    //index 0 is player 1 pieces
-                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
-                    {
-                        newNode.NodeScore += 95;
-                    }
-                    //index 1 is player 1 promoted pieces
-                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
-                    {
-                        newNode.NodeScore += 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore -= 50;
-                    }
-                    //index 2 is player 2 pieces
-                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
-                    {
-                        newNode.NodeScore -= 55;
-                    }
-                    //index 3 is player 2 promoted pieces
-                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
-                    {
-                        newNode.NodeScore -= 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore += 15;
-                    }
-                    break;
-                #endregion
-                case 1:        //easy
-                    #region 1
-                    //index 0 is player 1 pieces
-                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
-                    {
-                        newNode.NodeScore += 95;
-                    }
-                    //index 1 is player 1 promoted pieces
-                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
-                    {
-                        newNode.NodeScore += 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore -= 50;
-                    }
-                    //index 2 is player 2 pieces
-                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
-                    {
-                        newNode.NodeScore -= 55;
-                    }
-                    //index 3 is player 2 promoted pieces
-                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
-                    {
-                        newNode.NodeScore -= 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore += 15;
-                    }
-                    break;
+                switch (tactic)
+                {
+                    case 0:        //normal
+                        #region 0
+                        //index 0 is player 1 pieces
+                        if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                        {
+                            newNode.NodeScore += 95;
+                        }
+                        //index 1 is player 1 promoted pieces
+                        if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                        {
+                            newNode.NodeScore += 125;
+                        }
+                        else
+                        {
+                            newNode.NodeScore -= 50;
+                        }
+                        //index 2 is player 2 pieces
+                        if (piecesOfNodeBefore[2] > piecesOfCurrentNode[2])
+                        {
+                            newNode.NodeScore -= 55;
+                        }
+                        //index 3 is player 2 promoted pieces
+                        if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                        {
+                            newNode.NodeScore -= 125;
+                        }
+                        else
+                        {
+                            newNode.NodeScore += 15;
+                        }
+                        break;
                     #endregion
-                case 2:        //medium
-                    #region 2
-                    //index 0 is player 1 pieces
-                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
-                    {
-                        newNode.NodeScore += 95;
-                    }
-                    //index 1 is player 1 promoted pieces
-                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
-                    {
-                        newNode.NodeScore += 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore -= 50;
-                    }
-                    //index 2 is player 2 pieces
-                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
-                    {
-                        newNode.NodeScore -= 55;
-                    }
-                    //index 3 is player 2 promoted pieces
-                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
-                    {
-                        newNode.NodeScore -= 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore += 15;
-                    }
-                    break;
-                #endregion
-                case 3:        //hard
-                    #region 3
-                    //index 0 is player 1 pieces
-                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
-                    {
-                        newNode.NodeScore += 95;
-                    }
-                    //index 1 is player 1 promoted pieces
-                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
-                    {
-                        newNode.NodeScore += 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore -= 50;
-                    }
-                    //index 2 is player 2 pieces
-                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
-                    {
-                        newNode.NodeScore -= 55;
-                    }
-                    //index 3 is player 2 promoted pieces
-                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
-                    {
-                        newNode.NodeScore -= 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore += 15;
-                    }
-                    break;
-                #endregion
-                case 4:        //difficult
-                    #region 4
-                    //index 0 is player 1 pieces
-                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
-                    {
-                        newNode.NodeScore += 95;
-                    }
-                    //index 1 is player 1 promoted pieces
-                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
-                    {
-                        newNode.NodeScore += 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore -= 50;
-                    }
-                    //index 2 is player 2 pieces
-                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
-                    {
-                        newNode.NodeScore -= 55;
-                    }
-                    //index 3 is player 2 promoted pieces
-                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
-                    {
-                        newNode.NodeScore -= 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore += 15;
-                    }
-                    break;
-                #endregion
-                case 5:        //really difficult
-                    #region 5
-                    //index 0 is player 1 pieces
-                    if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
-                    {
-                        newNode.NodeScore += 95;
-                    }
-                    //index 1 is player 1 promoted pieces
-                    if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
-                    {
-                        newNode.NodeScore += 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore -= 50;
-                    }
-                    //index 2 is player 2 pieces
-                    if (piecesOfNodeBefore[2] < piecesOfCurrentNode[2])
-                    {
-                        newNode.NodeScore -= 55;
-                    }
-                    //index 3 is player 2 promoted pieces
-                    if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
-                    {
-                        newNode.NodeScore -= 125;
-                    }
-                    else
-                    {
-                        newNode.NodeScore += 15;
-                    }
-                    break;
-                #endregion
-                default:
-                    break;
-            }
+                    case 1:        //agro
+                        #region 1
+                        //index 0 is player 1 pieces
+                        if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                        {
+                            newNode.NodeScore += 200;
+                        }
+                        //index 1 is player 1 promoted pieces
+                        if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                        {
+                            newNode.NodeScore += 320;
+                        }
+                        else
+                        {
+                            newNode.NodeScore -= 100;
+                        }
 
+                        //index 2 is player 2 pieces
+                        if (piecesOfNodeBefore[2] > piecesOfCurrentNode[2])
+                        {
+                            newNode.NodeScore -= 25;
+                        }
+                        //index 3 is player 2 promoted pieces
+                        if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                        {
+                            newNode.NodeScore -= 50;
+                        }
+                        else
+                        {
+                            newNode.NodeScore += 20;
+                        }
+                        break;
+                    #endregion
+                    case 2:        //defensive
+                        #region 2
+                        //index 0 is player 1 pieces
+                        if (piecesOfNodeBefore[0] > piecesOfCurrentNode[0])
+                        {
+                            newNode.NodeScore += 100;
+                        }
+                        //index 1 is player 1 promoted pieces
+                        if (piecesOfNodeBefore[1] > piecesOfCurrentNode[1])
+                        {
+                            newNode.NodeScore += 200;
+                        }
+                        else
+                        {
+                            newNode.NodeScore -= 10;
+                        }
+
+                        //index 2 is player 2 pieces
+                        if (piecesOfNodeBefore[2] > piecesOfCurrentNode[2])
+                        {
+                            newNode.NodeScore -= 400;
+                        }
+                        //index 3 is player 2 promoted pieces
+                        if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
+                        {
+                            newNode.NodeScore -= 600;
+                        }
+                        else
+                        {
+                            newNode.NodeScore += 500;
+                        }
+                        break;
+                    #endregion
+
+                    default:
+                        break;
+                }
             
         }
 

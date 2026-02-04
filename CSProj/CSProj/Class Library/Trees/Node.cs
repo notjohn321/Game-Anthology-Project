@@ -33,8 +33,8 @@ namespace CSProj.Class_Library.Trees
             //set up all the different tactics possible
             int[][] scoreModifiers = new int[3][];
             scoreModifiers[0] = new int[9] { 15, 15, 20, 20, 15, 25, 25, 25, 25 }; //normal
-            scoreModifiers[1] = new int[9] { 20, 20, 10, 10, 5, 5, 5, 5, 5 };      //aggresive
-            scoreModifiers[2] = new int[9] { 10, 10, 20, 20, 10, 35, 35, 35, 35 };  //defensive
+            scoreModifiers[1] = new int[9] { 20, 20, 5, 5, 5, 5, 5, 5, 5 };      //aggresive
+            scoreModifiers[2] = new int[9] { 5, 5, 15, 15, 10, 35, 35, 35, 35 };  //defensive
 
             //set the scores
             int[] tacticChosenScores = new int[9];
@@ -58,23 +58,23 @@ namespace CSProj.Class_Library.Trees
                     //compare with good positions for the piece
                     if (position[0] == 2 && position[1] == 3)
                     {
-                        NodeScore += tacticChosenScores[0];  //15
+                        NodeScore += tacticChosenScores[0]; 
                     }
                     else if (position[0] == 3 && position[1] == 3)
                     {
-                        NodeScore += tacticChosenScores[1];  //15
+                        NodeScore += tacticChosenScores[1];  
                     }
                     else if (position[0] == 2 && position[1] == 4)
                     {
-                        NodeScore += tacticChosenScores[2];  //20
+                        NodeScore += tacticChosenScores[2];  
                     }
                     else if (position[0] == 3 && position[1] == 4)
                     {
-                        NodeScore += tacticChosenScores[3];  //20
+                        NodeScore += tacticChosenScores[3];  
                     }
                     else
                     {
-                        NodeScore -= tacticChosenScores[4];  //20
+                        NodeScore -= tacticChosenScores[4]; 
                     }
 
 
