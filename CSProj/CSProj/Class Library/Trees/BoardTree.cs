@@ -171,9 +171,19 @@ namespace CSProj.Class_Library.Trees
 
                             FindNodeTotalScore(newNode);
 
+                            //flip score amount if its the player's
                             if (Player1)
                             {
-                                newNode.NodeScore *= -1;
+                                //unless if it is a winning move.
+                                if(newNode.NodeScore < 9999)
+                                {
+                                    newNode.NodeScore *= -1;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("test");
+                                }
+                                
                             }
 
                             //-----------PIECE COMPARISON CHECKS ---------------
