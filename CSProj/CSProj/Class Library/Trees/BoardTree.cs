@@ -171,11 +171,17 @@ namespace CSProj.Class_Library.Trees
 
                             FindNodeTotalScore(newNode);
 
+                            //------------are there any remaining player 1 pieces?                            
+                            if (newNode.getNumberOfPieces()[0] == 0 && newNode.getNumberOfPieces()[1] == 0)
+                            {
+                                newNode.NodeScore += 9999;
+                            }
+
                             //flip score amount if its the player's
                             if (Player1)
                             {
                                 //unless if it is a winning move.
-                                if(newNode.NodeScore < 9999)
+                                if (newNode.NodeScore < 99999)
                                 {
                                     newNode.NodeScore *= -1;
                                 }
@@ -183,11 +189,8 @@ namespace CSProj.Class_Library.Trees
                                 {
                                     Console.WriteLine("test");
                                 }
-                                
-                            }
 
-                            //-----------PIECE COMPARISON CHECKS ---------------
-                            FindNodeTotalScore(newNode);
+                            }
 
                             //add to the list
                             MoveTree.Add(newNode);
@@ -204,61 +207,61 @@ namespace CSProj.Class_Library.Trees
 
             //------------find the worst moves
             //flag
-            bool addedNode = false;
-            //lists
-            int[] ScoresOfRemovedNodes = { 999999, 999999, 999999 };
-            Node[] NodesToRemove = new Node[3];
-
-            //only runs at high difficulties for performance
-            if(Depth < 3)
-            {
-                //make sure theres enough nodes to remove
-                if(newNodesAdded > 3)
-                {
-                    //go through each move
-                    foreach(Node Move in MoveTree)
-                    {
-                        //check if its the right move
-                        if(Move.BackwardPointer == BackwardsPointer)
-                        {
-                            addedNode = false;
-                            for(int i = 0; i < ScoresOfRemovedNodes.Length; i++)
-                            {
-                                //check if an item was already added
-                                if (addedNode)
-                                {
-                                    break;
-
-                                }
-
-                                //check if score is lower
-                                if (Move.NodeScore < ScoresOfRemovedNodes[i])
-                                {
-                                    //check if spot is empty
-                                    if (NodesToRemove[i] == null)
-                                    {
-                                        NodesToRemove[i] = Move;
-                                        ScoresOfRemovedNodes[i] = Move.NodeScore;
-                                        addedNode = true;
-                                    }
-
-                                }
-                            }
-                        }
-                    }
-                }
-
-
-
-                //remove the worst moves
-                foreach (Node node in NodesToRemove)
-                {
-                    if (node != null)
-                    {
-                        MoveTree.Remove(node);
-                    }
-                }
-            }
+            //bool addedNode = false;
+            ////lists
+            //int[] ScoresOfRemovedNodes = { 999999, 999999, 999999 };
+            //Node[] NodesToRemove = new Node[3];
+            //
+            ////only runs at high difficulties for performance
+            //if(Depth < 3)
+            //{
+            //    //make sure theres enough nodes to remove
+            //    if(newNodesAdded > 3)
+            //    {
+            //        //go through each move
+            //        foreach(Node Move in MoveTree)
+            //        {
+            //            //check if its the right move
+            //            if(Move.BackwardPointer == BackwardsPointer)
+            //            {
+            //                addedNode = false;
+            //                for(int i = 0; i < ScoresOfRemovedNodes.Length; i++)
+            //                {
+            //                    //check if an item was already added
+            //                    if (addedNode)
+            //                    {
+            //                        break;
+            //
+            //                    }
+            //
+            //                    //check if score is lower
+            //                    if (Move.NodeScore < ScoresOfRemovedNodes[i])
+            //                    {
+            //                        //check if spot is empty
+            //                        if (NodesToRemove[i] == null)
+            //                        {
+            //                            NodesToRemove[i] = Move;
+            //                            ScoresOfRemovedNodes[i] = Move.NodeScore;
+            //                            addedNode = true;
+            //                        }
+            //
+            //                    }
+            //                }
+            //            }
+            //        }
+            //    }
+            //
+            //
+            //
+            //    //remove the worst moves
+            //    foreach (Node node in NodesToRemove)
+            //    {
+            //        if (node != null)
+            //        {
+            //            MoveTree.Remove(node);
+            //        }
+            //    }
+            //}
 
             
 
@@ -566,6 +569,12 @@ namespace CSProj.Class_Library.Trees
                 //do until you're at the root node
                 do
                 {
+                    //------------are there any remaining player 1 pieces?                            
+                    if (MoveTree[i].getNumberOfPieces()[0] == 0 && MoveTree[i].getNumberOfPieces()[1] == 0)
+                    {
+                        MoveTree[i].NodeScore += 99999;
+                    }
+
                     currentScore += currentNode.NodeScore;
                     NodesTraversed++;
 
@@ -602,6 +611,7 @@ namespace CSProj.Class_Library.Trees
             //sort them by score, with best move being at index 0 
             AIMoveList = InsertionSortList(AIMoveList);
 
+            
 
             //finds the value from the bias
             float value = MathF.Pow(r.NextSingle(), (1.0f + bias) * 4.0f);

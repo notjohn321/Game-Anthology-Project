@@ -162,11 +162,7 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
-            //------------are there any remaining player 1 pieces?                            
-            if (getNumberOfPieces()[0] == 0 && getNumberOfPieces()[1] == 0)
-            {
-                NodeScore += 999999999;
-            }
+           
             
         }
         
