@@ -92,6 +92,9 @@ namespace CSProj.Views
 
         public void PlayAI()
         {
+            //set player account
+            main.gameController.player1Account = main._PlayerAccount;
+
             main.gameController.versusAI = true;
             main.gameController.setGameInProgress(true);
             main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
