@@ -34,7 +34,7 @@ namespace CSProj.Class_Library.Trees
             int[][] scoreModifiers = new int[3][];
             scoreModifiers[0] = new int[9] { 15, 15, 20, 20, 15, 25, 25, 25, 25 }; //normal
             scoreModifiers[1] = new int[9] { 20, 20, 5, 5, 5, 5, 5, 5, 5 };      //aggresive
-            scoreModifiers[2] = new int[9] { 5, 5, 15, 15, 10, 35, 35, 35, 35 };  //defensive
+            scoreModifiers[2] = new int[9] { 5, 5, 15, 15, 25, 65, 65, 65, 65 };  //defensive
 
             //set the scores
             int[] tacticChosenScores = new int[9];

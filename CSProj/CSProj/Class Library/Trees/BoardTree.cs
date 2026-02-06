@@ -204,65 +204,6 @@ namespace CSProj.Class_Library.Trees
 
                 }
             }
-
-            //------------find the worst moves
-            //flag
-            //bool addedNode = false;
-            ////lists
-            //int[] ScoresOfRemovedNodes = { 999999, 999999, 999999 };
-            //Node[] NodesToRemove = new Node[3];
-            //
-            ////only runs at high difficulties for performance
-            //if(Depth < 3)
-            //{
-            //    //make sure theres enough nodes to remove
-            //    if(newNodesAdded > 3)
-            //    {
-            //        //go through each move
-            //        foreach(Node Move in MoveTree)
-            //        {
-            //            //check if its the right move
-            //            if(Move.BackwardPointer == BackwardsPointer)
-            //            {
-            //                addedNode = false;
-            //                for(int i = 0; i < ScoresOfRemovedNodes.Length; i++)
-            //                {
-            //                    //check if an item was already added
-            //                    if (addedNode)
-            //                    {
-            //                        break;
-            //
-            //                    }
-            //
-            //                    //check if score is lower
-            //                    if (Move.NodeScore < ScoresOfRemovedNodes[i])
-            //                    {
-            //                        //check if spot is empty
-            //                        if (NodesToRemove[i] == null)
-            //                        {
-            //                            NodesToRemove[i] = Move;
-            //                            ScoresOfRemovedNodes[i] = Move.NodeScore;
-            //                            addedNode = true;
-            //                        }
-            //
-            //                    }
-            //                }
-            //            }
-            //        }
-            //    }
-            //
-            //
-            //
-            //    //remove the worst moves
-            //    foreach (Node node in NodesToRemove)
-            //    {
-            //        if (node != null)
-            //        {
-            //            MoveTree.Remove(node);
-            //        }
-            //    }
-            //}
-
             
 
 
@@ -429,16 +370,16 @@ namespace CSProj.Class_Library.Trees
                         //index 2 is player 2 pieces
                         if (piecesOfNodeBefore[2] > piecesOfCurrentNode[2])
                         {
-                            newNode.NodeScore -= 400;
+                            newNode.NodeScore -= 500;
                         }
                         //index 3 is player 2 promoted pieces
                         if (piecesOfNodeBefore[3] > piecesOfCurrentNode[3])
                         {
-                            newNode.NodeScore -= 600;
+                            newNode.NodeScore -= 1000;
                         }
                         else
                         {
-                            newNode.NodeScore += 500;
+                            newNode.NodeScore += 0;
                         }
                         break;
                     #endregion
@@ -547,11 +488,11 @@ namespace CSProj.Class_Library.Trees
             //difficulty biases
             float[] difficultyBias =
             {
-                0.0f,    //really easy
-                0.15f,    //easy
-                0.35f,   //medium
-                0.55f,   //hard
-                0.75f,   //difficult
+                0.00f,    //really easy
+                0.20f,    //easy
+                0.50f,   //medium
+                0.70f,   //hard
+                0.85f,   //difficult
                 1.0f     //really difficult
             };
 
@@ -611,12 +552,19 @@ namespace CSProj.Class_Library.Trees
             //sort them by score, with best move being at index 0 
             AIMoveList = InsertionSortList(AIMoveList);
 
-            
-
             //finds the value from the bias
-            float value = MathF.Pow(r.NextSingle(), (1.0f + bias) * 4.0f);
+            float value = (-1 * MathF.Pow((float)Math.E, 0.7f * bias)) + 2; 
 
-            //converts to int
+            //clamp value between 0 and 1
+            if (value < 0)
+            {
+                value = 0;
+            } else if (value > 1)
+            {
+                value = 1;
+            }
+
+                //converts to int
             int indexOfMove = (int)(value * AIMoveList.Count);
 
             //set moved pieces
