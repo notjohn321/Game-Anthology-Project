@@ -31,7 +31,6 @@ namespace CSProj.Class_Library.Game.UserControls
 
         private List<object> PreviousMoveList = new List<object>();
 
-        
         public GameTimer currentTimer { get; set; }
         public Label player1TurnText { get; set; }
         public Label player2TurnText {  get; set; }

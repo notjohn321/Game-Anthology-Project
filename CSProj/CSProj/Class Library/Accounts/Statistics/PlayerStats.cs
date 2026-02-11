@@ -46,6 +46,8 @@ namespace CSProj.Class_Library.Accounts.Statistics
 
             //first 3 are wins, last 3 are losses
             WinLossRatios = new int[] {0,0,0,0,0,0};
+
+            //in groups, first two are checkers, second two are c4, last 2 are battleships, with the first in the pair being human ELO.
             ELO = new float[] { 200, 200, 200, 200, 200, 200 };
             Level = new float[] { 0, 0, 0 };
 
