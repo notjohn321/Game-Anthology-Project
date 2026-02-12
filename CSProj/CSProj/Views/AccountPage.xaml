@@ -57,6 +57,7 @@
 
 
         <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="247,0,0,49" Content="Win Loss Ratios"/>
+        <Label Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="273,0,0,0" Content="VS AI"/>
         <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="232,0,0,29" Content="Win"/>
         <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="317,0,0,29" Content="Loss"/>
         <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="146,46,0,0">Checkers</Label>
@@ -79,12 +80,25 @@
         <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" Content="{Binding Level[1]}" VerticalAlignment="Center" Margin="124,0,0,0"></Label>
         <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" Content="{Binding Level[2]}" VerticalAlignment="Bottom" Margin="124,0,0,1"></Label>
 
+        <Label Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="141,0,0,0" Content="Checkers"/>
+        <Label Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="141,0,0,0" Content="Battleships"/>
+        <Label Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,49,0,0" Content="Connect Four"/>
+        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[6]}" VerticalAlignment="Top" Margin="245,5,0,0"/>
+        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[7]}" VerticalAlignment="Center" Margin="245,0,0,0"/>
+        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[8]}" VerticalAlignment="Top" Margin="245,57,0,0"/>
+        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[9]}" VerticalAlignment="Top" Margin="333,5,0,0"/>
+        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[10]}" VerticalAlignment="Center" Margin="333,0,0,0"/>
+        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[11]}" VerticalAlignment="Top" Margin="333,57,0,0"/>
+        
         <!--Statitics-->
 
         <!--buttons-->
         <Button Grid.Column="0" Grid.Row="1" Margin="21,0,222,0" x:Name="editBTN" Click="EditDataBTN">EDIT DETAILS</Button>
         <Button Grid.Column="0" Grid.Row="2" Margin="21,0,222,0" x:Name="clearBTN" Click="ClearDataBTN" >CLEAR DATA</Button>
         <Button Grid.Column="0" Grid.Row="3" Margin="21,0,222,0" x:Name="deleteBTN" Click="DeleteDataBTN" >DELETE ACCOUNT</Button>
+        
+        
+        
 
     </Grid>
 </Page>

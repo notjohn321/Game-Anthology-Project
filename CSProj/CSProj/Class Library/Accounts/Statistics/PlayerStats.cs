@@ -44,8 +44,9 @@ namespace CSProj.Class_Library.Accounts.Statistics
             Connect4Time = 0;
             BattleshipsTime = 0;
 
-            //first 3 are wins, last 3 are losses
-            WinLossRatios = new int[] {0,0,0,0,0,0};
+            //first 3 are wins, last 3 are losses, first 6 are human, last 6 are AI
+            WinLossRatios = new int[] {0,0,0,0,0,0,
+                                       0,0,0,0,0,0};
 
             //in groups, first two are checkers, second two are c4, last 2 are battleships, with the first in the pair being human ELO.
             ELO = new float[] { 200, 200, 200, 200, 200, 200 };

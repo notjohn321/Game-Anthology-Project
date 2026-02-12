@@ -3,6 +3,7 @@ using CSProj.Class_Library.Accounts.Statistics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -33,6 +34,14 @@ namespace CSProj.Class_Library.Game.UserControls
         //impact due to elo
         int ImpactOfEloChange = 0;
 
+        //determines whether the game is versus an AI
+        bool vsAI = false;
+        
+        public ELOSystem(bool _vsAI)
+        {
+            vsAI = _vsAI;
+        }
+        
         //elo bounds are from 50 to 1000
         public int[] CalculateEloOfPlayers(bool Player1Won, bool vsAI)
         {
@@ -66,11 +75,11 @@ namespace CSProj.Class_Library.Game.UserControls
             //check the differences here
             if(Player1ELO < Player2ELO - 700 || Player1ELO - 700 > Player2ELO)
             {
-                ImpactOfEloChange = 0;
+                ImpactOfEloChange = 4;
             }
             else if(Player1ELO < Player2ELO - 500 || Player1ELO - 500 > Player2ELO)
             {
-                ImpactOfEloChange = 1;
+                ImpactOfEloChange = 3;
             }
             else if(Player1ELO < Player2ELO - 300 || Player1ELO - 300 > Player2ELO)
             {
@@ -78,23 +87,99 @@ namespace CSProj.Class_Library.Game.UserControls
             }
             else if(Player1ELO < Player2ELO - 100 || Player1ELO - 100 > Player2ELO)
             {
-                ImpactOfEloChange = 3;
+                ImpactOfEloChange = 1;
             }
             else if(Player1ELO < Player2ELO - 40 || Player1ELO - 40 > Player2ELO)
+            {
+                ImpactOfEloChange = 0;
+            }
+
+
+            //--------------------------------needs to consider the amount of pieces that the two players have afterwards, the ones with more pieces get more elo points
+
+            //define grid data
+            object[,] gridData = main.gameController.currentGrid.returnGridData();
+
+            //counters for the number of each pieces
+            int player1Pieces = 0; 
+            int player2Pieces = 0;
+
+
+            //iterate through gridData
+            for (int i = 0; i < 8; i++)
+            {
+                for(int j = 0; j < 8; j++)
+                {
+                    //find all the checkersPieces
+                    if(gridData[i, j].GetType() == typeof(CheckersPiece))
+                    {
+
+                        //count the pieces
+                        CheckersPiece currentPiece = (CheckersPiece)gridData[i, j];
+                        if (currentPiece.Player1)
+                        {
+                            player1Pieces++;
+                        }
+                        else
+                        {
+                            player2Pieces++;
+                        }
+                    }
+                }
+            }
+
+            //compare the piece amounts and determine impact of elo
+            if(player1Pieces - 4 > player2Pieces || player2Pieces - 4 > player1Pieces) 
+            {
+                ImpactOfEloChange += 2;
+            }
+            else if(player1Pieces > player2Pieces || player2Pieces > player1Pieces)
+            {
+                ImpactOfEloChange += 1;
+            }
+
+            //--------------------------------clamp impact within bounds
+            if(ImpactOfEloChange < 0)
+            {
+                ImpactOfEloChange = 0;
+            }
+            else if(ImpactOfEloChange > 4)
             {
                 ImpactOfEloChange = 4;
             }
 
 
+            //--------------------------------also consider the win loss ratio of the playes as well, since a player that has lost more than they won will have a less harsh impact on elo
+
+            //find the win loss ratios for checkers for the two players
+            int[] player1WinLoss = new int[2];
+            int[] player2WinLoss = new int[2];
+
+            //comparison to use the right indexes
+            if (!vsAI)
+            {
+                player1WinLoss[0] = player1Stats.WinLossRatios[0];
+                player1WinLoss[1] = player1Stats.WinLossRatios[1];
+
+                player2WinLoss[0] = player2Stats.WinLossRatios[0];
+                player2WinLoss[1] = player2Stats.WinLossRatios[1];
+            }
+            else
+            {
+                player1WinLoss[0] = player1Stats.WinLossRatios[6];
+                player1WinLoss[1] = player1Stats.WinLossRatios[7];
+
+                player2WinLoss[0] = player2Stats.WinLossRatios[6];
+                player2WinLoss[1] = player2Stats.WinLossRatios[7];
+            }
 
 
-            //needs to consider the amount of pieces that the two players have afterwards, the ones with more peices get more elo points
 
-            //also consider the win loss ratio of the playes as well, since a player that has lost more than they won will have a less harsh impact on elo
+                //--------------------------------take into account MoveImpacts()
 
-            //obviously, the losing player will more often than not - lose elo.
+                //--------------------------------alter value for loss of player.
 
-            return new int[] { 1, 2 };
+                return new int[] { 1, 2 };
         }
 
         public void MoveImpacts()
