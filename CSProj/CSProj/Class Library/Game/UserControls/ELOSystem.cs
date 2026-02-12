@@ -1,5 +1,6 @@
 ﻿using CSProj.Class_Library.Accounts;
 using CSProj.Class_Library.Accounts.Statistics;
+using CSProj.Class_Library.Trees;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ using System.Windows;
 
 namespace CSProj.Class_Library.Game.UserControls
 {
-    internal class ELOSystem
+    public class ELOSystem
     {
         //various classes for commands
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
@@ -24,6 +25,9 @@ namespace CSProj.Class_Library.Game.UserControls
         int Player2NewELO = 0;
 
         //the node scores of the players
+        int Player1TotalNodeScore = 0;
+        int Player2TotalNodeScore = 0;
+
         int Player1AverageNodeScore = 0;
         int Player2AverageNodeScore = 0;
 
@@ -35,13 +39,18 @@ namespace CSProj.Class_Library.Game.UserControls
         int ImpactOfEloChange = 0;
 
         //determines whether the game is versus an AI
-        bool vsAI = false;
+        private bool vsAI = false;
         
-        public ELOSystem(bool _vsAI)
+        public void setVsAI(bool _vsAI)
         {
             vsAI = _vsAI;
         }
         
+        public bool getVsAI()
+        {
+            return vsAI;
+        }
+
         //elo bounds are from 50 to 1000
         public int[] CalculateEloOfPlayers(bool Player1Won, bool vsAI)
         {
@@ -75,11 +84,11 @@ namespace CSProj.Class_Library.Game.UserControls
             //check the differences here
             if(Player1ELO < Player2ELO - 700 || Player1ELO - 700 > Player2ELO)
             {
-                ImpactOfEloChange = 4;
+                ImpactOfEloChange = 0;
             }
             else if(Player1ELO < Player2ELO - 500 || Player1ELO - 500 > Player2ELO)
             {
-                ImpactOfEloChange = 3;
+                ImpactOfEloChange = 1;
             }
             else if(Player1ELO < Player2ELO - 300 || Player1ELO - 300 > Player2ELO)
             {
@@ -87,11 +96,11 @@ namespace CSProj.Class_Library.Game.UserControls
             }
             else if(Player1ELO < Player2ELO - 100 || Player1ELO - 100 > Player2ELO)
             {
-                ImpactOfEloChange = 1;
+                ImpactOfEloChange = 3;
             }
             else if(Player1ELO < Player2ELO - 40 || Player1ELO - 40 > Player2ELO)
             {
-                ImpactOfEloChange = 0;
+                ImpactOfEloChange = 4;
             }
 
 
@@ -133,13 +142,15 @@ namespace CSProj.Class_Library.Game.UserControls
             {
                 ImpactOfEloChange += 2;
             }
-            else if(player1Pieces > player2Pieces || player2Pieces > player1Pieces)
+            else if(player1Pieces != player2Pieces)
             {
                 ImpactOfEloChange += 1;
             }
 
+
+
             //--------------------------------clamp impact within bounds
-            if(ImpactOfEloChange < 0)
+            if (ImpactOfEloChange < 0)
             {
                 ImpactOfEloChange = 0;
             }
@@ -149,6 +160,11 @@ namespace CSProj.Class_Library.Game.UserControls
             }
 
 
+            //--------------------------------Calculate initial ELO loss/gain via ImpactOfEloChange
+           
+            int EloChange = (int)((55/4)*ImpactOfEloChange)+5;
+
+            
             //--------------------------------also consider the win loss ratio of the playes as well, since a player that has lost more than they won will have a less harsh impact on elo
 
             //find the win loss ratios for checkers for the two players
@@ -169,26 +185,108 @@ namespace CSProj.Class_Library.Game.UserControls
                 player1WinLoss[0] = player1Stats.WinLossRatios[6];
                 player1WinLoss[1] = player1Stats.WinLossRatios[7];
 
-                player2WinLoss[0] = player2Stats.WinLossRatios[6];
-                player2WinLoss[1] = player2Stats.WinLossRatios[7];
+            }
+
+            //check which side is bigger and by how much
+
+
+            if (player1WinLoss[0] >= player1WinLoss[1] || !vsAI && player2WinLoss[0] >= player2WinLoss[1])      //if wins are >= losses
+            {
+                EloChange -= 5;
+            }
+            else if (player1WinLoss[0] < player1WinLoss[1] || !vsAI && player2WinLoss[0] < player2WinLoss[1])  //if wins are < losses
+            {
+                EloChange += 7;
             }
 
 
+            //--------------------------------clamp elo difference between 0 and 75
+            if (EloChange > 75)
+            {
+                EloChange = 75;
+            }
+            else if (EloChange < 0)
+            {
+                EloChange = 0;
+            }
 
-                //--------------------------------take into account MoveImpacts()
+            //--------------------------------find new elo of each player
+            if (Player1Won)
+            {
+                Player1NewELO += EloChange;
+                Player2NewELO -= EloChange;
+            }
+            else
+            {
+                Player2NewELO += EloChange;
+                Player1NewELO -= EloChange;
+            }
 
-                //--------------------------------alter value for loss of player.
+            //--------------------------------take into account MoveImpacts()
 
-                return new int[] { 1, 2 };
+            
+            //if versus AI, it would not be fair to count the skill of player 2's moves, as they would [pretty much] always have an increase in ELO.
+            if (!vsAI)
+            {
+                //find the average node score
+                Player1AverageNodeScore = Player1TotalNodeScore / Player1Moves;
+                Player2AverageNodeScore = Player2TotalNodeScore / Player2Moves;
+
+
+                //whichever player has the higher average score gets a bonus to their ELO.
+                if (Player1AverageNodeScore > Player2AverageNodeScore)
+                {
+                    Player1NewELO += 7;
+                }
+                else if (Player1AverageNodeScore < Player2AverageNodeScore)
+                {
+                    Player2NewELO += 7;
+                }
+            }
+            
+
+            //--------------------------------return the new ELOs
+            return new int[] { Player1ELO, Player1NewELO, Player2ELO, Player2NewELO };
         }
 
-        public void MoveImpacts()
+        //turns a gridData into a node and finds the score of that node.
+        public void MoveImpacts(object[,] gridData, bool Player1)
         {
-            //need to consider the differences in the node points of each move the player makes, so an alg that takes the grid data, turns it into a node and finds its score and adds that to a total 'game score' value.
+            //define node
+            Node node = new Node();
+            node.gridData = gridData;
 
-            //a player which has a high average node score will get a better impact on their node score
+            //find that nodes' score
+            node.TurnIntoScore(0);
+
+            //add to total
+            if (Player1)
+            {
+                Player1TotalNodeScore += node.NodeScore;
+                Player1Moves++;
+            }
+            else
+            {
+                Player2TotalNodeScore += node.NodeScore;
+                Player2Moves++;
+            }
+
+
+            
         }
 
+        public void ClearValues()
+        {
+            ImpactOfEloChange = 0;
+            Player1Moves = 0;
+            Player2Moves = 0;
+
+            Player1TotalNodeScore = 0;
+            Player2TotalNodeScore = 0;
+
+            Player1ELO = 0;
+            Player2ELO = 0;
+        }
 
 
 

@@ -54,6 +54,7 @@ namespace CSProj.Views
             //sets elo to 220 and finds difficulty
             main.gameController.opp.setELO(220);
             main.gameController.opp.findDifficulty();
+
             PlayAI();
         }
 
@@ -62,6 +63,7 @@ namespace CSProj.Views
             //sets elo to 375 and finds difficulty
             main.gameController.opp.setELO(375);
             main.gameController.opp.findDifficulty();
+
             PlayAI();
         }
 
@@ -70,6 +72,7 @@ namespace CSProj.Views
             //sets elo to 600 and finds difficulty
             main.gameController.opp.setELO(600);
             main.gameController.opp.findDifficulty();
+
             PlayAI();
         }
 
@@ -78,6 +81,7 @@ namespace CSProj.Views
             //sets elo to the value of the difficulty slider and finds difficulty
             main.gameController.opp.setELO((int)DifficultySlider.Value);
             main.gameController.opp.findDifficulty();
+
             PlayAI();
 
         }
@@ -95,10 +99,15 @@ namespace CSProj.Views
             //set player account
             main.gameController.player1Account = main._PlayerAccount;
 
+            //AI
+            main.gameController.EloSystem.setVsAI(true);
             main.gameController.versusAI = true;
+            
+            //game management
             main.gameController.setGameInProgress(true);
             main.navigationServiceEx.Navigate(new Uri("Views/CheckersPage.xaml", UriKind.RelativeOrAbsolute));
         }
+
         //--------------- LOCAL PLAY BUTTONS ------------------------
         //submitted account details and pressed send
         public void PlayWithAccount(object sender, RoutedEventArgs e)

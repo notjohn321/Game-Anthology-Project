@@ -43,10 +43,10 @@
             <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="2" VerticalAlignment="Bottom" Padding="10,10,0,0" Grid.Column="1" x:Name="Player2EXPText">EXP</TextBlock>
 
             <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="3" VerticalAlignment="Center" Padding="110,10,0,0" >Player 1 Elo:</TextBlock>
-            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="3" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1">+- ELO</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="3" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1" x:Name="Player1ELOText">+- ELO</TextBlock>
 
             <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="4" VerticalAlignment="Center" Padding="110,10,0,0" >Player 2 Elo:</TextBlock>
-            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="4" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1">+- ELO</TextBlock>
+            <TextBlock FontSize="20" FontWeight="Bold" Grid.Row="4" VerticalAlignment="Center" Padding="10,10,0,0" Grid.Column="1" x:Name="Player2ELOText">+- ELO</TextBlock>
 
         </Grid>
         

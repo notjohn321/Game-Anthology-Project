@@ -45,6 +45,8 @@ namespace CSProj.Class_Library.Game.UserControls
         public ListView player2ListView { get; set; }
         public bool DoubleMove { get; set; }
 
+        //ELO
+        public ELOSystem EloSystem = new ELOSystem();
 
         //AI
         public CheckersOpponent opp = new CheckersOpponent();

@@ -19,14 +19,23 @@ namespace CSProj.Class_Library.Game.UserControls
     public partial class GridSpace : GamePiece
     {
 
-        //attributes and constructor
-
+        //checkers specific attributes
         public bool White { get; set; }
 
+        
+        
+        //current grid being used by the game.
         public GameGrid currentGrid {  get; set; }
+
+        //gridData of board.
         private object[,] gridData { get; set; }
+        
+        //valid moves used in algorithms.
         public List<GridSpace> validMoves = new List<GridSpace>();
+        
+        //main used for gameController
         public MainWindow main = (MainWindow)System.Windows.Application.Current.MainWindow;
+
 
         
         public GridSpace(string path, bool _White, bool _Highlighted)
@@ -44,7 +53,7 @@ namespace CSProj.Class_Library.Game.UserControls
         
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
-
+            
             gridData = main.gameController.currentGrid.returnGridData();
             //check if a piece is selected
             if (main.gameController.getSelectedCheckersPiece() != null)
@@ -60,6 +69,8 @@ namespace CSProj.Class_Library.Game.UserControls
                         RemovePieces();
                         MovePiece();
 
+                        //find that moves new score.
+                        main.gameController.EloSystem.MoveImpacts(currentGrid.returnGridData(), main.gameController.ReturnIfPlayer1Turn());
 
 
 

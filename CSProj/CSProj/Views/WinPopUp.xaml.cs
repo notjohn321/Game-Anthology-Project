@@ -28,16 +28,19 @@ namespace CSProj.Views
         {
             InitializeComponent();
 
+            bool player1Won;
             //alters text depending on who won
             if(playerWon == 1)
             {
                 Player1WinText.Visibility = Visibility.Visible;
                 Player2WinText.Visibility = Visibility.Hidden;
+                player1Won = true;
             }
             else
             {
                 Player1WinText.Visibility = Visibility.Hidden;
                 Player2WinText.Visibility = Visibility.Visible;
+                player1Won = false;
             }
 
             //convert to time, and use the current time to convert it.
@@ -46,9 +49,56 @@ namespace CSProj.Views
             //find the EXP gain from each player
             int[] expGained  = levellingSystem.CalculateEXPGainedCheckers();
 
+            //------find the new ELO of each player
+            //first two are player 1, last two are player 2.
+            int[] newElo = main.gameController.EloSystem.CalculateEloOfPlayers(player1Won, main.gameController.versusAI);
+
+            //find differences
+            int player1Difference = newElo[0] - newElo[1];
+            int player2Difference = newElo[2] - newElo[3];
+
+
             //set the text correctly
             Player1EXPText.Text = "+" + expGained[0];
             Player2EXPText.Text = "+" + expGained[1];
+
+
+            //if vs AI, dont change player 2 text.
+            if (main.gameController.EloSystem.getVsAI())
+            {
+                if(player1Difference < 0)
+                {
+                    Player1ELOText.Text = "-" + player1Difference;
+                }
+                else
+                {
+                    Player1ELOText.Text = "+" + player1Difference;
+                }
+                Player2ELOText.Text = "N/A";
+            }
+            else
+            {
+                if (player1Difference < 0)
+                {
+                    Player1ELOText.Text = "-" + player1Difference;
+                }
+                else
+                {
+                    Player1ELOText.Text = "+" + player1Difference;
+                }
+
+                if (player2Difference < 0)
+                {
+                    Player2ELOText.Text = "-" + player2Difference;
+                }
+                else
+                {
+                    Player2ELOText.Text = "+" + player2Difference;
+                }
+            }
+            
+            //clear values to prevent errors.
+            main.gameController.EloSystem.ClearValues();
             
         }
 

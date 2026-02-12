@@ -1,5 +1,32 @@
-[ 
-{"ID":1,"Username":"a","Password":"admin"}, 
-{"ID":2,"Username":"abcde","Password":"abcd"}, 
-{"ID":3,"Username":"fthrthtrhhrth","Password":"hgfhyrthfthfg"}
+[
+  {
+    "ID": 1,
+    "Username": "easy1",
+    "Password": ""
+  },
+  {
+    "ID": 2,
+    "Username": "easy2",
+    "Password": ""
+  },
+  {
+    "ID": 3,
+    "Username": "medium1",
+    "Password": ""
+  },
+  {
+    "ID": 4,
+    "Username": "medium2",
+    "Password": ""
+  },
+  {
+    "ID": 5,
+    "Username": "hard1",
+    "Password": ""
+  },
+  {
+    "ID": 6,
+    "Username": "hard2",
+    "Password": ""
+  }
 ]
