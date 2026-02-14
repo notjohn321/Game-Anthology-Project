@@ -54,33 +54,36 @@ namespace CSProj.Views
             int[] newElo = main.gameController.EloSystem.CalculateEloOfPlayers(player1Won, main.gameController.versusAI);
 
             //find differences
-            int player1Difference = newElo[0] - newElo[1];
-            int player2Difference = newElo[2] - newElo[3];
+            int player1Difference = newElo[1] - newElo[0];
+            int player2Difference = newElo[3] - newElo[2];
 
 
-            //set the text correctly
-            Player1EXPText.Text = "+" + expGained[0];
-            Player2EXPText.Text = "+" + expGained[1];
 
 
             //if vs AI, dont change player 2 text.
             if (main.gameController.EloSystem.getVsAI())
             {
+                //set ELO text
                 if(player1Difference < 0)
                 {
-                    Player1ELOText.Text = "-" + player1Difference;
+                    Player1ELOText.Text = player1Difference.ToString();
                 }
                 else
                 {
                     Player1ELOText.Text = "+" + player1Difference;
                 }
                 Player2ELOText.Text = "N/A";
+
+                //set EXP text
+                Player1EXPText.Text = "+" + expGained[0];
+                Player2EXPText.Text = "N/A";
             }
             else
             {
+                //set ELO text
                 if (player1Difference < 0)
                 {
-                    Player1ELOText.Text = "-" + player1Difference;
+                    Player1ELOText.Text = player1Difference.ToString();
                 }
                 else
                 {
@@ -89,12 +92,16 @@ namespace CSProj.Views
 
                 if (player2Difference < 0)
                 {
-                    Player2ELOText.Text = "-" + player2Difference;
+                    Player2ELOText.Text = player2Difference.ToString();
                 }
                 else
                 {
                     Player2ELOText.Text = "+" + player2Difference;
                 }
+
+                //set EXP text
+                Player1EXPText.Text = "+" + expGained[0];
+                Player2EXPText.Text = "+" + expGained[1];
             }
             
             //clear values to prevent errors.

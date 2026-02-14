@@ -60,20 +60,22 @@ namespace CSProj.Class_Library.Game.UserControls
             PlayerAccount player1 = main.gameController.player1Account;
             PlayerAccount player2 = main.gameController.player2Account;
 
-            //define both the player stats files
+            //define player 1 stats
             PlayerStats player1Stats = acc.ReturnPlayerStats(ref player1);
-            PlayerStats player2Stats = acc.ReturnPlayerStats(ref player2);
 
             //find the elo of both players
             if (!vsAI)
             {
+                //done here to prevent null errors.
+                PlayerStats player2Stats = acc.ReturnPlayerStats(ref player2);
+
                 Player1ELO = (int)player1Stats.ELO[0];
                 Player2ELO = (int)player2Stats.ELO[0];
             }
             else
             {
                 Player1ELO = (int)player1Stats.ELO[1];
-                Player2ELO = (int)player2Stats.ELO[1];
+                Player2ELO = main.gameController.opp.returnELO();
             }
 
             //update playerNewElos
@@ -81,24 +83,92 @@ namespace CSProj.Class_Library.Game.UserControls
             Player2NewELO = Player2ELO;
 
             //look at different bounds, first if its very far away, then if its minorly far away.
-            //check the differences here
-            if(Player1ELO < Player2ELO - 700 || Player1ELO - 700 > Player2ELO)
+            //LARGE DIFFERENCES RESULT IN LESSER IMPACT ON ELO CHANGE
+            //IF A LOW ELO PLAYER WINS AGAINST A HIGHER ELO PLAYER, THE DIFFERENCES SHOULD BE BIG, OTHERWISE, SMALL.
+
+            //Player1Elo Less than Player2Elo.
+            if(Player1ELO < Player2ELO - 700)
             {
-                ImpactOfEloChange = 0;
+                if (Player1Won)
+                {
+                    ImpactOfEloChange = 4;
+                }
+                else
+                {
+                    ImpactOfEloChange = 0;
+                }
             }
-            else if(Player1ELO < Player2ELO - 500 || Player1ELO - 500 > Player2ELO)
+            else if(Player1ELO < Player2ELO - 500)
             {
-                ImpactOfEloChange = 1;
+                if (Player1Won)
+                {
+                    ImpactOfEloChange = 4;
+                }
+                else
+                {
+                    ImpactOfEloChange = 1;
+                }
             }
-            else if(Player1ELO < Player2ELO - 300 || Player1ELO - 300 > Player2ELO)
+            else if(Player1ELO < Player2ELO - 300)
             {
-                ImpactOfEloChange = 2;
+                if (Player1Won)
+                {
+                    ImpactOfEloChange = 3;
+                }
+                else
+                {
+                    ImpactOfEloChange = 2;
+                }
             }
-            else if(Player1ELO < Player2ELO - 100 || Player1ELO - 100 > Player2ELO)
+            else if(Player1ELO < Player2ELO - 100)
             {
                 ImpactOfEloChange = 3;
+                
             }
-            else if(Player1ELO < Player2ELO - 40 || Player1ELO - 40 > Player2ELO)
+            else if(Player1ELO < Player2ELO - 40)
+            {
+                ImpactOfEloChange = 4;
+            }
+            else if (Player2ELO < Player1ELO - 700) //Player2Elo Less than Player1Elo
+            {
+                if (!Player1Won)
+                {
+                    ImpactOfEloChange = 4;
+                }
+                else
+                {
+                    ImpactOfEloChange = 0;
+                }
+            }
+            else if (Player2ELO < Player1ELO - 500)
+            {
+                if (!Player1Won)
+                {
+                    ImpactOfEloChange = 4;
+                }
+                else
+                {
+                    ImpactOfEloChange = 1;
+                }
+            }
+            else if (Player2ELO < Player1ELO - 300)
+            {
+                if (!Player1Won)
+                {
+                    ImpactOfEloChange = 3;
+                }
+                else
+                {
+                    ImpactOfEloChange = 2;
+                }
+            }
+            else if (Player2ELO < Player1ELO - 100)
+            {
+
+                ImpactOfEloChange = 3;
+
+            }
+            else if (Player2ELO < Player1ELO - 40)
             {
                 ImpactOfEloChange = 4;
             }
@@ -174,6 +244,8 @@ namespace CSProj.Class_Library.Game.UserControls
             //comparison to use the right indexes
             if (!vsAI)
             {
+                PlayerStats player2Stats = acc.ReturnPlayerStats(ref player2);
+
                 player1WinLoss[0] = player1Stats.WinLossRatios[0];
                 player1WinLoss[1] = player1Stats.WinLossRatios[1];
 
