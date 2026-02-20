@@ -111,7 +111,7 @@ namespace CSProj.Class_Library.Game.UserControls
                             else
                             {
                                 //black space
-                                GridData[i,j] = new GridSpace("Images/Checkers/GridBlack.png", false, false); ;
+                                GridData[i,j] = new GridSpace("Images/Checkers/GridBlack.png", false, false);
                             }
                             
 
@@ -258,6 +258,11 @@ namespace CSProj.Class_Library.Game.UserControls
                             Grid.SetColumn(piece, i);
                             Grid.SetRow(piece, j);
                         }
+                        else if (GridData[j,i] == null)
+                        {
+                            MessageBox.Show("yep its messing up here");
+                        }
+
                     }
                     catch
                     {

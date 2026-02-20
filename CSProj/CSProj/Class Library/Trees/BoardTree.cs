@@ -20,6 +20,20 @@ namespace CSProj.Class_Library.Trees
         //will contain the nodes
         List<Node> MoveTree = new List<Node>();
 
+        private Thread currentThread { get; set; }
+
+        public void GenerateTreeThread(int AI_DIFFICULTY)
+        {
+            Thread newThread = new Thread(() => GenerateTree(AI_DIFFICULTY));
+            newThread.SetApartmentState(ApartmentState.STA);
+
+            currentThread = newThread;
+
+            newThread.Start();
+
+
+
+        }
         public void GenerateTree(int AI_DIFFICULTY)
         {
             //set the difficulty
@@ -123,6 +137,7 @@ namespace CSProj.Class_Library.Trees
 
             Console.Write("0");
 
+            CarryOutBestMove(AI_DIFFICULTY);
 
         }
 
@@ -580,13 +595,30 @@ namespace CSProj.Class_Library.Trees
             List<GridSpace> validMoves = BestPiece.GetValidMoves();
 
             //compare till found
+            GridSpace correctMove = null;
+
             foreach (GridSpace moves in validMoves.ToList())
             {
                 if (moves.getPosition() == MoveSpace.getPosition())
                 {
-                    moves.ClickedPieceAI();
+                    correctMove = moves;
+                    correctMove.main = this.main;
+                   
                 }
             }
+
+            //currentThread.Join();
+
+            correctMove.ClickedPieceAI();
+
+            //---------add a white piece to player 2 list view
+
+            //make an image object
+            System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
+
+            //add to listview
+            //main.gameController.player2ListView.Items.Add(iconImage);
+            //main.gameController.player2ListView.Items.Refresh();
 
 
         }

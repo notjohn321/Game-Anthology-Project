@@ -45,7 +45,7 @@ namespace CSProj
             this.HamburgerMenuControl.Content = this.navigationServiceEx.Frame;
 
             //loads the first page, in this case, the login page.
-            this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute));
+            this.Loaded += (sender, args) => this.navigationServiceEx.Navigate(new Uri("Views/BlankPage.xaml", UriKind.RelativeOrAbsolute));
 
             //subscribe to the button down event
             this.KeyDown += MainWindow_KeyDown;
@@ -145,6 +145,7 @@ namespace CSProj
                 //turns off login grid and instead turns on hamburger grid.
                 this.LoginScreenGrid.Visibility = Visibility.Hidden;
                 this.Hamburger.Visibility = Visibility.Visible;
+
             }
 
         }

@@ -1,4 +1,5 @@
 ﻿using CSProj.Class_Library.Accounts;
+using CSProj.Class_Library.Game;
 using CSProj.Class_Library.Game.UserControls;
 using CSProj.Navigation;
 using CSProj.ViewModels;
@@ -26,10 +27,18 @@ namespace CSProj.Views
     {
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
         public AccountCommands accountCommands = new AccountCommands();
+        private LevellingSystem levellingSystem = new LevellingSystem();
 
         public CheckersMenuPage()
         {
             InitializeComponent();
+
+            //set the text in the UI
+            LevelText.Content = levellingSystem.ConvertToLevel((int)main._PlayerStats.EXPs[0])[0];
+
+            LocalEloText.Content = main._PlayerStats.ELO[0];
+
+            AIEloText.Content = main._PlayerStats.ELO[1];
 
         }
 
@@ -88,8 +97,8 @@ namespace CSProj.Views
 
         public void PlayAIEloBTN(object sender, RoutedEventArgs e)
         {
-            //sets elo to the players ELO and finds difficulty            UPDATE WHEN PLAYER ELO GETS MANAGED
-            main.gameController.opp.setELO(220);
+            //sets elo to the players ELO and finds difficulty    
+            main.gameController.opp.setELO((int)main._PlayerStats.ELO[1]);
             main.gameController.opp.findDifficulty();
             PlayAI();
         }

@@ -136,6 +136,8 @@ namespace CSProj.Views
             //clear values to prevent errors.
             main.gameController.EloSystem.ClearValues();
             
+            //update the stats in main.
+            main._PlayerStats = player1Stats;
         }
 
         public void BackHomeBTN(object sender, RoutedEventArgs e)

@@ -25,8 +25,9 @@ namespace CSProj.Class_Library.AI
 
         public void MovePiece()
         {
-            boardTree.GenerateTree(Difficulty);
-            boardTree.CarryOutBestMove(Difficulty);
+            
+            boardTree.GenerateTreeThread(Difficulty);
+
 
         }
 

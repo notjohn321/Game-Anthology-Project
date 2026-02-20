@@ -22,22 +22,24 @@ namespace CSProj.Class_Library.Game.UserControls
         //checkers specific attributes
         public bool White { get; set; }
 
-        
-        
+
+
         //current grid being used by the game.
-        public GameGrid currentGrid {  get; set; }
+        public GameGrid currentGrid { get; set; }
 
         //gridData of board.
         private object[,] gridData { get; set; }
-        
+
         //valid moves used in algorithms.
         public List<GridSpace> validMoves = new List<GridSpace>();
-        
+
         //main used for gameController
-        public MainWindow main = (MainWindow)System.Windows.Application.Current.MainWindow;
+        public MainWindow main { get; set; }
 
 
-        
+
+
+
         public GridSpace(string path, bool _White, bool _Highlighted)
         {
             InitializeComponent();
@@ -46,6 +48,8 @@ namespace CSProj.Class_Library.Game.UserControls
 
             White = _White;
             Highlighted = _Highlighted;
+
+            System.Windows.Application.Current.Dispatcher.Invoke(() => { main = (MainWindow)System.Windows.Application.Current.MainWindow; });
         }
 
 
@@ -53,7 +57,8 @@ namespace CSProj.Class_Library.Game.UserControls
         
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
-            
+
+
             gridData = main.gameController.currentGrid.returnGridData();
             //check if a piece is selected
             if (main.gameController.getSelectedCheckersPiece() != null)
@@ -66,7 +71,7 @@ namespace CSProj.Class_Library.Game.UserControls
                     if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
                     {
                         //move the piece
-                        RemovePieces();
+                        RemovePieces(false);
                         MovePiece();
 
                         //find that moves new score.
@@ -82,7 +87,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
 
                         //check if a piece was removed
-                        if (RemovePieces())
+                        if (RemovePieces(false))
                         {
 
                             //add a piece to the list view for the removed piece.
@@ -118,7 +123,8 @@ namespace CSProj.Class_Library.Game.UserControls
                             main.gameController.currentGrid.RefreshBoard();
 
                             //swap turns
-                            main.gameController.TurnTaken();
+                            main.Dispatcher.BeginInvoke(() => { main.gameController.TurnTaken(); });
+
                         }
                         else
                         {
@@ -158,6 +164,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void ClickedPieceAI()
         {
+
             gridData = main.gameController.currentGrid.returnGridData();
             //check if a piece is selected
             if (main.gameController.getSelectedCheckersPiece() != null)
@@ -173,21 +180,16 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
                         {
                             //move the piece
-                            RemovePieces();
+                            RemovePieces(true);
                             MovePiece();
-
-
 
 
                             //clear valid moves for that piece
                             main.gameController.getSelectedCheckersPiece().ClearValidMoves();
 
-                            //refresh to get rid of highlights
-                            main.gameController.currentGrid.RefreshBoard();
-
 
                             //check if a piece was removed
-                            if (RemovePieces())
+                            if (RemovePieces(true))
                             {
 
                                 //add a piece to the list view for the removed piece.
@@ -204,8 +206,6 @@ namespace CSProj.Class_Library.Game.UserControls
                                 //fix new grid data
                                 main.gameController.currentGrid.setGridData(gridData);
 
-                                //refresh to get update highlights
-                                main.gameController.currentGrid.RefreshBoard();
 
                             }
 
@@ -220,10 +220,12 @@ namespace CSProj.Class_Library.Game.UserControls
                                 main.gameController.DoubleMove = false;
 
                                 //refresh to get rid of highlights
-                                main.gameController.currentGrid.RefreshBoard();
+                                ;
 
                                 //swap turns
-                                main.gameController.TurnTaken();
+                                main.Dispatcher.BeginInvoke(() => { main.gameController.TurnTaken(); });
+                                
+
                             }
                             else
                             {
@@ -235,6 +237,9 @@ namespace CSProj.Class_Library.Game.UserControls
                                 //move to it
                                 movableSpace.ClickedPieceAI();
                             }
+
+                            main.Dispatcher.BeginInvoke(() => { main.gameController.currentGrid.setGridData(gridData); });
+                            main.Dispatcher.BeginInvoke(() => { main.gameController.currentGrid.RefreshBoard(); });
 
                             break;
                         }
@@ -267,7 +272,7 @@ namespace CSProj.Class_Library.Game.UserControls
             }
         }
 
-        public bool RemovePieces()
+        public bool RemovePieces(bool AImove)
         {
             //take pos1, take pos2, find midpoint, remove piece at that point,
             //-try catch that, catch returns false, try returns true.
@@ -296,13 +301,34 @@ namespace CSProj.Class_Library.Game.UserControls
 
             if (thisSpace.White) // if the grid space is white
             {
-                GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
-                piece.setPosition(new int[] { newPosX, newPosY });
+                if (AImove)
+                {
+                    main.Dispatcher.BeginInvoke(() =>
+                    {
+                        GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
 
-                gridData[newPosY, newPosX] = piece;
+                        piece.setPosition(new int[] { newPosX, newPosY });
 
-                piece.currentGrid = this.currentGrid;
-                piece.currentGrid.setGridData(gridData);
+                        gridData[newPosY, newPosX] = piece;
+
+                        piece.currentGrid = this.currentGrid;
+                        piece.currentGrid.setGridData(gridData);
+                    });
+                }
+                else
+                {
+                    GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
+
+                    piece.setPosition(new int[] { newPosX, newPosY });
+
+                    gridData[newPosY, newPosX] = piece;
+
+                    piece.currentGrid = this.currentGrid;
+                    piece.currentGrid.setGridData(gridData);
+                }
+                
+
+
 
 
             }
@@ -329,6 +355,8 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void MovePiece()
         {
+
+
             CheckersPiece selectedPiece = main.gameController.getSelectedCheckersPiece();
 
             //get position of this piece
@@ -391,6 +419,8 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void addPieceToListView()
         {
+
+
             //check whose turn it is to make sure the right piece is added
             if (main.gameController.ReturnIfPlayer1Turn())
             {
@@ -403,17 +433,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 main.gameController.player1ListView.Items.Add(iconImage);
                 main.gameController.player1ListView.Items.Refresh();
             }
-            else
-            {
-                //---------add a white piece to player 2 list view
-
-                //make an image object
-                System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
-
-                //add that image to the listView
-                main.gameController.player2ListView.Items.Add(iconImage);
-                main.gameController.player2ListView.Items.Refresh();
-            }
+            
         }
 
     }
