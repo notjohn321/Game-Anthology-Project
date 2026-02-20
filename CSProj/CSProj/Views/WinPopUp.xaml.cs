@@ -1,4 +1,6 @@
-﻿using CSProj.Class_Library.Game;
+﻿using CSProj.Class_Library.Accounts;
+using CSProj.Class_Library.Accounts.Statistics;
+using CSProj.Class_Library.Game;
 using MahApps.Metro.Controls;
 using System;
 using System.Collections.Generic;
@@ -23,6 +25,7 @@ namespace CSProj.Views
     {
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
         private LevellingSystem levellingSystem = new LevellingSystem();
+        private AccountCommands acc = new AccountCommands();
 
         public WinPopUp(int playerWon)
         {
@@ -44,12 +47,17 @@ namespace CSProj.Views
             }
 
             //convert to time, and use the current time to convert it.
-            TimeText.Text = main.gameController.currentTimer.ConvertToTimeFormat(main.gameController.currentTimer.getCurrentTime());
+            int currentTime = main.gameController.currentTimer.getCurrentTime();
+            TimeText.Text = main.gameController.currentTimer.ConvertToTimeFormat(currentTime);
+
+
 
             //find the EXP gain from each player
             int[] expGained  = levellingSystem.CalculateEXPGainedCheckers();
 
-            //------find the new ELO of each player
+
+
+            //-----------------------find the new ELO of each player
             //first two are player 1, last two are player 2.
             int[] newElo = main.gameController.EloSystem.CalculateEloOfPlayers(player1Won, main.gameController.versusAI);
 
@@ -60,9 +68,21 @@ namespace CSProj.Views
 
 
 
+
+            //get player's accounts, stats, and if the game is vsAI
+            PlayerAccount player1 = main.gameController.player1Account;
+            PlayerAccount player2 = main.gameController.player2Account;
+
+            PlayerStats player1Stats = acc.ReturnPlayerStats(ref player1);
+
+            bool vsAI = main.gameController.EloSystem.getVsAI();
+
             //if vs AI, dont change player 2 text.
-            if (main.gameController.EloSystem.getVsAI())
+            if (vsAI)
             {
+                //---------update player 1 account, and update the AI Elo
+                player1Stats.updateStats(newElo[1], currentTime, expGained[0], player1Won, vsAI, 0);
+
                 //set ELO text
                 if(player1Difference < 0)
                 {
@@ -80,6 +100,15 @@ namespace CSProj.Views
             }
             else
             {
+                //---------update player 1 adn 2 accounts, update normal Elo.
+                //get player 2's stats
+                PlayerStats player2Stats = acc.ReturnPlayerStats(ref player2);
+
+                //update both accounts
+                player1Stats.updateStats(newElo[1], currentTime, expGained[0], player1Won, vsAI, 0);
+                player2Stats.updateStats(newElo[3], currentTime, expGained[1], !player1Won, vsAI, 0);
+
+                
                 //set ELO text
                 if (player1Difference < 0)
                 {

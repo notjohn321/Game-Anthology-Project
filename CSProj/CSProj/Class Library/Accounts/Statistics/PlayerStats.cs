@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace CSProj.Class_Library.Accounts.Statistics
 {
@@ -17,13 +18,16 @@ namespace CSProj.Class_Library.Accounts.Statistics
         [JsonPropertyName("BattleshipsTime")] public float BattleshipsTime { get; set; }
         [JsonPropertyName("WinLossRatios")] public int[] WinLossRatios { get; set; }
         [JsonPropertyName("ELOs")] public float[] ELO {  get; set; }
-        [JsonPropertyName("Levels")] public float[] Level { get; set; }
+        [JsonPropertyName("EXPs")] public float[] EXPs { get; set; }
 
         //constructor for JSON Serialization
         public PlayerStats() { }
+
+        //JSON commands
+        JSONCommands JSONcommands = new JSONCommands();
         
         //constructor for creating created account
-        public PlayerStats(int _ID, float _CheckersTime, float _Connect4Time, float _BattleshipsTime, int[] _WLRatio, float[] _ELO, float[] _Level)
+        public PlayerStats(int _ID, float _CheckersTime, float _Connect4Time, float _BattleshipsTime, int[] _WLRatio, float[] _ELO, float[] _EXPs)
         {
             ID = _ID;
             CheckersTime = _CheckersTime;
@@ -32,7 +36,7 @@ namespace CSProj.Class_Library.Accounts.Statistics
             TotalTime = CheckersTime + Connect4Time + BattleshipsTime;
             WinLossRatios = _WLRatio;
             ELO = _ELO;
-            Level = _Level;
+            EXPs = _EXPs;
         }
 
         //constructor for creating NEW account
@@ -50,8 +54,85 @@ namespace CSProj.Class_Library.Accounts.Statistics
 
             //in groups, first two are checkers, second two are c4, last 2 are battleships, with the first in the pair being human ELO.
             ELO = new float[] { 200, 200, 200, 200, 200, 200 };
-            Level = new float[] { 0, 0, 0 };
+            EXPs = new float[] { 0, 0, 0 };
 
+
+        }
+
+        public void updateStats(int newElo, int newTime, float newEXP, bool wonGame, bool vsAI, int gamePlayed)
+        {
+            TotalTime += newTime;
+
+            switch (gamePlayed)
+            {
+                case 0: //checkers
+                    
+                    //update time and EXP
+                    CheckersTime += newTime;
+                    EXPs[0] += newEXP;
+
+
+                    if (!vsAI)
+                    {
+                        //update values
+                        ELO[0] = newElo;
+                        
+                        if (wonGame)
+                        {
+                            WinLossRatios[0] += 1;
+                        }
+                        else
+                        {
+                            WinLossRatios[3] += 1;
+                        }
+
+
+                    }
+                    else
+                    {
+                        ELO[1] = newElo;
+
+                        if (wonGame)
+                        {
+                            WinLossRatios[6] += 1;
+                        }
+                        else
+                        {
+                            WinLossRatios[9] += 1;
+                        }
+                    }
+
+                    break;
+                case 1: //connect four
+                case 2: //battleships
+                default:
+                    MessageBox.Show("did not enter gamePlayed correctly.");
+                    break;
+
+            }
+
+            //get the stats list
+            List<PlayerStats> stats = JSONcommands.DeSerializePlayerStats();
+
+            bool foundAccount = false;
+
+            //go until you find the correct account in the PlayerStats List
+            for(int i = 0; i < stats.Count; i++)
+            {
+                if (stats[i].ID == this.ID)
+                {
+                    stats[i] = this;
+                    foundAccount = true;
+                }
+            }
+
+            if (!foundAccount)
+            {
+                stats.Add(this);
+            }
+
+            //serialize list into the JSON file
+            JSONcommands.SerializePlayerStats(stats);
 
         }
 
