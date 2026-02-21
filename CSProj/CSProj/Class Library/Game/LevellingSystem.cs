@@ -12,7 +12,12 @@ namespace CSProj.Class_Library.Game
 {
     public class LevellingSystem
     {
-        private MainWindow main = (MainWindow)Application.Current.MainWindow;
+        private MainWindow main;
+
+        public LevellingSystem(MainWindow _main)
+        {
+            main = _main;
+        }
 
         //returns an int array of EXP gained. 0 = player 1, 1 = player 2.
         public int[] CalculateEXPGainedCheckers()

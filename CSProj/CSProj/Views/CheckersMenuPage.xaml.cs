@@ -27,7 +27,7 @@ namespace CSProj.Views
     {
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
         public AccountCommands accountCommands = new AccountCommands();
-        private LevellingSystem levellingSystem = new LevellingSystem();
+        private LevellingSystem levellingSystem = new LevellingSystem((MainWindow)Application.Current.MainWindow);
 
         public CheckersMenuPage()
         {
@@ -99,6 +99,7 @@ namespace CSProj.Views
         {
             //sets elo to the players ELO and finds difficulty    
             main.gameController.opp.setELO((int)main._PlayerStats.ELO[1]);
+            main.gameController.setGameInProgress(false);
             main.gameController.opp.findDifficulty();
             PlayAI();
         }

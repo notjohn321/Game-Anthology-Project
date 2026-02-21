@@ -24,18 +24,37 @@ namespace CSProj.Class_Library.Trees
 
         public void GenerateTreeThread(int AI_DIFFICULTY)
         {
+
+
             Thread newThread = new Thread(() => GenerateTree(AI_DIFFICULTY));
             newThread.SetApartmentState(ApartmentState.STA);
 
+
+
             currentThread = newThread;
+            main.gameController.currentTimer.thread = newThread;
+            
 
             newThread.Start();
-
+            
 
 
         }
+
+
         public void GenerateTree(int AI_DIFFICULTY)
         {
+            //pick random time between 1.5 and 5 seconds
+            int milliseconds = 0;
+
+            Random r = new Random();
+
+            milliseconds = r.Next(1500, 5000);
+
+            //wait for that amount of time
+            //Thread.Sleep(milliseconds);
+
+
             //set the difficulty
             this.AI_DIFFICULTY = AI_DIFFICULTY;
 
@@ -579,8 +598,18 @@ namespace CSProj.Class_Library.Trees
                 value = 1;
             }
 
-                //converts to int
+            //converts to int
             int indexOfMove = (int)(value * AIMoveList.Count);
+
+            //clamp value
+            if(indexOfMove >= AIMoveList.Count)
+            {
+                indexOfMove = AIMoveList.Count - 1;
+            }
+            else if(indexOfMove < 0)
+            {
+                indexOfMove = 0;
+            }
 
             //set moved pieces
             BestPiece = AIMoveList[indexOfMove].movedPiece;
@@ -607,18 +636,11 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
-            //currentThread.Join();
+            
 
-            correctMove.ClickedPieceAI();
+            correctMove.ClickedPieceAI(currentThread);
 
-            //---------add a white piece to player 2 list view
-
-            //make an image object
-            System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
-
-            //add to listview
-            //main.gameController.player2ListView.Items.Add(iconImage);
-            //main.gameController.player2ListView.Items.Refresh();
+            
 
 
         }

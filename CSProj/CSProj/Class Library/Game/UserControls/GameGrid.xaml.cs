@@ -78,7 +78,7 @@ namespace CSProj.Class_Library.Game.UserControls
             switch (GameType)
             {
                 case -1: //TEST SCREEN
-
+                    
                     break;
                 case 0: //CHECKERS
                     for (int i = 0; i < sizeY; i++)
@@ -90,7 +90,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
                             //puts the correct objects in gridData
                             //These are made as new instances of the class so that they can then be referenced and put into the grid as a UI element.
-                            if (isWhite) //is a black square
+                            if (isWhite) //is a white square
                             {
                                 if(i < 3) //top rows are player 2
                                 {

@@ -27,6 +27,8 @@ namespace CSProj.Class_Library.Game.UserControls
         int P2Time { get; set; }
         int CurrentTime {  get; set; } //this will measure the total time that the game lasts for
 
+        public Thread thread;
+
         //how the timer is managed
         System.Windows.Threading.DispatcherTimer dispatchTimer = new System.Windows.Threading.DispatcherTimer();
 
@@ -167,13 +169,11 @@ namespace CSProj.Class_Library.Game.UserControls
             //figure out which player lost due to time
             if(P1Time == 0)
             {
-                WinPopUp winScreenP2 = new WinPopUp(2);
-                winScreenP2.ShowDialog();
+                WinPopUp winScreenP2 = new WinPopUp(2, main, null);
             }
             else if(P2Time == 0)
             {
-                WinPopUp winScreenP1 = new WinPopUp(1);
-                winScreenP1.ShowDialog();
+                WinPopUp winScreenP1 = new WinPopUp(1, main, thread);
             }
 
             StopTimer();
@@ -212,8 +212,9 @@ namespace CSProj.Class_Library.Game.UserControls
             dispatchTimer.Stop();
         }
 
-        //getters and setters
 
+
+        //getters and setters
         public int getCurrentTime()
         {
             return CurrentTime;

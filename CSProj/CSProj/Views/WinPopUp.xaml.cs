@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,13 +24,21 @@ namespace CSProj.Views
     /// </summary>
     public partial class WinPopUp : MetroWindow
     {
-        public MainWindow main = (MainWindow)Application.Current.MainWindow;
-        private LevellingSystem levellingSystem = new LevellingSystem();
+        public MainWindow Main; 
         private AccountCommands acc = new AccountCommands();
+        private Thread thread;
 
-        public WinPopUp(int playerWon)
+        public WinPopUp(int playerWon, MainWindow main, Thread _thread)
         {
             InitializeComponent();
+
+            //define Main & thread
+            Main = main;
+
+            thread = _thread;
+            
+
+            LevellingSystem levellingSystem = new LevellingSystem(main);
 
             bool player1Won;
             //alters text depending on who won
@@ -135,21 +144,24 @@ namespace CSProj.Views
             
             //clear values to prevent errors.
             main.gameController.EloSystem.ClearValues();
-            
+            main.gameController.EndGame();
+
             //update the stats in main.
             main._PlayerStats = player1Stats;
+
+            this.ShowDialog();
+
+            
+
         }
 
         public void BackHomeBTN(object sender, RoutedEventArgs e)
         {
             //clear the values in gameController
-            main.gameController.EndGame();
+            Main.gameController.EndGame();
 
             //send the user back to the menu page there
-            main.navigationServiceEx.Navigate(new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute));
-
-            //update the player's statistics and save that.
-            //TODO WHEN STATISTICS + ELO DONE!!!
+            Main.Dispatcher.BeginInvoke(() => { Main.navigationServiceEx.Navigate(new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute)); });
 
             this.Close();
         }

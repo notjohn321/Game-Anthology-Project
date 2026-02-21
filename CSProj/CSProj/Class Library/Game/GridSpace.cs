@@ -70,6 +70,9 @@ namespace CSProj.Class_Library.Game.UserControls
                     //check if they are the same
                     if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
                     {
+                        //check for a win
+
+
                         //move the piece
                         RemovePieces(false);
                         MovePiece();
@@ -122,14 +125,39 @@ namespace CSProj.Class_Library.Game.UserControls
                             //refresh to get rid of highlights
                             main.gameController.currentGrid.RefreshBoard();
 
-                            //swap turns
-                            main.Dispatcher.BeginInvoke(() => { main.gameController.TurnTaken(); });
 
                         }
                         else
                         {
                             main.gameController.DoubleMove = true;
                         }
+
+
+                        switch (main.gameController.CheckersWinCheck())
+                        {
+                            case 0:
+                                break;
+                            case 1:
+                                main.gameController.currentTimer.StopTimer();
+                                WinPopUp winScreenP1 = new WinPopUp(1, main, null);
+
+                                break;
+                            case 2:
+                                main.gameController.currentTimer.StopTimer();
+                                WinPopUp winScreenP2 = new WinPopUp(2, main, null);
+
+                                break;
+                            case -1:
+                                MessageBox.Show("An error has occured, both piece types are not on grid.");
+                                break;
+                        }
+
+                        //swap turns
+                        if (main.gameController.isGameInProgress() && !main.gameController.DoubleMove)
+                        {
+                            main.Dispatcher.BeginInvoke(() => { main.gameController.TurnTaken(); });
+                        }
+
 
                         break;
                     }
@@ -138,31 +166,12 @@ namespace CSProj.Class_Library.Game.UserControls
             }
 
 
-            switch (main.gameController.CheckersWinCheck())
-            {
-                case 0:
-                    break;
-                case 1:
-                    main.gameController.currentTimer.StopTimer();
-                    WinPopUp winScreenP1 = new WinPopUp(1);
-                    winScreenP1.ShowDialog();
-
-                    break;
-                case 2:
-                    main.gameController.currentTimer.StopTimer();
-                    WinPopUp winScreenP2 = new WinPopUp(2);
-                    winScreenP2.ShowDialog();
-
-                    break;
-                case -1:
-                    MessageBox.Show("An error has occured, both piece types are not on grid.");
-                    break;
-            }
+            
 
 
         }
 
-        public void ClickedPieceAI()
+        public void ClickedPieceAI(Thread thread)
         {
 
             gridData = main.gameController.currentGrid.returnGridData();
@@ -224,7 +233,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
                                 //swap turns
                                 main.Dispatcher.BeginInvoke(() => { main.gameController.TurnTaken(); });
-                                
+
 
                             }
                             else
@@ -235,11 +244,34 @@ namespace CSProj.Class_Library.Game.UserControls
                                 GridSpace movableSpace = main.gameController.getValidMoves()[0];
 
                                 //move to it
-                                movableSpace.ClickedPieceAI();
+                                movableSpace.ClickedPieceAI(thread);
                             }
 
                             main.Dispatcher.BeginInvoke(() => { main.gameController.currentGrid.setGridData(gridData); });
                             main.Dispatcher.BeginInvoke(() => { main.gameController.currentGrid.RefreshBoard(); });
+
+                            int gameWon = main.gameController.CheckersWinCheck();
+
+                            switch (gameWon)
+                            {
+                                case 0:
+                                    break;
+                                case 1:
+                                    main.gameController.currentTimer.StopTimer();
+                                    WinPopUp winScreenP1 = new WinPopUp(1, main, thread);
+
+                                    break;
+                                case 2:
+                                    main.gameController.currentTimer.StopTimer();
+                                    WinPopUp winScreenP2 = new WinPopUp(2, main, thread);
+
+
+                                    break;
+                                case -1:
+                                    MessageBox.Show("An error has occured, both piece types are not on grid.");
+                                    break;
+                            }
+                            
 
                             break;
                         }
@@ -247,28 +279,6 @@ namespace CSProj.Class_Library.Game.UserControls
                 }
                 
 
-            }
-
-
-            switch (main.gameController.CheckersWinCheck())
-            {
-                case 0:
-                    break;
-                case 1:
-                    main.gameController.currentTimer.StopTimer();
-                    WinPopUp winScreenP1 = new WinPopUp(1);
-                    winScreenP1.ShowDialog();
-
-                    break;
-                case 2:
-                    main.gameController.currentTimer.StopTimer();
-                    WinPopUp winScreenP2 = new WinPopUp(2);
-                    winScreenP2.ShowDialog();
-
-                    break;
-                case -1:
-                    MessageBox.Show("An error has occured, both piece types are not on grid.");
-                    break;
             }
         }
 
@@ -432,6 +442,33 @@ namespace CSProj.Class_Library.Game.UserControls
                 //add that image to the listView
                 main.gameController.player1ListView.Items.Add(iconImage);
                 main.gameController.player1ListView.Items.Refresh();
+            }
+            else
+            {
+                if (!main.gameController.versusAI) //if not vs AI
+                {
+                    //---------add a white piece to player 2 list view
+
+                    //make an image object
+                    System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
+
+                    //add to listview
+                    main.gameController.player2ListView.Items.Add(iconImage);
+
+                    main.gameController.player2ListView.Items.Refresh();
+
+                }
+                else
+                {
+
+                    main.Dispatcher.Invoke(() =>
+                    {
+                        main.gameController.AddToPlayer2ListViewAI();
+                    });
+                
+                    
+                }
+
             }
             
         }

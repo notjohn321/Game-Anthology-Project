@@ -59,6 +59,13 @@ namespace CSProj.Class_Library.Game.UserControls
             player1Turn = true;
         }
 
+        public void AddToPlayer2ListViewAI()
+        {
+            System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
+
+            player2ListView.Items.Add(iconImage);
+            player2ListView.Items.Refresh();
+        }
         public bool ReturnIfPlayer1Turn()
         {
             return player1Turn;
@@ -101,8 +108,8 @@ namespace CSProj.Class_Library.Game.UserControls
             //clear all values related to checkers
             selectedCheckersPiece = null;
             PreviousMoveList.Clear();
-            player1ListView.Items.Clear();
-            player2ListView.Items.Clear();
+            //player1ListView.Items.Clear();
+            //player2ListView.Items.Clear();
         }
 
         public int CheckersWinCheck() // 0 = Nothing, 1 = P1 win, 2 = P2 win
