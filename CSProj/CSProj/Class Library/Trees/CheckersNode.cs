@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CSProj.Class_Library.Trees
 {
-    public class Node
+    public class CheckersNode
     {
         //stores the forwards and backwards pointers
         public int BackwardPointer {  get; set; }

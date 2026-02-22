@@ -207,16 +207,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 }
             }
 
-            //compare the piece amounts and determine impact of elo
-            if(player1Pieces - 4 > player2Pieces || player2Pieces - 4 > player1Pieces) 
-            {
-                ImpactOfEloChange += 2;
-            }
-            else if(player1Pieces != player2Pieces)
-            {
-                ImpactOfEloChange += 1;
-            }
-
+            
 
 
             //--------------------------------clamp impact within bounds
@@ -234,7 +225,18 @@ namespace CSProj.Class_Library.Game.UserControls
            
             int EloChange = (int)((55/4)*ImpactOfEloChange)+5;
 
-            
+
+            //compare the piece amounts and determine impact of elo
+            if (player1Pieces - 4 > player2Pieces || player2Pieces - 4 > player1Pieces)
+            {
+                EloChange += 8;
+            }
+            else if (player1Pieces != player2Pieces)
+            {
+                EloChange += 3;
+            }
+
+
             //--------------------------------also consider the win loss ratio of the playes as well, since a player that has lost more than they won will have a less harsh impact on elo
 
             //find the win loss ratios for checkers for the two players
@@ -325,7 +327,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public void MoveImpacts(object[,] gridData, bool Player1)
         {
             //define node
-            Node node = new Node();
+            CheckersNode node = new CheckersNode();
             node.gridData = gridData;
 
             //find that nodes' score

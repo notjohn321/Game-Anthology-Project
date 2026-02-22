@@ -144,11 +144,13 @@ namespace CSProj.Views
                 {
                     main.gameController.player1Account = main._PlayerAccount;
                     main.gameController.player2Account = player2Account;
+                    main.gameController.AccountsSwapped = false;
                 }
                 else
                 {
                     main.gameController.player2Account = main._PlayerAccount;
                     main.gameController.player1Account = player2Account;
+                    main.gameController.AccountsSwapped = true;
                 }
 
 

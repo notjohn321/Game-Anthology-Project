@@ -10,95 +10,129 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition Width="125"></ColumnDefinition>
             <ColumnDefinition></ColumnDefinition>
 
         </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
-        </Grid.RowDefinitions>
+
+        <Grid x:Name="ButtonsGrid" Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <!--Statitics-->
+
+            <!--buttons-->
+            <Button Grid.Row="1" x:Name="editBTN" Click="EditDataBTN">EDIT DETAILS</Button>
+            <Button Grid.Row="2" x:Name="clearBTN" Click="ClearDataBTN" >CLEAR DATA</Button>
+            <Button Grid.Row="3" x:Name="deleteBTN" Click="DeleteDataBTN" >DELETE ACCOUNT</Button>
+            <Button Grid.Row="4" Click="LogOutClick">LOG OUT</Button>
+        </Grid>
+
+        <Grid x:Name="InfoGrid" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <!--text blocks-->
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="USERNAME" FontSize="30" VerticalAlignment="Top" Margin="20" x:Name="UsernameText"></TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="STATISTICS" FontSize="30" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="20"></TextBlock>
+
+            <Grid x:Name="StatsInfo" Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="200"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top">Times</Label>
+
+                <Label Grid.Row="0" HorizontalAlignment="Left" Margin="0,40,0,0">Checkers</Label>
+                <Label Grid.Row="0" HorizontalAlignment="Left" Margin="0,95,0,0">Battleships</Label>
+                <Label Grid.Row="0" HorizontalAlignment="Left" Margin="0,150,0,0">Connect Four</Label>
+
+                <Label Grid.Row="0" HorizontalAlignment="Right" Margin="0,40, 115,0" Content="{Binding CheckersTime}"></Label>
+                <Label Grid.Row="0" HorizontalAlignment="Right" Margin="0,95, 115,0" Content="{Binding Connect4Time}"></Label>
+                <Label Grid.Row="0" HorizontalAlignment="Right" Margin="0,150,115,0" Content="{Binding BattleshipsTime}"></Label>
 
 
-        <Button Grid.Column="2" Grid.Row="0" Click="LogOutClick">LOG OUT</Button>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" >ELOs</Label>
 
-        <!--text blocks-->
-        <TextBlock Grid.Column="0" Grid.Row="0" Text="USERNAME" FontSize="30" VerticalAlignment="Center"></TextBlock>
-        <TextBlock Grid.Column="1" Grid.Row="1" Text="STATISTICS" FontSize="30" VerticalAlignment="Top" HorizontalAlignment="Center"></TextBlock>
+                <Label Grid.Row="0" Grid.Column="1" Margin="117,20,0,0" HorizontalAlignment="Left">Human</Label>
+                <Label Grid.Row="0" Grid.Column="1" Margin="0,22,47,55" HorizontalAlignment="Right" Grid.RowSpan="2">AI</Label>
 
-        <Label Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="273,0,0,0">Times</Label>
-        <Label Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="146,1,0,0">Checkers</Label>
-        <Label Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="146,0,0,0">Battleships</Label>
-        <Label Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="146,0,0,0">Connect Four</Label>
-        <Label Grid.Row="2" HorizontalAlignment="Left" Content="{Binding CheckersTime}" VerticalAlignment="Top" Margin="245,1,0,0"></Label>
-        <Label Grid.Row="2" HorizontalAlignment="Left" Content="{Binding Connect4Time}" VerticalAlignment="Center" Margin="245,0,0,0"></Label>
-        <Label Grid.Row="2" HorizontalAlignment="Left" Content="{Binding BattleshipsTime}" VerticalAlignment="Bottom" Margin="245,0,0,0"></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="0,40,0,0">Checkers</Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="0,95,0,0">Battleships</Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="0,150,0,0">Connect Four</Label>
 
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,40,0,0"  Content="{Binding ELO[0]}" ></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,95,0,0"  Content="{Binding ELO[1]}"></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,150,0,0" Content="{Binding ELO[2]}" ></Label>
 
-        <Label Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Content="ELOs" Margin="228,0,0,0"/>
-        <Label Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="160,20,0,0" Content="Human"/>
-        <Label Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="290,20,0,0" Content="AI"/>
-        <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.ColumnSpan="2" Margin="362,46,0,0">Checkers</Label>
-        <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.ColumnSpan="2" Margin="362,70,0,0" Grid.RowSpan="2">Battleships</Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.ColumnSpan="2" Margin="362,0,0,29">Connect Four</Label>
-
-        <Label Grid.Row="3" HorizontalAlignment="Center" Content="{Binding ELO[0]}" VerticalAlignment="Top" Margin="0,46,0,0" Grid.Column="1" ></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Center" Content="{Binding ELO[1]}" VerticalAlignment="Top" Margin="0,3,0,0" Grid.Column="1" ></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Center" Content="{Binding ELO[2]}" VerticalAlignment="Top" Margin="0,28,0,0" Grid.Column="1" ></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,40,0,0"  Content="{Binding ELO[3]}" ></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,95,0,0"  Content="{Binding ELO[4]}"></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,150,0,0" Content="{Binding ELO[5]}" ></Label>
 
 
-        <Label Grid.Row="3" HorizontalAlignment="Left" Content="{Binding ELO[3]}" VerticalAlignment="Top" Margin="296,46,0,0" Grid.Column="1" ></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" Content="{Binding ELO[4]}" VerticalAlignment="Top" Margin="296,3,0,0" Grid.Column="1" ></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" Content="{Binding ELO[5]}" VerticalAlignment="Top" Margin="296,28,0,0" Grid.Column="1" ></Label>
+                <Label Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" Content="Win Loss Ratios"/>
+
+                <Label Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="0,30,55,0">AI</Label>
+                <Label Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="0,30,140,0">Human</Label>
+
+                <Label Grid.Row="1" HorizontalAlignment="Left" Margin="0,65,0,0">Checkers</Label>
+                <Label Grid.Row="1" HorizontalAlignment="Left" Margin="0,103,0,0">Battleships</Label>
+                <Label Grid.Row="1" HorizontalAlignment="Left" Margin="0,140,0,0">Connect Four</Label>
+
+                <Label Grid.Row="1" Margin="0,65,180,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[0]}"></Label>
+                <Label Grid.Row="1" Margin="0,103,180,0" HorizontalAlignment="Right" Content="{Binding WinLossRatios[1]}"></Label>
+                <Label Grid.Row="1" Margin="0,140,180,0" HorizontalAlignment="Right" Content="{Binding WinLossRatios[2]}"></Label>
+
+                <Label Grid.Row="1" Margin="0,65,140,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[3]}"></Label>
+                <Label Grid.Row="1" Margin="0,103,140,0" HorizontalAlignment="Right" Content="{Binding WinLossRatios[4]}"></Label>
+                <Label Grid.Row="1" Margin="0,140,140,0" HorizontalAlignment="Right" Content="{Binding WinLossRatios[5]}"></Label>
 
 
-        <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="247,0,0,49" Content="Win Loss Ratios"/>
-        <Label Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="273,0,0,0" Content="VS AI"/>
-        <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="232,0,0,29" Content="Win"/>
-        <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="317,0,0,29" Content="Loss"/>
-        <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="146,46,0,0">Checkers</Label>
-        <Label Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="146,70,0,0" Grid.RowSpan="2">Battleships</Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="146,0,0,29">Connect Four</Label>
+                <Label Grid.Row="1" Margin="0,65,80,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[6]}" />
+                <Label Grid.Row="1" Margin="0,103,80,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[7]}" />
+                <Label Grid.Row="1" Margin="0,140,80,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[8]}" />
 
-        <Label Grid.Row="3" HorizontalAlignment="Left" Content="{Binding WinLossRatios[0]}" VerticalAlignment="Top" Margin="242,51,0,0"></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" Content="{Binding WinLossRatios[1]}" VerticalAlignment="Top" Margin="242,3,0,0"></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" Content="{Binding WinLossRatios[2]}" VerticalAlignment="Top" Margin="242,28,0,0"></Label>
+                <Label Grid.Row="1" Margin="0,65,40,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[9]}" />
+                <Label Grid.Row="1" Margin="0,103,40,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[10]}"/>
+                <Label Grid.Row="1" Margin="0,140,40,0"  HorizontalAlignment="Right" Content="{Binding WinLossRatios[11]}"/>
 
-        <Label Grid.Row="3" HorizontalAlignment="Left" Content="{Binding WinLossRatios[3]}" VerticalAlignment="Top" Margin="330,51,0,0"></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" Content="{Binding WinLossRatios[4]}" VerticalAlignment="Top" Margin="330,3,0,0"></Label>
-        <Label Grid.Row="4" HorizontalAlignment="Left" Content="{Binding WinLossRatios[5]}" VerticalAlignment="Top" Margin="330,28,0,0"></Label>
 
-        <Label Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom">Levels</Label>
-        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top">Checkers</Label>
-        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center">Battleships</Label>
-        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Bottom">Connect Four</Label>
-        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" Content="{Binding Level[0]}" VerticalAlignment="Top" Margin="124,0,0,0"></Label>
-        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" Content="{Binding Level[1]}" VerticalAlignment="Center" Margin="124,0,0,0"></Label>
-        <Label Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" Content="{Binding Level[2]}" VerticalAlignment="Bottom" Margin="124,0,0,1"></Label>
 
-        <Label Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="141,0,0,0" Content="Checkers"/>
-        <Label Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="141,0,0,0" Content="Battleships"/>
-        <Label Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,49,0,0" Content="Connect Four"/>
-        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[6]}" VerticalAlignment="Top" Margin="245,5,0,0"/>
-        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[7]}" VerticalAlignment="Center" Margin="245,0,0,0"/>
-        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[8]}" VerticalAlignment="Top" Margin="245,57,0,0"/>
-        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[9]}" VerticalAlignment="Top" Margin="333,5,0,0"/>
-        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[10]}" VerticalAlignment="Center" Margin="333,0,0,0"/>
-        <Label Grid.Row="5" HorizontalAlignment="Left" Content="{Binding WinLossRatios[11]}" VerticalAlignment="Top" Margin="333,57,0,0"/>
-        
-        <!--Statitics-->
+                <Label Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center">EXPs</Label>
+                
+                <Label Grid.Row="1" Grid.Column="1" Margin="0,40,0,0" >Checkers</Label>
+                <Label Grid.Row="1" Grid.Column="1" Margin="0,90,0,0" >Battleships</Label>
+                <Label Grid.Row="1" Grid.Column="1" Margin="0,140,0,0">Connect Four</Label>
+                
+                <Label Grid.Row="1" Grid.Column="1" Margin="0,40,120,0"  HorizontalAlignment="Right"  Content="{Binding EXPs[0]}"></Label>
+                <Label Grid.Row="1" Grid.Column="1" Margin="0,90,120,0"  HorizontalAlignment="Right"  Content="{Binding EXPs[1]}"></Label>
+                <Label Grid.Row="1" Grid.Column="1" Margin="0,140,120,0" HorizontalAlignment="Right" Content="{Binding EXPs[2]}"></Label>
 
-        <!--buttons-->
-        <Button Grid.Column="0" Grid.Row="1" Margin="21,0,222,0" x:Name="editBTN" Click="EditDataBTN">EDIT DETAILS</Button>
-        <Button Grid.Column="0" Grid.Row="2" Margin="21,0,222,0" x:Name="clearBTN" Click="ClearDataBTN" >CLEAR DATA</Button>
-        <Button Grid.Column="0" Grid.Row="3" Margin="21,0,222,0" x:Name="deleteBTN" Click="DeleteDataBTN" >DELETE ACCOUNT</Button>
-        
-        
-        
+            </Grid>
+
+
+        </Grid>
+
+
+
+
+
+
+
+
+
 
     </Grid>
 </Page>

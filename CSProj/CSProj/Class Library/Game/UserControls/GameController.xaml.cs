@@ -27,6 +27,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public bool versusAI { get; set; } = false;
 
         private bool GameInProgress = false;
+        public bool AccountsSwapped = false;
         public GameGrid currentGrid { get; set; }
 
         private List<object> PreviousMoveList = new List<object>();
@@ -108,8 +109,6 @@ namespace CSProj.Class_Library.Game.UserControls
             //clear all values related to checkers
             selectedCheckersPiece = null;
             PreviousMoveList.Clear();
-            //player1ListView.Items.Clear();
-            //player2ListView.Items.Clear();
         }
 
         public int CheckersWinCheck() // 0 = Nothing, 1 = P1 win, 2 = P2 win

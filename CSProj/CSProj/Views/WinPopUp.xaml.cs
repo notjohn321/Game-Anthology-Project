@@ -140,14 +140,28 @@ namespace CSProj.Views
                 //set EXP text
                 Player1EXPText.Text = "+" + expGained[0];
                 Player2EXPText.Text = "+" + expGained[1];
+
+                //first make sure accounts aren't swapped. Then set main stats.
+                if (main.gameController.AccountsSwapped)
+                {
+                    main._PlayerStats = player2Stats;
+                }
+                else
+                {
+                    main._PlayerStats = player1Stats;
+                }
             }
             
             //clear values to prevent errors.
             main.gameController.EloSystem.ClearValues();
             main.gameController.EndGame();
 
-            //update the stats in main.
-            main._PlayerStats = player1Stats;
+            //------------update the stats in main. [this is in case of an AI game.]
+            if (!main.gameController.AccountsSwapped)
+            {
+                main._PlayerStats = player1Stats;
+
+            }
 
             this.ShowDialog();
 

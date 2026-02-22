@@ -48,6 +48,8 @@ namespace CSProj.Views
             //initialize the current players stats
             playerStats = accountCommands.ReturnPlayerStats(ref playerAccount);
 
+            UsernameText.Text = playerAccount.getUsername();
+
             //set the data context to the current player stats
             this.DataContext = playerStats;
 

@@ -12,13 +12,13 @@ using System.Windows;
 
 namespace CSProj.Class_Library.Trees
 {
-    public class BoardTree
+    public class CheckersBoardTree
     {
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
         private object[,] gridData {  get; set; }
         private int AI_DIFFICULTY;
         //will contain the nodes
-        List<Node> MoveTree = new List<Node>();
+        List<CheckersNode> MoveTree = new List<CheckersNode>();
 
         private Thread currentThread { get; set; }
 
@@ -52,7 +52,7 @@ namespace CSProj.Class_Library.Trees
             milliseconds = r.Next(1500, 5000);
 
             //wait for that amount of time
-            //Thread.Sleep(milliseconds);
+            Thread.Sleep(milliseconds);
 
 
             //set the difficulty
@@ -65,7 +65,7 @@ namespace CSProj.Class_Library.Trees
             gridData = main.gameController.currentGrid.returnGridData();
 
             //root node
-            Node rootNode = new Node();
+            CheckersNode rootNode = new CheckersNode();
             rootNode.BackwardPointer = -1;
             rootNode.DepthOfNode = -1;
             rootNode.movedPiece = null;
@@ -87,7 +87,7 @@ namespace CSProj.Class_Library.Trees
                 int bound = MoveTree.Count;
                 for(int i = 0; i < bound; i++)
                 {
-                    Node node = MoveTree[i];
+                    CheckersNode node = MoveTree[i];
 
                     if(node.DepthOfNode == 0)
                     {
@@ -107,7 +107,7 @@ namespace CSProj.Class_Library.Trees
                 //go through each move that has a depth of 1
                 for (int i = 0; i < bound; i++)
                 {
-                    Node node = MoveTree[i];
+                    CheckersNode node = MoveTree[i];
 
                     if (node.DepthOfNode == 1)
                     {
@@ -126,7 +126,7 @@ namespace CSProj.Class_Library.Trees
                 //go through each move that has a depth of 2
                 for (int i = 0; i < bound; i++)
                 {
-                    Node node = MoveTree[i];
+                    CheckersNode node = MoveTree[i];
 
                     if (node.DepthOfNode == 2)
                     {
@@ -143,7 +143,7 @@ namespace CSProj.Class_Library.Trees
                 //go through each move that has a depth of 3
                 for (int i = 0; i < bound; i++)
                 {
-                    Node node = MoveTree[i];
+                    CheckersNode node = MoveTree[i];
 
                     if (node.DepthOfNode == 3)
                     {
@@ -192,7 +192,7 @@ namespace CSProj.Class_Library.Trees
                             ch_piece.setPosition(startPos);
 
                             //make a node from the existing data
-                            Node newNode = new Node();
+                            CheckersNode newNode = new CheckersNode();
                             newNode.BackwardPointer = BackwardsPointer;
                             newNode.movedPiece = ch_piece;
                             newNode.movedSpace = Move;
@@ -255,7 +255,7 @@ namespace CSProj.Class_Library.Trees
         }
 
 
-        public void FindNodeTotalScore(Node newNode)
+        public void FindNodeTotalScore(CheckersNode newNode)
         {
 
             //find all the pieces in each node
@@ -492,7 +492,7 @@ namespace CSProj.Class_Library.Trees
 
         public void PredictPlayerMoves(int parentNodePointer, int Depth )
         {
-            Node node = MoveTree[parentNodePointer];
+            CheckersNode node = MoveTree[parentNodePointer];
             
             //take the grid data from the node
             object[,] gridData = node.gridData;
@@ -517,7 +517,7 @@ namespace CSProj.Class_Library.Trees
             GridSpace MoveSpace = null;
             Random r = new Random();
 
-            List<Node> AIMoveList = new List<Node> ();
+            List<CheckersNode> AIMoveList = new List<CheckersNode> ();
 
             //difficulty biases
             float[] difficultyBias =
@@ -537,7 +537,7 @@ namespace CSProj.Class_Library.Trees
             //start backwards
             for(int i = MoveTree.Count-1; i > 0; i--)
             {
-                Node currentNode = MoveTree[i];
+                CheckersNode currentNode = MoveTree[i];
                 NodesTraversed = 0;
                 currentScore = 0;
 
@@ -573,7 +573,7 @@ namespace CSProj.Class_Library.Trees
             }
             
             //make a list of all the first movement nodes
-            foreach(Node node in MoveTree)
+            foreach(CheckersNode node in MoveTree)
             {
                 //make sure you're looking at depth 0
                 if (node.BackwardPointer == 0)
@@ -645,7 +645,7 @@ namespace CSProj.Class_Library.Trees
 
         }
 
-        private List<Node> InsertionSortList(List<Node> nodeList)
+        private List<CheckersNode> InsertionSortList(List<CheckersNode> nodeList)
         {
             //starts at 0 and goes right
             for(int i = 0; i < nodeList.Count - 1; i++)
@@ -656,7 +656,7 @@ namespace CSProj.Class_Library.Trees
                     //swap if the element at j-1 is < element at j
                     if (nodeList[j-1].NodeScore < nodeList[j].NodeScore)
                     {
-                        Node temp = nodeList[j - 1];
+                        CheckersNode temp = nodeList[j - 1];
                         nodeList[j-1] = nodeList[j];
                         nodeList[j] = temp;
                     }
