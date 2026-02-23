@@ -74,11 +74,11 @@
                 <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="0,150,0,0">Connect Four</Label>
 
                 <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,40,0,0"  Content="{Binding ELO[0]}" ></Label>
-                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,95,0,0"  Content="{Binding ELO[1]}"></Label>
-                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,150,0,0" Content="{Binding ELO[2]}" ></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,95,0,0"  Content="{Binding ELO[2]}"></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="138,150,0,0" Content="{Binding ELO[4]}" ></Label>
 
-                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,40,0,0"  Content="{Binding ELO[3]}" ></Label>
-                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,95,0,0"  Content="{Binding ELO[4]}"></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,40,0,0"  Content="{Binding ELO[1]}" ></Label>
+                <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,95,0,0"  Content="{Binding ELO[3]}"></Label>
                 <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="240,150,0,0" Content="{Binding ELO[5]}" ></Label>
 
 

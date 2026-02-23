@@ -34,11 +34,25 @@ namespace CSProj.Views
             InitializeComponent();
 
             //set the text in the UI
-            LevelText.Content = levellingSystem.ConvertToLevel((int)main._PlayerStats.EXPs[0])[0];
+            
+            //make sure it's not a guest account
+            if (!main.GuestAccountActive)
+            {
+                LevelText.Content = levellingSystem.ConvertToLevel((int)main._PlayerStats.EXPs[0])[0];
 
-            LocalEloText.Content = main._PlayerStats.ELO[0];
+                LocalEloText.Content = main._PlayerStats.ELO[0];
 
-            AIEloText.Content = main._PlayerStats.ELO[1];
+                AIEloText.Content = main._PlayerStats.ELO[1];
+            }
+            else
+            {
+                LevelText.Content = "1";
+
+                LocalEloText.Content = "200";
+
+                AIEloText.Content = "200";
+            }
+                
 
         }
 
