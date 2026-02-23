@@ -11,6 +11,17 @@
   <ItemGroup>
     <None Remove="Class Library\Accounts\AccountFile.json" />
     <None Remove="Class Library\Accounts\Statistics\StatsFile.json" />
+    <None Remove="Images\Connect Four\ConnectFourGridBack.png" />
+    <None Remove="Images\Connect Four\ConnectFourGridBackHighlighted.png" />
+    <None Remove="Images\Connect Four\ConnectFourGridBackPreviousMove.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer1.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer1Highlighted.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer1PreviousMove.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer1WinningPiece.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer2.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer2Highlighted.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer2PreviousMove.png" />
+    <None Remove="Images\Connect Four\ConnectFourPlayer2WinningPiece.png" />
     <None Remove="Images\GridBlack.png" />
     <None Remove="Images\GridWhite.png" />
     <None Remove="Images\GridWhiteHighlighted.png" />
@@ -76,6 +87,39 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Checkers\Player2Piece.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourGridBack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourGridBackHighlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourGridBackPreviousMove.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer1Highlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer1PreviousMove.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer1WinningPiece.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer2Highlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer2PreviousMove.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourPlayer2WinningPiece.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

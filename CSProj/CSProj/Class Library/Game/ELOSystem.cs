@@ -75,7 +75,7 @@ namespace CSProj.Class_Library.Game.UserControls
             else
             {
                 Player1ELO = (int)player1Stats.ELO[1];
-                Player2ELO = main.gameController.opp.returnELO();
+                Player2ELO = main.gameController.CheckersOpp.returnELO();
             }
 
             //update playerNewElos

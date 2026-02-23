@@ -25,9 +25,11 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes
         private bool player1Turn { get; set; }
         public bool versusAI { get; set; } = false;
+        public int WhichGame { get; set; }
 
         private bool GameInProgress = false;
         public bool AccountsSwapped = false;
+
         public GameGrid currentGrid { get; set; }
 
         private List<object> PreviousMoveList = new List<object>();
@@ -50,7 +52,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public ELOSystem EloSystem = new ELOSystem();
 
         //AI
-        public CheckersOpponent opp = new CheckersOpponent();
+        public CheckersOpponent CheckersOpp = new CheckersOpponent();
 
 
         //constructors and methods
@@ -84,7 +86,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 //if you're playing against an AI, carry out an AI move.
                 if (versusAI)
                 {
-                    opp.MovePiece();
+                    CheckersOpp.MovePiece();
                 }
             }
             else

@@ -118,6 +118,17 @@ namespace CSProj.Class_Library.Game.UserControls
                         }
                     }
                     break;
+                
+                case 1: //CONNECT FOUR
+                    for(int i = 0; i < sizeY; i++)
+                    {
+                        for(int j = 0; j < sizeX; j++)
+                        {
+                            
+                        }
+                    }
+                    break;
+
 
             }
 

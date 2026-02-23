@@ -17,14 +17,21 @@ namespace CSProj.ViewModels
         {
             //This is where you add items to the hamburger menu, this is done by creating and defining new MenuItem classes.
 
-            this.Menu.Add(new MenuItem()
+            this.Menu.Add(new MenuItem()             //CHECKERS
             {
                 Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.DiceOneSolid},
                 Label = "Checkers",
                 NavigationType = typeof(CheckersMenuPage),
                 NavigationDestination = new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute)
             });
-            this.OptionsMenu.Add(new MenuItem()
+            this.Menu.Add(new MenuItem()             //CONNECT FOUR
+            {
+                Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.DiceTwoSolid},
+                Label = "Connect Four",
+                NavigationType = typeof(ConnectFourMenuPage),
+                NavigationDestination = new Uri("Views/ConnectFourMenuPage.xaml", UriKind.RelativeOrAbsolute)
+            });
+            this.OptionsMenu.Add(new MenuItem()     //SETTINGS
             {
                 Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.GearSolid},
                 Label = "Account Settings",
