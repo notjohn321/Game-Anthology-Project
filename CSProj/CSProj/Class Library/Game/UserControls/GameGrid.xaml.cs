@@ -124,7 +124,7 @@ namespace CSProj.Class_Library.Game.UserControls
                     {
                         for(int j = 0; j < sizeX; j++)
                         {
-                            
+                            GridData[i, j] = new ConnectFourGridSpace("Images/Connect Four/ConnectFourGridBack.png", false, false);
                         }
                     }
                     break;
@@ -242,7 +242,7 @@ namespace CSProj.Class_Library.Game.UserControls
                             Grid.SetColumn(piece, i);
                             Grid.SetRow(piece, j);
                         }
-                        //else if its a GridSpace
+                        //else if its a Checkers GridSpace
                         else if (GridData[j,i].GetType() == typeof(CheckersGridSpace))
                         {
                             CheckersGridSpace piece = (CheckersGridSpace)GridData[j,i];
@@ -269,6 +269,80 @@ namespace CSProj.Class_Library.Game.UserControls
                             Grid.SetColumn(piece, i);
                             Grid.SetRow(piece, j);
                         }
+                        //else if its a Connect Four Piece
+                        else if(GridData[j, i].GetType() == typeof(ConnectFourPiece))
+                        {
+                            //define a ConnectFourPiece
+                            ConnectFourPiece piece = (ConnectFourPiece)GridData[j,i];
+
+                            if (piece.Highlighted && piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer1Highlighted.png");
+                            }
+                            else if(piece.Highlighted && !piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer2Highlighted.png");
+                            }
+                            else if(piece.WinningRow && piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer1WinningPiece.png");
+                            }
+                            else if(piece.WinningRow && !piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer2WinningPiece.png");
+                            }
+                            else if(piece.PreviousMove && piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer1PreviousMove.png");
+                            }
+                            else if(piece.PreviousMove && !piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer2PreviousMove.png");
+                            }
+                            else if(piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer1.png");
+                            }
+                            else if(!piece.Player1)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourPlayer2.png");
+                            }
+
+                            //set position
+                            piece.setPosition(new int[2] { i, j });   //given as X,Y
+                            
+                            //add that piece into the correct rows and columns
+                            Grid1.Children.Add(piece);
+                            Grid.SetColumn(piece, i);
+                            Grid.SetRow(piece, j);
+                        }
+                        //else if its a Connect Four Grid Space
+                        else if (GridData[j,i].GetType() == typeof(ConnectFourGridSpace))
+                        {
+                            ConnectFourGridSpace piece = (ConnectFourGridSpace)GridData[j,i];
+
+                            if (piece.PreviousMove)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourGridBackPreviousMove.png");
+                            }
+                            else if (piece.Highlighted)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourGridBackHighlighted.png");
+                            }
+                            else
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourGridBack.png");
+                            }
+
+                            //set position
+                            piece.setPosition(new int[2] { i, j });   //given as X,Y
+
+                            //add that piece into the correct rows and columns
+                            Grid1.Children.Add(piece);
+                            Grid.SetColumn(piece, i);
+                            Grid.SetRow(piece, j);
+                        }
+                        //testing
                         else if (GridData[j,i] == null)
                         {
                             MessageBox.Show("yep its messing up here");

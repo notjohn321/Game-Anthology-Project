@@ -43,6 +43,9 @@ namespace CSProj.Views
                 LocalEloText.Content = main._PlayerStats.ELO[0];
 
                 AIEloText.Content = main._PlayerStats.ELO[1];
+
+                EloBasedBTN.Visibility = Visibility.Visible;
+                EloBasedLabel.Visibility = Visibility.Visible;
             }
             else
             {
@@ -51,6 +54,9 @@ namespace CSProj.Views
                 LocalEloText.Content = "200";
 
                 AIEloText.Content = "200";
+
+                EloBasedBTN.Visibility = Visibility.Hidden;
+                EloBasedLabel.Visibility = Visibility.Hidden;
             }
                 
 
