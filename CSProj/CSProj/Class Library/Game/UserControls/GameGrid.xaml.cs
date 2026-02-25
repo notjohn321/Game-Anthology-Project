@@ -105,13 +105,13 @@ namespace CSProj.Class_Library.Game.UserControls
                                 else
                                 {
                                     //white space
-                                    GridData[i, j] = new GridSpace("Images/Checkers/GridWhite.png", true,false);
+                                    GridData[i, j] = new CheckersGridSpace("Images/Checkers/GridWhite.png", true,false);
                                 }
                             }
                             else
                             {
                                 //black space
-                                GridData[i,j] = new GridSpace("Images/Checkers/GridBlack.png", false, false);
+                                GridData[i,j] = new CheckersGridSpace("Images/Checkers/GridBlack.png", false, false);
                             }
                             
 
@@ -243,9 +243,9 @@ namespace CSProj.Class_Library.Game.UserControls
                             Grid.SetRow(piece, j);
                         }
                         //else if its a GridSpace
-                        else if (GridData[j,i].GetType() == typeof(GridSpace))
+                        else if (GridData[j,i].GetType() == typeof(CheckersGridSpace))
                         {
-                            GridSpace piece = (GridSpace)GridData[j,i];
+                            CheckersGridSpace piece = (CheckersGridSpace)GridData[j,i];
 
 
                             if (piece.Highlighted)

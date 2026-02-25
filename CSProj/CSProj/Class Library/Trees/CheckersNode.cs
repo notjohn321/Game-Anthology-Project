@@ -24,7 +24,7 @@ namespace CSProj.Class_Library.Trees
 
         //stores the moves piece and the space it moved to
         public CheckersPiece movedPiece { get; set; }
-        public GridSpace movedSpace { get; set; }
+        public CheckersGridSpace movedSpace { get; set; }
 
 
         //this function turns a given gridData into an integer score for the AI to interpret

@@ -16,7 +16,7 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace CSProj.Class_Library.Game.UserControls
 {
-    public partial class GridSpace : GamePiece
+    public partial class CheckersGridSpace : GamePiece
     {
 
         //checkers specific attributes
@@ -31,7 +31,7 @@ namespace CSProj.Class_Library.Game.UserControls
         private object[,] gridData { get; set; }
 
         //valid moves used in algorithms.
-        public List<GridSpace> validMoves = new List<GridSpace>();
+        public List<CheckersGridSpace> validMoves = new List<CheckersGridSpace>();
 
         //main used for gameController
         public MainWindow main { get; set; }
@@ -40,7 +40,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
 
 
-        public GridSpace(string path, bool _White, bool _Highlighted)
+        public CheckersGridSpace(string path, bool _White, bool _Highlighted)
         {
             InitializeComponent();
             setIcon(path);
@@ -65,7 +65,7 @@ namespace CSProj.Class_Library.Game.UserControls
             {
                 //update the valid moves list and check if the pieces are the same
                 validMoves = main.gameController.getValidMoves();
-                foreach(GridSpace space in validMoves)
+                foreach(CheckersGridSpace space in validMoves)
                 {
                     //check if they are the same
                     if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
@@ -183,7 +183,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
                 if(validMoves.Count != 0 )
                 {
-                    foreach (GridSpace space in validMoves)
+                    foreach (CheckersGridSpace space in validMoves)
                     {
                         //check if they are the same
                         if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
@@ -241,7 +241,7 @@ namespace CSProj.Class_Library.Game.UserControls
                                 main.gameController.DoubleMove = true;
 
                                 //cast and find the nearest space to move to
-                                GridSpace movableSpace = main.gameController.getValidMoves()[0];
+                                CheckersGridSpace movableSpace = main.gameController.getValidMoves()[0];
 
                                 //move to it
                                 movableSpace.ClickedPieceAI(thread);
@@ -307,7 +307,7 @@ namespace CSProj.Class_Library.Game.UserControls
             newPosX = (thisPosX + swapPosX) / 2;
             newPosY = (thisPosY + swapPosY) / 2;
 
-            GridSpace thisSpace = (GridSpace)gridData[thisPosY, thisPosX];
+            CheckersGridSpace thisSpace = (CheckersGridSpace)gridData[thisPosY, thisPosX];
 
             if (thisSpace.White) // if the grid space is white
             {
@@ -315,7 +315,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 {
                     main.Dispatcher.BeginInvoke(() =>
                     {
-                        GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
+                        CheckersGridSpace piece = new CheckersGridSpace("Images/Checkers/GridWhite.png", true, false);
 
                         piece.setPosition(new int[] { newPosX, newPosY });
 
@@ -327,7 +327,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 }
                 else
                 {
-                    GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
+                    CheckersGridSpace piece = new CheckersGridSpace("Images/Checkers/GridWhite.png", true, false);
 
                     piece.setPosition(new int[] { newPosX, newPosY });
 
@@ -344,7 +344,7 @@ namespace CSProj.Class_Library.Game.UserControls
             }
             else
             {
-                GridSpace piece = new GridSpace("Images/Checkers/GridBlack.png", false, false);
+                CheckersGridSpace piece = new CheckersGridSpace("Images/Checkers/GridBlack.png", false, false);
                 piece.setPosition(new int[] { newPosX, newPosY });
 
                 gridData[newPosY, newPosX] = piece;

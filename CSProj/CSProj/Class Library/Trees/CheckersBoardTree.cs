@@ -184,7 +184,7 @@ namespace CSProj.Class_Library.Trees
                         ch_piece.FindValidMoves(0, startPos);
 
                         //go through each valid move
-                        foreach (GridSpace Move in ch_piece.GetValidMoves().ToList())
+                        foreach (CheckersGridSpace Move in ch_piece.GetValidMoves().ToList())
                         {
                             // ----------------- INITIAL SCORE FINDER ---------------
 
@@ -425,7 +425,7 @@ namespace CSProj.Class_Library.Trees
         }
 
         //carries out a move virtually and returns the gridData for that move
-        public object[,] VirtualMove(object[,] gridData, CheckersPiece pieceToMove, GridSpace spaceToMove)
+        public object[,] VirtualMove(object[,] gridData, CheckersPiece pieceToMove, CheckersGridSpace spaceToMove)
         {
             // ----------------------- GETTING PIECE INFO ------------------------
             //get position of the space
@@ -471,7 +471,7 @@ namespace CSProj.Class_Library.Trees
                     else if (y == RemovePosY && x == RemovePosX && RemovePosY != 0 && RemovePosX != 0)
                     {
                         //make a new space
-                        GridSpace piece = new GridSpace("Images/Checkers/GridWhite.png", true, false);
+                        CheckersGridSpace piece = new CheckersGridSpace("Images/Checkers/GridWhite.png", true, false);
                         int[] newSpacePos = { RemovePosX, RemovePosY };
                         piece.setPosition(newSpacePos);
 
@@ -514,7 +514,7 @@ namespace CSProj.Class_Library.Trees
             bool EndNode = false;
 
             CheckersPiece BestPiece = null;
-            GridSpace MoveSpace = null;
+            CheckersGridSpace MoveSpace = null;
             Random r = new Random();
 
             List<CheckersNode> AIMoveList = new List<CheckersNode> ();
@@ -621,12 +621,12 @@ namespace CSProj.Class_Library.Trees
             //find which gridspace the piece clicked
             BestPiece.FindValidMoves(0, BestPiece.getPosition());
 
-            List<GridSpace> validMoves = BestPiece.GetValidMoves();
+            List<CheckersGridSpace> validMoves = BestPiece.GetValidMoves();
 
             //compare till found
-            GridSpace correctMove = null;
+            CheckersGridSpace correctMove = null;
 
-            foreach (GridSpace moves in validMoves.ToList())
+            foreach (CheckersGridSpace moves in validMoves.ToList())
             {
                 if (moves.getPosition() == MoveSpace.getPosition())
                 {

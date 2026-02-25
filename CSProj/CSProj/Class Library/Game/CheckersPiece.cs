@@ -22,8 +22,9 @@ namespace CSProj.Class_Library.Game.UserControls
         public GameGrid currentGrid { get; set; }
         private object[,] gridData { get; set; }
         
-        private List<GridSpace> validMoves = new List<GridSpace>();
+        private List<CheckersGridSpace> validMoves = new List<CheckersGridSpace>();
 
+        //main
         private MainWindow main = (MainWindow)Application.Current.MainWindow;        
         
         public CheckersPiece(string path, bool _Player1,bool _Highlighted)
@@ -109,12 +110,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (depth == 0)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]-1, pos[0]-1];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]-1, pos[0]-1];
                             space.Highlighted = true;
                             gridData[pos[1]-1, pos[0]-1] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]-1]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1]-1, pos[0]-1]);
 
                         }
                     }
@@ -125,12 +126,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (((CheckersPiece)gridData[pos[1]-1, pos[0]-1]).Player1 != this.Player1)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]-2, pos[0]-2];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]-2, pos[0]-2];
                             space.Highlighted = true;
                             gridData[pos[1]-2, pos[0]-2] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]-2]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1]-2, pos[0]-2]);
 
                         }
 
@@ -145,12 +146,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (depth==0)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]-1, pos[0]+1];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]-1, pos[0]+1];
                             space.Highlighted = true;
                             gridData[pos[1]-1, pos[0]+1] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-1, pos[0]+1]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1]-1, pos[0]+1]);
                         }
                     }
                     //is Top Right of that occupied?
@@ -160,12 +161,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (((CheckersPiece)gridData[pos[1]-1, pos[0]+1]).Player1 != this.Player1)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]-2, pos[0]+2];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]-2, pos[0]+2];
                             space.Highlighted = true;
                             gridData[pos[1]-2, pos[0]+2] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]-2, pos[0]+2]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1]-2, pos[0]+2]);
 
                         }
 
@@ -182,12 +183,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (depth == 0)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]+1, pos[0]-1];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]+1, pos[0]-1];
                             space.Highlighted = true;
                             gridData[pos[1]+1, pos[0]-1] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1]+1, pos[0]-1]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1]+1, pos[0]-1]);
                         }
                     }
                     //is Top Left of that occupied? [if statement runs if No] [checks if pos values are within bounds]
@@ -197,12 +198,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (((CheckersPiece)gridData[pos[1]+1, pos[0]-1]).Player1 != this.Player1)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]+2, pos[0]-2];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]+2, pos[0]-2];
                             space.Highlighted = true;
                             gridData[pos[1]+2, pos[0]-2] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0] - 2]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1] + 2, pos[0] - 2]);
 
                         }
 
@@ -217,12 +218,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (depth==0)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]+1, pos[0]+1];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]+1, pos[0]+1];
                             space.Highlighted = true;
                             gridData[pos[1]+1, pos[0]+1] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1] + 1, pos[0]+1]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1] + 1, pos[0]+1]);
                         }
                     }
                     //is Top Right of that occupied?
@@ -232,12 +233,12 @@ namespace CSProj.Class_Library.Game.UserControls
                         if (((CheckersPiece)gridData[pos[1] + 1, pos[0]+1]).Player1 != this.Player1)
                         {
                             //set highlighted and add back into gridData
-                            GridSpace space = (GridSpace)gridData[pos[1]+2, pos[0]+2];
+                            CheckersGridSpace space = (CheckersGridSpace)gridData[pos[1]+2, pos[0]+2];
                             space.Highlighted = true;
                             gridData[pos[1]+2, pos[0]+2] = space;
 
                             //add move to valid move list
-                            validMoves.Add((GridSpace)gridData[pos[1] + 2, pos[0]+2]);
+                            validMoves.Add((CheckersGridSpace)gridData[pos[1] + 2, pos[0]+2]);
 
                         }
 
@@ -253,7 +254,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public void ClearValidMoves()
         {
-            foreach(GridSpace space in validMoves.ToList())
+            foreach(CheckersGridSpace space in validMoves.ToList())
             {
                 //get position of space
                 int posX = space.getPosition()[0];
@@ -275,7 +276,7 @@ namespace CSProj.Class_Library.Game.UserControls
             validMoves.Clear();
         }
 
-        public List<GridSpace> GetValidMoves()
+        public List<CheckersGridSpace> GetValidMoves()
         {
             return validMoves;
         }

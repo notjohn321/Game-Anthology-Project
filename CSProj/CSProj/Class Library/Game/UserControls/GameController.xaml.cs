@@ -43,7 +43,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
-        private List<GridSpace> validMoves { get; set; }
+        private List<CheckersGridSpace> validMoves { get; set; }
         public ListView player1ListView { get; set; }
         public ListView player2ListView { get; set; }
         public bool DoubleMove { get; set; }
@@ -175,7 +175,7 @@ namespace CSProj.Class_Library.Game.UserControls
             GameInProgress = value;
         }
 
-        public void setValidMoves(List<GridSpace> _validMoves)
+        public void setValidMoves(List<CheckersGridSpace> _validMoves)
         {
             validMoves = _validMoves;
         }
@@ -197,7 +197,7 @@ namespace CSProj.Class_Library.Game.UserControls
             }
 
             //in previousMoveList, index 0 is the GridSpace. index 1 is the CheckersPiece
-            GridSpace movedGridSpace = (GridSpace)PreviousMoveList[0];
+            CheckersGridSpace movedGridSpace = (CheckersGridSpace)PreviousMoveList[0];
             CheckersPiece movedCheckersPiece = (CheckersPiece)PreviousMoveList[1];
 
             //get x and y positions
@@ -228,7 +228,7 @@ namespace CSProj.Class_Library.Game.UserControls
             return selectedCheckersPiece;
         }
 
-        public List<GridSpace> getValidMoves() 
+        public List<CheckersGridSpace> getValidMoves() 
         {
             return validMoves; 
         }
