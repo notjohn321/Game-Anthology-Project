@@ -196,25 +196,58 @@ namespace CSProj.Class_Library.Game.UserControls
                 return;
             }
 
-            //in previousMoveList, index 0 is the GridSpace. index 1 is the CheckersPiece
-            CheckersGridSpace movedGridSpace = (CheckersGridSpace)PreviousMoveList[0];
-            CheckersPiece movedCheckersPiece = (CheckersPiece)PreviousMoveList[1];
+            if(WhichGame == 0)  //checkers
+            {
+                //in previousMoveList, index 0 is the GridSpace. index 1 is the CheckersPiece
+                CheckersGridSpace movedGridSpace = (CheckersGridSpace)PreviousMoveList[0];
+                CheckersPiece movedCheckersPiece = (CheckersPiece)PreviousMoveList[1];
 
-            //get x and y positions
-            int grid_posX = movedGridSpace.getPosition()[0];
-            int grid_posY = movedGridSpace.getPosition()[1];
+                //get x and y positions
+                int grid_posX = movedGridSpace.getPosition()[0];
+                int grid_posY = movedGridSpace.getPosition()[1];
 
-            int piece_posX = movedCheckersPiece.getPosition()[0];
-            int piece_posY = movedCheckersPiece.getPosition()[1];
+                int piece_posX = movedCheckersPiece.getPosition()[0];
+                int piece_posY = movedCheckersPiece.getPosition()[1];
 
-            //change its previous move variable
-            movedCheckersPiece.PreviousMove = false;
-            movedGridSpace.PreviousMove = false;
+                //change its previous move variable
+                movedCheckersPiece.PreviousMove = false;
+                movedGridSpace.PreviousMove = false;
 
-            //update GridData with the new updated piece
-            gridData[grid_posY, grid_posX] = movedGridSpace;
-            gridData[piece_posY, piece_posX] = movedCheckersPiece;
-            
+                //update GridData with the new updated piece
+                gridData[grid_posY, grid_posX] = movedGridSpace;
+                gridData[piece_posY, piece_posX] = movedCheckersPiece;
+            }
+            else if(WhichGame == 1)
+            {
+                //go through each piece in the column
+                for(int i = 0; i < PreviousMoveList.Count; i++)
+                {
+                    //grid space
+                    if (PreviousMoveList[i].GetType() == typeof(ConnectFourGridSpace))
+                    {
+                        //update piece
+                        ConnectFourGridSpace piece = (ConnectFourGridSpace)PreviousMoveList[i];
+                        piece.PreviousMove = false;
+
+                        //set gridData
+                        gridData[piece.getPosition()[1], piece.getPosition()[0]] = piece;
+                    }
+                    else
+                    {
+                        //update piece
+                        ConnectFourPiece piece = (ConnectFourPiece)PreviousMoveList[i];
+                        piece.PreviousMove = false;
+
+                        //set gridData
+                        gridData[piece.getPosition()[1], piece.getPosition()[0]] = piece;
+                    }
+                }
+
+                //clear the list
+                PreviousMoveList.Clear();
+
+            }
+
             //update gridData
             currentGrid.setGridData(gridData);
 

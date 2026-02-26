@@ -1,0 +1,114 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CSProj.Class_Library.Game
+{
+    //THIS CLASS HOLDS COMMANDS THAT ARE USED BETWEEN THE CONNECT FOUR GRIDSPACES AND PIECES
+    public partial class ConnectFourCommands
+    {
+        private MainWindow main = (MainWindow)System.Windows.Application.Current.MainWindow;
+
+        public bool AddPieceToColumn(int posX)
+        {
+            //variables
+            int lastAvaliableSpace = -1;
+
+            //get gridData
+            object[,] gridData = main.gameController.currentGrid.returnGridData();
+
+            //go through the column from top to bottom until you find the last free space
+            for (int i = 0; i < 6; i++)
+            {
+                if (gridData[i, posX].GetType() == typeof(ConnectFourGridSpace))
+                {
+                    //set the index to the positon that is free
+                    lastAvaliableSpace = i;
+                }
+                else
+                {
+                    //this is done to end the for loop.
+                    i = 6;
+                }
+            }
+
+            //if the column is full, return true
+            if (lastAvaliableSpace == -1)
+            {
+                return true;
+            }
+
+            //if it is not full, place a piece of the right player type in that spot in gridData and refresh board
+            if (main.gameController.ReturnIfPlayer1Turn()) //player 1
+            {
+                //define a new piece and set its position
+                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true, true);
+                piece.setPosition(new int[2] { posX, lastAvaliableSpace });
+
+                //set that piece in gridData
+                gridData[lastAvaliableSpace, posX] = piece;
+            }
+            else
+            {
+                //define a new piece and set its position
+                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, true);
+                piece.setPosition(new int[2] { posX, lastAvaliableSpace });
+
+                //set that piece in gridData
+                gridData[lastAvaliableSpace, posX] = piece;
+            }
+
+            //set grid data
+            main.gameController.currentGrid.setGridData(gridData);
+
+            //clear past previous moves
+            main.gameController.ClearPreviousMoves();
+
+            //add new moves as previous moves
+            SetPreviousMove(posX, gridData);
+
+            //refresh board
+            main.gameController.currentGrid.RefreshBoard();
+
+
+
+            return false;
+        }
+
+        public void SetPreviousMove(int posX, object[,] gridData)
+        {
+            //go through each piece in the column
+            for(int i = 0; i< 6; i++)
+            {
+                if (gridData[i, posX].GetType() == typeof(ConnectFourGridSpace))
+                {
+                    //set as previous move
+                    ConnectFourGridSpace piece = (ConnectFourGridSpace)gridData[i,posX];
+                    piece.PreviousMove = true;
+                    main.gameController.AddToPreviousMoves(piece);
+
+                    //set back to grid data
+                    gridData[i, posX] = piece;
+
+                }
+                else
+                {
+                    //set as previous move
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[i, posX];
+                    piece.PreviousMove = true;
+                    main.gameController.AddToPreviousMoves(piece);
+
+                    //set back to grid data
+                    gridData[i, posX] = piece;
+
+                    //this is done to end the for loop.
+                    i = 6;
+                }
+            }
+
+        }
+
+    }
+}

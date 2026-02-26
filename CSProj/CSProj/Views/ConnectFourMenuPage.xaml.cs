@@ -126,6 +126,7 @@ namespace CSProj.Views
 
             //game management
             main.gameController.setGameInProgress(true);
+            main.gameController.WhichGame = 1;
             main.navigationServiceEx.Navigate(new Uri("Views/ConnectFourPage.xaml", UriKind.RelativeOrAbsolute));
         }
 
@@ -178,6 +179,7 @@ namespace CSProj.Views
                 //start the game and change pages
                 main.gameController.versusAI = false;
                 main.gameController.setGameInProgress(true);
+                main.gameController.WhichGame = 1;
                 main.navigationServiceEx.Navigate(new Uri("Views/ConnectFourPage.xaml", UriKind.RelativeOrAbsolute));
             }
 
@@ -206,6 +208,8 @@ namespace CSProj.Views
             //start the game and change pages
             main.gameController.versusAI = false;
             main.gameController.setGameInProgress(true);
+            main.gameController.WhichGame = 1;
+
             main.navigationServiceEx.Navigate(new Uri("Views/ConnectFourPage.xaml", UriKind.RelativeOrAbsolute));
         }
 

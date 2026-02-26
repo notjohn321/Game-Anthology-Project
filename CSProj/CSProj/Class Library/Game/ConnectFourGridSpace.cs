@@ -12,6 +12,7 @@ namespace CSProj.Class_Library.Game
     public partial class ConnectFourGridSpace : GamePiece
     {
         //attributes and constructors 
+        ConnectFourCommands connectFourCmds = new ConnectFourCommands();
 
         //main
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
@@ -35,64 +36,20 @@ namespace CSProj.Class_Library.Game
 
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
-            //variables
-            int lastAvaliableSpace = -1;
+            bool full = connectFourCmds.AddPieceToColumn(getPosition()[0]);
 
-            //get gridData
-            object[,] gridData = main.gameController.currentGrid.returnGridData();
-
-            //get posX
-            int posX = getPosition()[0];
-
-            //go through the column from top to bottom until you find the last free space
-            for(int i = 0; i< 6; i++)
+            if (!full)
             {
-                if (gridData[i,posX].GetType() == typeof(ConnectFourGridSpace))
-                {
-                    //set the index to the positon that is free
-                    lastAvaliableSpace = i;
-                }
-                else
-                {
-                    //this is done to end the for loop.
-                    i = 6;
-                }
+
+                //carry out a winCheck to see if any player has won
+                //if a player has won, four sequential pieces must be selected and highlighted correctly
+                //refresh the board
+                //end game and show winPopUp
+                //otherwise, swap turn
+
+                main.gameController.TurnTaken();
             }
 
-            //if the column is full, return
-            if (lastAvaliableSpace == -1)
-            {
-                return;
-            }
-
-            //if it is not full, place a piece of the right player type in that spot in gridData and refresh board
-            if (main.gameController.ReturnIfPlayer1Turn()) //player 1
-            {
-                //define a new piece and set its position
-                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true, true);
-                piece.setPosition(new int[2] {posX, lastAvaliableSpace});
-
-                //set that piece in gridData
-                gridData[lastAvaliableSpace, posX] = piece; 
-            }
-            else
-            {
-                //define a new piece and set its position
-                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, true);
-                piece.setPosition(new int[2] { posX, lastAvaliableSpace });
-
-                //set that piece in gridData
-                gridData[lastAvaliableSpace, posX] = piece;
-            }
-
-            main.gameController.currentGrid.RefreshBoard();
-
-            //carry out a winCheck to see if any player has won
-            //if a player has won, four sequential pieces must be selected and highlighted correctly
-            //refresh the board
-            //end game and show winPopUp
-            //otherwise, swap turn
-            main.gameController.TurnTaken();
         }
 
         public void OnMouseEnter(object sender, MouseEventArgs e)
