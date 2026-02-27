@@ -63,16 +63,8 @@ namespace CSProj.Class_Library.Game
             //set grid data
             main.gameController.currentGrid.setGridData(gridData);
 
-            //clear past previous moves
-            main.gameController.ClearPreviousMoves();
-
-            //add new moves as previous moves
-            SetPreviousMove(posX, gridData);
-
             //refresh board
             main.gameController.currentGrid.RefreshBoard();
-
-
 
             return false;
         }
@@ -80,14 +72,13 @@ namespace CSProj.Class_Library.Game
         public void SetPreviousMove(int posX, object[,] gridData)
         {
             //go through each piece in the column
-            for(int i = 0; i< 6; i++)
+            for(int i = 0; i < 6; i++)
             {
                 if (gridData[i, posX].GetType() == typeof(ConnectFourGridSpace))
                 {
                     //set as previous move
                     ConnectFourGridSpace piece = (ConnectFourGridSpace)gridData[i,posX];
                     piece.PreviousMove = true;
-                    main.gameController.AddToPreviousMoves(piece);
 
                     //set back to grid data
                     gridData[i, posX] = piece;
@@ -107,6 +98,8 @@ namespace CSProj.Class_Library.Game
                     i = 6;
                 }
             }
+
+            main.gameController.currentGrid.setGridData(gridData);
 
         }
 

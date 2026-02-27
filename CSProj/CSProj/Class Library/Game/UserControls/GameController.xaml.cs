@@ -112,7 +112,8 @@ namespace CSProj.Class_Library.Game.UserControls
             selectedCheckersPiece = null;
             PreviousMoveList.Clear();
         }
-
+        
+        //WIN CHECKS
         public int CheckersWinCheck() // 0 = Nothing, 1 = P1 win, 2 = P2 win
         {
             object[,] gridData = currentGrid.returnGridData();
@@ -157,6 +158,11 @@ namespace CSProj.Class_Library.Game.UserControls
 
             //-1 = error occured here
             return -1;
+        }
+
+        public int ConnectFourWinCheck() // 0 = Nothing 
+        {
+            return 0;
         }
 
         //setters
@@ -219,33 +225,52 @@ namespace CSProj.Class_Library.Game.UserControls
             }
             else if(WhichGame == 1)
             {
-                //go through each piece in the column
-                for(int i = 0; i < PreviousMoveList.Count; i++)
+                //define xPos here
+                int xPos;
+
+                //find the xPos via PreviousMoveList
+                if (PreviousMoveList[0].GetType() == typeof(ConnectFourGridSpace))
                 {
-                    //grid space
-                    if (PreviousMoveList[i].GetType() == typeof(ConnectFourGridSpace))
+                    ConnectFourGridSpace pieceFromList = (ConnectFourGridSpace)PreviousMoveList[0];
+                    xPos = pieceFromList.getPosition()[0];
+                }
+                else
+                {
+                    ConnectFourPiece pieceFromList = (ConnectFourPiece)PreviousMoveList[0];
+                    xPos = pieceFromList.getPosition()[0];
+                }
+
+                //go through each piece in the column
+                for (int i = 0; i < PreviousMoveList.Count; i++)
+                {
+                    if (gridData[i, xPos].GetType() == typeof(ConnectFourGridSpace))
                     {
-                        //update piece
-                        ConnectFourGridSpace piece = (ConnectFourGridSpace)PreviousMoveList[i];
+                        //find type of piece in that column
+                        ConnectFourGridSpace piece = (ConnectFourGridSpace)gridData[i, xPos];
+
+                        //clear that pieces value
                         piece.PreviousMove = false;
 
-                        //set gridData
-                        gridData[piece.getPosition()[1], piece.getPosition()[0]] = piece;
+                        //add to gridData
+                        gridData[i,xPos] = piece;
+
                     }
                     else
                     {
-                        //update piece
-                        ConnectFourPiece piece = (ConnectFourPiece)PreviousMoveList[i];
+                        //find type of piece in that column
+                        ConnectFourPiece piece = (ConnectFourPiece)gridData[i, xPos];
+
+                        //clear that pieces value
                         piece.PreviousMove = false;
 
-                        //set gridData
-                        gridData[piece.getPosition()[1], piece.getPosition()[0]] = piece;
+                        //add to gridData
+                        gridData[i, xPos] = piece;
                     }
+
                 }
 
                 //clear the list
                 PreviousMoveList.Clear();
-
             }
 
             //update gridData

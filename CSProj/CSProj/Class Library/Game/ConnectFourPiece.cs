@@ -60,6 +60,15 @@ namespace CSProj.Class_Library.Game
                 //end game and show winPopUp
                 //otherwise, swap turn
 
+
+                //clear past previous moves
+                main.gameController.ClearPreviousMoves();
+
+                //add new moves as previous moves
+                connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
+
+                main.gameController.currentGrid.RefreshBoard();
+
                 main.gameController.TurnTaken();
             }
         }
