@@ -1,4 +1,5 @@
 ﻿using CSProj.Class_Library.Game.UserControls;
+using CSProj.Views;
 using Microsoft.Xaml.Behaviors.Layout;
 using System;
 using System.Collections.Generic;
@@ -54,22 +55,43 @@ namespace CSProj.Class_Library.Game
             if (!full)
             {
 
-                //carry out a winCheck to see if any player has won
-                //if a player has won, four sequential pieces must be selected and highlighted correctly
-                //refresh the board
-                //end game and show winPopUp
-                //otherwise, swap turn
-
-
                 //clear past previous moves
                 main.gameController.ClearPreviousMoves();
 
                 //add new moves as previous moves
                 connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
 
-                main.gameController.currentGrid.RefreshBoard();
+                if (main.gameController.ConnectFourWinCheck())  //if that move resulted in a win...
+                {
+                    //display winning moves
+                    main.gameController.currentGrid.RefreshBoard();
 
-                main.gameController.TurnTaken();
+                    //end the game depending on which player won
+                    if (main.gameController.ReturnIfPlayer1Turn())
+                    {
+                        main.gameController.currentTimer.StopTimer();
+                        WinPopUp winScreenP1 = new WinPopUp(1, main, null);
+                    }
+                    else
+                    {
+                        main.gameController.currentTimer.StopTimer();
+                        WinPopUp winScreenP2 = new WinPopUp(2, main, null);
+                    }
+
+                }
+                else
+                {
+
+                    //clear past previous moves
+                    main.gameController.ClearPreviousMoves();
+
+                    //add new moves as previous moves
+                    connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
+
+                    main.gameController.currentGrid.RefreshBoard();
+
+                    main.gameController.TurnTaken();
+                }
             }
         }
 

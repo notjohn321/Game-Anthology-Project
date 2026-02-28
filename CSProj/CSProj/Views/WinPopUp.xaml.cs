@@ -30,14 +30,18 @@ namespace CSProj.Views
 
         public WinPopUp(int playerWon, MainWindow main, Thread _thread)
         {
+            
             InitializeComponent();
+            Owner = null;
 
             //define Main & thread
             Main = main;
 
             thread = _thread;
-            
 
+            //define which game was just played
+            int GamePlayed = main.gameController.WhichGame;       //0 = checkers, 1 = connect four, 2 = battleships  
+            
             LevellingSystem levellingSystem = new LevellingSystem(main);
 
             bool player1Won;
@@ -60,112 +64,124 @@ namespace CSProj.Views
             TimeText.Text = main.gameController.currentTimer.ConvertToTimeFormat(currentTime);
 
 
-
-            //find the EXP gain from each player
-            int[] expGained  = levellingSystem.CalculateEXPGainedCheckers();
-
-
-
-            //-----------------------find the new ELO of each player
-            //first two are player 1, last two are player 2.
-            int[] newElo = main.gameController.EloSystem.CalculateEloOfPlayers(player1Won, main.gameController.versusAI);
-
-            //find differences
-            int player1Difference = newElo[1] - newElo[0];
-            int player2Difference = newElo[3] - newElo[2];
-
-
-
-
-
-            //get player's accounts, stats, and if the game is vsAI
-            PlayerAccount player1 = main.gameController.player1Account;
-            PlayerAccount player2 = main.gameController.player2Account;
-
-            PlayerStats player1Stats = acc.ReturnPlayerStats(ref player1);
-
-            bool vsAI = main.gameController.EloSystem.getVsAI();
-
-            //if vs AI, dont change player 2 text.
-            if (vsAI)
+            switch (GamePlayed)
             {
-                //---------update player 1 account, and update the AI Elo
-                player1Stats.updateStats(newElo[1], currentTime, expGained[0], player1Won, vsAI, 0);
+                case 0:    //CHECKERS
+                    //find the EXP gain from each player
+                    int[] expGained = levellingSystem.CalculateEXPGainedCheckers();
 
-                //set ELO text
-                if(player1Difference < 0)
-                {
-                    Player1ELOText.Text = player1Difference.ToString();
-                }
-                else
-                {
-                    Player1ELOText.Text = "+" + player1Difference;
-                }
-                Player2ELOText.Text = "N/A";
 
-                //set EXP text
-                Player1EXPText.Text = "+" + expGained[0];
-                Player2EXPText.Text = "N/A";
-            }
-            else
-            {
-                //---------update player 1 adn 2 accounts, update normal Elo.
-                //get player 2's stats
-                PlayerStats player2Stats = acc.ReturnPlayerStats(ref player2);
 
-                //update both accounts
-                player1Stats.updateStats(newElo[1], currentTime, expGained[0], player1Won, vsAI, 0);
-                player2Stats.updateStats(newElo[3], currentTime, expGained[1], !player1Won, vsAI, 0);
+                    //-----------------------find the new ELO of each player
+                    //first two are player 1, last two are player 2.
+                    int[] newElo = main.gameController.EloSystem.CalculateEloOfPlayers(player1Won, main.gameController.versusAI);
 
-                
-                //set ELO text
-                if (player1Difference < 0)
-                {
-                    Player1ELOText.Text = player1Difference.ToString();
-                }
-                else
-                {
-                    Player1ELOText.Text = "+" + player1Difference;
-                }
+                    //find differences
+                    int player1Difference = newElo[1] - newElo[0];
+                    int player2Difference = newElo[3] - newElo[2];
 
-                if (player2Difference < 0)
-                {
-                    Player2ELOText.Text = player2Difference.ToString();
-                }
-                else
-                {
-                    Player2ELOText.Text = "+" + player2Difference;
-                }
 
-                //set EXP text
-                Player1EXPText.Text = "+" + expGained[0];
-                Player2EXPText.Text = "+" + expGained[1];
 
-                //first make sure accounts aren't swapped. Then set main stats.
-                if (main.gameController.AccountsSwapped)
-                {
-                    main._PlayerStats = player2Stats;
-                }
-                else
-                {
-                    main._PlayerStats = player1Stats;
-                }
+
+
+                    //get player's accounts, stats, and if the game is vsAI
+                    PlayerAccount player1 = main.gameController.player1Account;
+                    PlayerAccount player2 = main.gameController.player2Account;
+
+                    PlayerStats player1Stats = acc.ReturnPlayerStats(ref player1);
+
+                    bool vsAI = main.gameController.EloSystem.getVsAI();
+
+                    //if vs AI, dont change player 2 text.
+                    if (vsAI)
+                    {
+                        //---------update player 1 account, and update the AI Elo
+                        player1Stats.updateStats(newElo[1], currentTime, expGained[0], player1Won, vsAI, 0);
+
+                        //set ELO text
+                        if (player1Difference < 0)
+                        {
+                            Player1ELOText.Text = player1Difference.ToString();
+                        }
+                        else
+                        {
+                            Player1ELOText.Text = "+" + player1Difference;
+                        }
+                        Player2ELOText.Text = "N/A";
+
+                        //set EXP text
+                        Player1EXPText.Text = "+" + expGained[0];
+                        Player2EXPText.Text = "N/A";
+                    }
+                    else
+                    {
+                        //---------update player 1 adn 2 accounts, update normal Elo.
+                        //get player 2's stats
+                        PlayerStats player2Stats = acc.ReturnPlayerStats(ref player2);
+
+                        //update both accounts
+                        player1Stats.updateStats(newElo[1], currentTime, expGained[0], player1Won, vsAI, 0);
+                        player2Stats.updateStats(newElo[3], currentTime, expGained[1], !player1Won, vsAI, 0);
+
+
+                        //set ELO text
+                        if (player1Difference < 0)
+                        {
+                            Player1ELOText.Text = player1Difference.ToString();
+                        }
+                        else
+                        {
+                            Player1ELOText.Text = "+" + player1Difference;
+                        }
+
+                        if (player2Difference < 0)
+                        {
+                            Player2ELOText.Text = player2Difference.ToString();
+                        }
+                        else
+                        {
+                            Player2ELOText.Text = "+" + player2Difference;
+                        }
+
+                        //set EXP text
+                        Player1EXPText.Text = "+" + expGained[0];
+                        Player2EXPText.Text = "+" + expGained[1];
+
+                        //first make sure accounts aren't swapped. Then set main stats.
+                        if (main.gameController.AccountsSwapped)
+                        {
+                            main._PlayerStats = player2Stats;
+                        }
+                        else
+                        {
+                            main._PlayerStats = player1Stats;
+                        }
+                    }
+
+                    //clear values to prevent errors.
+                    main.gameController.EloSystem.ClearValues();
+                    main.gameController.EndGame();
+
+                    //------------update the stats in main. [this is in case of an AI game.]
+                    if (!main.gameController.AccountsSwapped)
+                    {
+                        main._PlayerStats = player1Stats;
+
+                    }
+                    break;
+                case 1:      //CONNECT FOUR
+                    Player1ELOText.Text = "0";
+                    Player1EXPText.Text = "0";
+                    Player2ELOText.Text = "0";
+                    Player2EXPText.Text = "0";
+                    break;
+                default:
+                    break;
             }
             
-            //clear values to prevent errors.
-            main.gameController.EloSystem.ClearValues();
-            main.gameController.EndGame();
-
-            //------------update the stats in main. [this is in case of an AI game.]
-            if (!main.gameController.AccountsSwapped)
-            {
-                main._PlayerStats = player1Stats;
-
-            }
 
             this.ShowDialog();
 
-            
 
         }
 

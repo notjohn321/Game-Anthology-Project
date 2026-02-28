@@ -8,14 +8,13 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
-        ShowTitleBar="False"
+        ShowTitleBar="True"
         ShowIconOnTitleBar="False"
         ShowCloseButton="False"
-        ShowMinButton="False"
         ShowMaxRestoreButton="False"
         BorderBrush="Black"
         BorderThickness="5"
-        Title="WinPopUp" Height="400" Width="500">
+        Title="" Height="400" Width="500">
     <Grid>
 
             <Grid>

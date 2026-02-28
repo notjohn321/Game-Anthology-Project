@@ -48,6 +48,9 @@ namespace CSProj.Class_Library.Game.UserControls
         public ListView player2ListView { get; set; }
         public bool DoubleMove { get; set; }
 
+        //conenct four exclusive
+        public List<ConnectFourPiece> winningConnectFourPieces = new List<ConnectFourPiece>();
+
         //ELO
         public ELOSystem EloSystem = new ELOSystem();
 
@@ -160,9 +163,535 @@ namespace CSProj.Class_Library.Game.UserControls
             return -1;
         }
 
-        public int ConnectFourWinCheck() // 0 = Nothing 
+        public bool ConnectFourWinCheck() // false = no win, true = win.
         {
-            return 0;
+            //variables defined by the last move taken
+            ConnectFourPiece piece = (ConnectFourPiece)PreviousMoveList[0];
+            int[] startPosition = piece.getPosition();         //position of last placed piece
+            int[] currentPosition = startPosition;             //used to traverse the grid
+            int piecesInARow = 1;                              //used to count and find wins
+
+            bool player1 = piece.Player1;
+            bool keepChecking = true;                          //used for the do While loops to determine whether to move on or not
+
+            //gridData
+            object[,] gridData = currentGrid.returnGridData();
+
+            winningConnectFourPieces.Add(piece);
+
+            #region HORIZONTAL AXIS CHECKS
+
+            do //checking horizontal axis going Left first
+            {
+                //boundary check
+                if (currentPosition[0]-1 < 0)
+                {
+                    keepChecking = false;
+                    
+                }
+                else
+                {
+                    if (gridData[currentPosition[1], currentPosition[0] - 1].GetType() != typeof(ConnectFourPiece)) 
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece to the left is a connect four piece
+                    {
+
+                        //define piece to the left
+                        ConnectFourPiece pieceToLeft = (ConnectFourPiece)gridData[currentPosition[1], currentPosition[0] - 1];
+                        
+                        //player check
+                        if (pieceToLeft.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece to the left is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceToLeft);
+
+                            //set new starting position at the piece to the left.
+                            currentPosition = pieceToLeft.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+            
+
+            //check for a win
+            if(piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+
+            do //checking horizontal axis going Right
+            {
+                //boundary check
+                if (currentPosition[0] + 1 > 6)
+                {
+                    keepChecking = false;
+
+                }
+                else
+                {
+                    if (gridData[currentPosition[1], currentPosition[0] + 1].GetType() != typeof(ConnectFourPiece))
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece to the right is a connect four piece
+                    {
+
+                        //define piece to the right
+                        ConnectFourPiece pieceToRight = (ConnectFourPiece)gridData[currentPosition[1], currentPosition[0] + 1];
+
+                        //player check
+                        if (pieceToRight.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece to the right is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceToRight);
+
+                            //set new starting position at the piece to the right.
+                            currentPosition = pieceToRight.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+
+            //check for a win
+            if (piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+            #endregion
+
+            //HORIZONTAL AXIS CHECKED, NO WIN MEANS CLEAR VARIABLES.
+            piecesInARow = 1;
+            winningConnectFourPieces.Clear();
+            winningConnectFourPieces.Add(piece); //this is the starting piece
+
+            #region VERTICAL AXIS CHECKS
+
+            do //checking vertical axis going Up first
+            {
+                //boundary check
+                if (currentPosition[1] + 1 > 5)
+                {
+                    keepChecking = false;
+
+                }
+                else
+                {
+                    if (gridData[currentPosition[1] + 1, currentPosition[0]].GetType() != typeof(ConnectFourPiece))
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece above is a connect four piece
+                    {
+
+                        //define piece above
+                        ConnectFourPiece pieceAbove = (ConnectFourPiece)gridData[currentPosition[1]+1, currentPosition[0]];
+
+                        //player check
+                        if (pieceAbove.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece above is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceAbove);
+
+                            //set new starting position at the piece above.
+                            currentPosition = pieceAbove.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+
+
+            //check for a win
+            if (piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+
+            do //checking vertical axis going Down
+            {
+                //boundary check
+                if (currentPosition[1] - 1 < 0)
+                {
+                    keepChecking = false;
+
+                }
+                else
+                {
+                    if (gridData[currentPosition[1]-1, currentPosition[0]].GetType() != typeof(ConnectFourPiece))
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece below is a connect four piece
+                    {
+
+                        //define piece below
+                        ConnectFourPiece pieceBelow = (ConnectFourPiece)gridData[currentPosition[1]-1, currentPosition[0]];
+
+                        //player check
+                        if (pieceBelow.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece below is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceBelow);
+
+                            //set new starting position at the piece below
+                            currentPosition = pieceBelow.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+
+            //check for a win
+            if (piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+            #endregion
+
+            //VERTICAL AXIS CHECKED, NO WIN MEANS CLEAR VARIABLES.
+            piecesInARow = 1;
+            winningConnectFourPieces.Clear();
+            winningConnectFourPieces.Add(piece); //this is the starting piece
+
+
+            #region LEADING DIAGONAL CHECKS [going (up left) & (down right)]
+
+            do //checking up left first
+            {
+                //boundary check
+                if (currentPosition[1] + 1 > 5 || currentPosition[0] - 1 < 0)
+                {
+                    keepChecking = false;
+                }
+                else
+                {
+                    if (gridData[currentPosition[1] + 1, currentPosition[0] - 1].GetType() != typeof(ConnectFourPiece))
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece above is a connect four piece
+                    {
+
+                        //define piece above
+                        ConnectFourPiece pieceAbove = (ConnectFourPiece)gridData[currentPosition[1] + 1, currentPosition[0] - 1];
+
+                        //player check
+                        if (pieceAbove.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece above is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceAbove);
+
+                            //set new starting position at the piece above.
+                            currentPosition = pieceAbove.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+
+
+            //check for a win
+            if (piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+
+            do //checking down right
+            {
+                //boundary check
+                if (currentPosition[1] - 1 < 0 || currentPosition[0] + 1 > 6)
+                {
+                    keepChecking = false;
+                }
+                else
+                {
+                    if (gridData[currentPosition[1] - 1, currentPosition[0] + 1].GetType() != typeof(ConnectFourPiece))
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece below is a connect four piece
+                    {
+
+                        //define piece below
+                        ConnectFourPiece pieceBelow = (ConnectFourPiece)gridData[currentPosition[1] - 1, currentPosition[0] + 1];
+
+                        //player check
+                        if (pieceBelow.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece below is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceBelow);
+
+                            //set new starting position at the piece below
+                            currentPosition = pieceBelow.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+
+            //check for a win
+            if (piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+            #endregion
+
+            //LEADING DIAGONAL CHECKED, NO WIN MEANS CLEAR VARIABLES.
+            piecesInARow = 1;
+            winningConnectFourPieces.Clear();
+            winningConnectFourPieces.Add(piece); //this is the starting piece
+
+
+            #region ALTERNATE DIAGONAL CHECKS [going (up right) & (down left)]
+            do //checking up right first
+            {
+                //boundary check
+                if (currentPosition[1] + 1 > 5 || currentPosition[0] + 1 > 6)
+                {
+                    keepChecking = false;
+                }
+                else
+                {
+                    if (gridData[currentPosition[1] + 1, currentPosition[0] + 1].GetType() != typeof(ConnectFourPiece))
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece above is a connect four piece
+                    {
+
+                        //define piece above
+                        ConnectFourPiece pieceAbove = (ConnectFourPiece)gridData[currentPosition[1] + 1, currentPosition[0] + 1];
+
+                        //player check
+                        if (pieceAbove.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece above is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceAbove);
+
+                            //set new starting position at the piece above.
+                            currentPosition = pieceAbove.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+
+
+            //check for a win
+            if (piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+
+
+            do //checking down left
+            {
+                //boundary check
+                if (currentPosition[1] - 1 < 0 || currentPosition[0] - 1 < 0)
+                {
+                    keepChecking = false;
+                }
+                else
+                {
+                    if (gridData[currentPosition[1] - 1, currentPosition[0] - 1].GetType() != typeof(ConnectFourPiece))
+                    {
+                        //if its not a connect four piece, stop checking
+                        keepChecking = false;
+                    }
+                    else //this runs if the piece below is a connect four piece
+                    {
+
+                        //define piece below
+                        ConnectFourPiece pieceBelow = (ConnectFourPiece)gridData[currentPosition[1] - 1, currentPosition[0] - 1];
+
+                        //player check
+                        if (pieceBelow.Player1 != player1)
+                        {
+                            //if they're not the same player's piece, stop checking
+                            keepChecking = false;
+                        }
+                        else //this runs if the piece below is a connect four piece which is of the same player type
+                        {
+                            piecesInARow++;
+
+                            //add piece to winning moves
+                            winningConnectFourPieces.Add(pieceBelow);
+
+                            //set new starting position at the piece below
+                            currentPosition = pieceBelow.getPosition();
+                        }
+
+                    }
+                }
+
+            } while (keepChecking && piecesInARow != 4);
+
+            //check for a win
+            if (piecesInARow == 4)
+            {
+                ConnectFourUpdateWinningMoves();
+                return true;
+            }
+
+            //update startpos back to the last placed piece
+            currentPosition = startPosition;
+
+            //reset keepChecking
+            keepChecking = true;
+
+            #endregion
+
+            //ALLTERNATE DIAGONAL CHECKED, NO WIN MEANS CLEAR VARIABLES.
+            piecesInARow = 1;
+            winningConnectFourPieces.Clear();
+
+            //NO WIN HAS OCCURED.
+            return false;
+        }
+
+        //updates winning moves list and adds those to gridData
+        private void ConnectFourUpdateWinningMoves()
+        {
+            //gridData
+            object[,] gridData = currentGrid.returnGridData();
+
+            foreach(ConnectFourPiece piece in winningConnectFourPieces)
+            {
+                //alter bool and update gridData
+
+                int[] pos = piece.getPosition();
+
+                piece.SetWinningRow(true);
+
+                gridData[pos[1], pos[0]] = piece;
+
+            }
+
+            //update gridData
+            currentGrid.setGridData(gridData);
         }
 
         //setters
@@ -241,7 +770,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 }
 
                 //go through each piece in the column
-                for (int i = 0; i < PreviousMoveList.Count; i++)
+                for (int i = 0; i < 6; i++)
                 {
                     if (gridData[i, xPos].GetType() == typeof(ConnectFourGridSpace))
                     {
