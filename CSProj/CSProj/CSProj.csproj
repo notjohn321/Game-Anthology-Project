@@ -14,6 +14,7 @@
     <None Remove="Images\Connect Four\ConnectFourGridBack.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBackHighlighted.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBackPreviousMove.png" />
+    <None Remove="Images\Connect Four\ConnectFourGridBackPreviousMoveHighlighted.png" />
     <None Remove="Images\Connect Four\ConnectFourPlayer1.png" />
     <None Remove="Images\Connect Four\ConnectFourPlayer1Highlighted.png" />
     <None Remove="Images\Connect Four\ConnectFourPlayer1PreviousMove.png" />
@@ -96,6 +97,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Connect Four\ConnectFourGridBackPreviousMove.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Connect Four\ConnectFourGridBackPreviousMoveHighlighted.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Connect Four\ConnectFourPlayer1.png">

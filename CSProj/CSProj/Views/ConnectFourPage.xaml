@@ -20,26 +20,7 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
 
-        <ListView Grid.Row="1" x:Name="Player1ListView" Background="Transparent">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Connect Four\ConnectFourPlayer2.png"/>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-
-        <ListView Grid.Row="1" Grid.Column="2" x:Name="Player2ListView" Background="Transparent">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Connect Four\ConnectFourPlayer1.png"/>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-
         <connectfour:GameTimer Grid.Row="0" Grid.Column="1" x:Name="ConnectFourGameTimer" Margin="0,0,0,329" Grid.RowSpan="2"></connectfour:GameTimer>
-
-        <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="0">Pieces P1</Label>
-        <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="2">Pieces P2</Label>
 
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="0" Visibility="Visible" x:Name="Player1TurnTXT" Foreground="IndianRed">Player 1 Turn</Label>
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="2" Visibility="Hidden" x:Name="Player2TurnTXT" Foreground="IndianRed">Player 2 Turn</Label>

@@ -283,27 +283,27 @@ namespace CSProj.Class_Library.Game.UserControls
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourPlayer2Highlighted.png");
                             }
-                            else if(piece.WinningRow && piece.Player1)
+                            else if (piece.WinningRow && piece.Player1)
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourPlayer1WinningPiece.png");
                             }
-                            else if(piece.WinningRow && !piece.Player1)
+                            else if (piece.WinningRow && !piece.Player1)
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourPlayer2WinningPiece.png");
                             }
-                            else if(piece.PreviousMove && piece.Player1)
+                            else if (piece.PreviousMove && piece.Player1)
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourPlayer1PreviousMove.png");
                             }
-                            else if(piece.PreviousMove && !piece.Player1)
+                            else if (piece.PreviousMove && !piece.Player1)
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourPlayer2PreviousMove.png");
                             }
-                            else if(piece.Player1)
+                            else if (piece.Player1)
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourPlayer1.png");
                             }
-                            else if(!piece.Player1)
+                            else if (!piece.Player1)
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourPlayer2.png");
                             }
@@ -321,9 +321,13 @@ namespace CSProj.Class_Library.Game.UserControls
                         {
                             ConnectFourGridSpace piece = (ConnectFourGridSpace)GridData[j,i];
 
-                            if (piece.PreviousMove)
+                            if (piece.PreviousMove && !piece.Highlighted)
                             {
                                 piece.setIcon("Images/Connect Four/ConnectFourGridBackPreviousMove.png");
+                            }
+                            else if(piece.PreviousMove && piece.Highlighted)
+                            {
+                                piece.setIcon("Images/Connect Four/ConnectFourGridBackPreviousMoveHighlighted.png");
                             }
                             else if (piece.Highlighted)
                             {

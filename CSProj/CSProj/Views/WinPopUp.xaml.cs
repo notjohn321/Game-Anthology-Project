@@ -187,11 +187,12 @@ namespace CSProj.Views
 
         public void BackHomeBTN(object sender, RoutedEventArgs e)
         {
+
             //clear the values in gameController
             Main.gameController.EndGame();
 
             //send the user back to the menu page there
-            Main.Dispatcher.BeginInvoke(() => { Main.navigationServiceEx.Navigate(new Uri("Views/CheckersMenuPage.xaml", UriKind.RelativeOrAbsolute)); });
+            Main.Dispatcher.BeginInvoke(() => { Main.navigationServiceEx.Navigate(new Uri("Views/BlankPage.xaml", UriKind.RelativeOrAbsolute)); });
 
             this.Close();
         }

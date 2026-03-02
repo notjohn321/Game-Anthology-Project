@@ -36,10 +36,6 @@ namespace CSProj.Views
             main.gameController.currentGrid = Gridsss;
             main.gameController.currentTimer = ConnectFourGameTimer;
 
-            //set the listviews in gameController
-            main.gameController.player1ListView = Player1ListView;
-            main.gameController.player2ListView = Player2ListView;
-
             //set the Turn Labels
             main.gameController.player1TurnText = Player1TurnTXT;
             main.gameController.player2TurnText = Player2TurnTXT;
