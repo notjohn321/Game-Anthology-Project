@@ -7,20 +7,9 @@ using System.Threading.Tasks;
 
 namespace CSProj.Class_Library.Trees
 {
-    public class CheckersNode
+    public class CheckersNode : AINode
     {
-        //stores the forwards and backwards pointers
-        public int BackwardPointer {  get; set; }
-        public List<int> ForewardsPointer = new List<int>();
         
-        //determines which depth it's at.
-        public int DepthOfNode {  get; set; }
-        //score of the node
-        public int NodeScore { get; set; } = 0;
-
-
-        //also stores the griddata
-        public object[,] gridData {  get; set; }
 
         //stores the moves piece and the space it moved to
         public CheckersPiece movedPiece { get; set; }
