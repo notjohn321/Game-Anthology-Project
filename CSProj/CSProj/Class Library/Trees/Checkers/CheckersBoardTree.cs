@@ -636,12 +636,7 @@ namespace CSProj.Class_Library.Trees
                 }
             }
 
-            
-
             correctMove.ClickedPieceAI(currentThread);
-
-            
-
 
         }
 

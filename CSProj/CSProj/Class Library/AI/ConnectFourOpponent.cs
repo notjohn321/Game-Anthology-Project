@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace CSProj.Class_Library.AI
 {
-    internal class ConnectFourOpponent
+    internal class ConnectFourOpponent : AIOpponent
     {
+        public void CarryOutMove()
+        {
+
+        }
     }
 }
