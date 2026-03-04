@@ -103,5 +103,36 @@ namespace CSProj.Class_Library.Game
 
         }
 
+        public List<ConnectFourGridSpace> FindValidMoves(object[,] gridData)
+        {
+            //this list will return all the valid GridSpaces
+            List<ConnectFourGridSpace> ReturnList = new List<ConnectFourGridSpace>();
+
+            //go through each column
+            for(int i = 0; i < 7; i++)
+            {
+                //go through each space in that column
+                for(int j = 0; j < 6; j++)
+                {
+                    //if the gridData at that position is an empty space
+                    if (gridData[j,i].GetType() == typeof(ConnectFourGridSpace))
+                    {
+                        //add that position to ReturnList
+                        ConnectFourGridSpace validMove = (ConnectFourGridSpace)gridData[j,i];
+
+                        ReturnList.Add(validMove);
+
+                        //stop looking through this column.
+                        j = 6;
+                    }
+
+                }
+            }
+
+            return ReturnList;
+
+        }
+
+
     }
 }
