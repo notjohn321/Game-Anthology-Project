@@ -133,6 +133,10 @@ namespace CSProj.Class_Library.Game
 
         }
 
+        public int FindPiecesAroundPosition(int[] pos, bool player1, int Score)
+        {
+            
+        }
 
     }
 }
