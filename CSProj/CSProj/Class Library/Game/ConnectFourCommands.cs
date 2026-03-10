@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -133,9 +134,176 @@ namespace CSProj.Class_Library.Game
 
         }
 
-        public int FindPiecesAroundPosition(int[] pos, bool player1, int Score)
+        //returns a list of positions of all the pieces around it
+        public List<int[]> FindPiecesAroundPosition(int[] pos, bool player1, int Score)
         {
-            
+            //define list of positions
+            List<int[]> positionList = new List<int[]>();
+
+            //define x and y
+            int x = pos[0];
+            int y = pos[1];
+
+            //get gridData
+            object[,] gridData = main.gameController.currentGrid.returnGridData();
+
+            //check horizontal
+            //input check
+            if (x-1 >= 0)
+            {
+                //LEFT
+                if (gridData[y,x-1].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y,x-1];
+
+                    //check if it's the correct player type
+                    if(piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+            }
+            //input check
+            if(x+1 <= 6)
+            {
+                //RIGHT
+                if (gridData[y, x + 1].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y, x + 1];
+
+                    //check if it's the correct player type
+                    if (piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+            }
+
+            //check vertical
+            if(y-1 >= 0)
+            {
+                //UP
+                if (gridData[y-1, x].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y-1, x];
+
+                    //check if it's the correct player type
+                    if (piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+
+            }
+            if (y + 1 <= 6)
+            {
+                //DOWN
+                if (gridData[y + 1, x].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y + 1, x];
+
+                    //check if it's the correct player type
+                    if (piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+
+            }
+
+            //check diagonals '\'
+            if (y - 1 >= 0 && x-1 >= 0)
+            {
+                //UP LEFT
+                if (gridData[y - 1, x-1].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y - 1, x-1];
+
+                    //check if it's the correct player type
+                    if (piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+
+            }
+            if (y + 1 <= 6 && x+1 <= 6)
+            {
+                //DOWN RIGHT
+                if (gridData[y + 1, x + 1].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y + 1, x + 1];
+
+                    //check if it's the correct player type
+                    if (piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+
+            }
+
+
+            //check diagonals '/'
+            if (y - 1 >= 0 && x + 1 <= 6)
+            {
+                //UP RIGHT
+                if (gridData[y - 1, x + 1].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y - 1, x + 1];
+
+                    //check if it's the correct player type
+                    if (piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+
+            }
+            if (y + 1 <= 6 && x - 1 >= 0)
+            {
+                //DOWN LEFT
+                if (gridData[y + 1, x - 1].GetType() == typeof(ConnectFourPiece))
+                {
+                    //define piece
+                    ConnectFourPiece piece = (ConnectFourPiece)gridData[y + 1, x - 1];
+
+                    //check if it's the correct player type
+                    if (piece.Player1 == player1)
+                    {
+                        //add to position list
+                        positionList.Add(piece.getPosition());
+                    }
+
+                }
+
+            }
+
+
+            return positionList;
+
+
         }
 
     }

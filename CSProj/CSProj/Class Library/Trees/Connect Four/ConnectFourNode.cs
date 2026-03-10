@@ -10,9 +10,13 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 {
     public class ConnectFourNode : AINode
     {
+        ConnectFourCommands connectFourCommands = new ConnectFourCommands();
 
         public void TurnIntoScore(bool player1)
         {
+            //defined for point management
+            List<int[]> PositionsAroundPieces = new List<int[]>();
+
 
             //go through each piece in the grid
             foreach (object space in gridData)
@@ -29,19 +33,18 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                     if(piece.Player1 == player1) //if it matches the player who did the turn...
                     {
                         //check all around and add one to node score for each consecutive piece
+                        PositionsAroundPieces = connectFourCommands.FindPiecesAroundPosition(pos,player1,0);
+                        NodeScore += PositionsAroundPieces.Count;
                     }
                     else
                     {
                         //check all around and minus one for each consecutive piece
+                        PositionsAroundPieces = connectFourCommands.FindPiecesAroundPosition(pos, !player1, 0);
+                        NodeScore -= PositionsAroundPieces.Count;
                     }
                 }       
                 
             }
         }
-
-        //go through each piece in the grid
-        //if its a piece, check all around that piece and add one to the score for each consecutive piece
-        //if its a space, add nothing
-        //if its an enemy piece, check all around and take away one from the score for each consecutive piece.
     }
 }
