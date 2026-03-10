@@ -201,5 +201,10 @@ namespace CSProj.Class_Library.Trees
             return pieces;
         }
 
+        //when you place a piece, count how many there are in a row counting your piece. If there are four, add alot. This one is specific to each move
+        //aka consecutive pieces in column, with a variable to see which player
+        //take the first avaliable game piece in that column
+        //check in all directions and add one to the return score for each piece next to it which is consecutive.
+
     }
 }
