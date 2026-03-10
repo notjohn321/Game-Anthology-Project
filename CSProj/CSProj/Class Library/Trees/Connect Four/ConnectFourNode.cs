@@ -10,7 +10,12 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 {
     public class ConnectFourNode : AINode
     {
+        //class that is used to utilize necessary commands to not overuse code.
         ConnectFourCommands connectFourCommands = new ConnectFourCommands();
+
+        //stores the column which a piece was placed into
+        public ConnectFourGridSpace movedSpace { get; set; }
+
 
         public void TurnIntoScore(bool player1)
         {

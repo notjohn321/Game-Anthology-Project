@@ -24,16 +24,11 @@ namespace CSProj.Class_Library.Trees
 
         public void GenerateTreeThread(int AI_DIFFICULTY)
         {
-
-
             Thread newThread = new Thread(() => GenerateTree(AI_DIFFICULTY));
             newThread.SetApartmentState(ApartmentState.STA);
 
-
-
             currentThread = newThread;
             main.gameController.currentTimer.thread = newThread;
-            
 
             newThread.Start();
             
@@ -218,10 +213,6 @@ namespace CSProj.Class_Library.Trees
                                 if (newNode.NodeScore < 99999)
                                 {
                                     newNode.NodeScore *= -1;
-                                }
-                                else
-                                {
-                                    Console.WriteLine("test");
                                 }
 
                             }
