@@ -89,6 +89,11 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                             newNode.DepthOfNode = Depth;
 
                             //carry out the move virtually and get the gridData from that.
+                            object[,] newGridData = VirtualMove(MoveTree[BackwardsPointer].gridData, Move, Player1);
+
+                            //update that in the NewNode
+                            newNode.gridData = newGridData;
+
 
                             //findNodeTotalScore
 
@@ -160,6 +165,10 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             return newGridData;
         }
 
+        public void FindNodeTotalScore()
+        {
+            //this will carry out virtual wincheck and if there is a win which matches the player's bool then it will
 
+        }
     }
 }
