@@ -106,10 +106,58 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
         public object[,] VirtualMove(object[,] gridData, ConnectFourGridSpace columnToAddTo, bool Player1)
         {
+            //new grid data
+            object[,] newGridData = new object[7, 6];
+
+            //get the x axis value of the column
+            int ColumnXValue = columnToAddTo.getPosition()[0];
+
+            //flag to decide whether to add the new placed peice
+            bool PlacePieceFlag = true;
+
             //Go through grid data and copy over all the pieces
-            //when the second index of gridData matches the first index of the column to add to, check if it is a checkers piece
-            //if it is, go up by one and replace it with a new piece
-            //alter a flag that then prevents any other pieces being altered in that column if a piece has already been added.
+            for(int y = 0; y < 7; y++)
+            {
+                for(int x = 0; x < 6; x++)
+                {
+                    //check if the x matches the column that has been added to
+                    if(x == ColumnXValue && PlacePieceFlag)
+                    {
+                        //check if the gridSpace at this position is a checkersPiece
+                        if (gridData[y,x].GetType() == typeof(ConnectFourPiece))
+                        {
+                            int[] newPos = { x, y-1 };
+                            //replace the piece above this with a connect four piece 
+                            //make a new piece
+                            if (Player1)
+                            {
+                                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true,false);
+                                piece.setPosition(newPos);
+
+                                newGridData[y - 1, x] = piece;
+                            }
+                            else
+                            {
+                                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, false);
+                                piece.setPosition(newPos);
+
+                                newGridData[y-1,x] = piece; 
+
+                                
+                            }
+
+                            PlacePieceFlag = false;
+                            
+                        }
+                        else
+                        {
+                            newGridData[y, x] = gridData[y, x];
+                        }
+                    }
+                }
+            }
+
+            return newGridData;
         }
 
 
