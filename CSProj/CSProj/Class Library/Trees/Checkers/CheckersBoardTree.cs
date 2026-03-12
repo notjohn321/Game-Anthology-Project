@@ -563,6 +563,8 @@ namespace CSProj.Class_Library.Trees
                 } while (!EndNode);
             }
             
+            //I HAVE TO COPY FROM HERE ONWARDS!!!!!!!!!
+
             //make a list of all the first movement nodes
             foreach(CheckersNode node in MoveTree)
             {

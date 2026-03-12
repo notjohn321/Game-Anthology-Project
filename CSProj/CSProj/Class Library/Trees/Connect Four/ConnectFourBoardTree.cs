@@ -52,6 +52,11 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
             MoveTree.Add(rootNode);
 
+
+            //depth 0 ; AI's move.
+            CreateNodes(gridData, false, 0, 0);
+            //-------------------------------------------------VERY EASY DEPTH ENDS HERE
+
         }
 
         public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int Depth)
@@ -89,17 +94,18 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                             newNode.DepthOfNode = Depth;
 
                             //carry out the move virtually and get the gridData from that.
-                            object[,] newGridData = VirtualMove(MoveTree[BackwardsPointer].gridData, Move, Player1);
+                            object[,] newGridData = VirtualMove(MoveTree[BackwardsPointer].gridData, Move, Player1, newNode);
+
 
                             //update that in the NewNode
                             newNode.gridData = newGridData;
 
 
-                            //findNodeTotalScore
-
-                            //wincheck
+                            //findNodeTotalScore / wincheck
+                            FindNodeTotalScore(newNode);
 
                             //add to the list
+                            MoveTree.Add(newNode);
 
                         }
                     }
@@ -107,9 +113,18 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             }
 
             //add forwards pointers for each move
+            for (int i = 0; i < MoveTree.Count; i++)
+            {
+                //make sure we're looking at the right moves
+                if (MoveTree[i].BackwardPointer == BackwardsPointer)
+                {
+                    //add that as a forwards pointer
+                    MoveTree[BackwardsPointer].ForewardsPointer.Add(i);
+                }
+            }
         }
 
-        public object[,] VirtualMove(object[,] gridData, ConnectFourGridSpace columnToAddTo, bool Player1)
+        public object[,] VirtualMove(object[,] gridData, ConnectFourGridSpace columnToAddTo, bool Player1, ConnectFourNode lastNode)
         {
             //new grid data
             object[,] newGridData = new object[7, 6];
@@ -140,15 +155,21 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                                 piece.setPosition(newPos);
 
                                 newGridData[y - 1, x] = piece;
+
+                                //add this new piece to the movedPiece in the node
+                                lastNode.movedPiece = piece;
                             }
                             else
                             {
                                 ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, false);
                                 piece.setPosition(newPos);
 
-                                newGridData[y-1,x] = piece; 
+                                newGridData[y-1,x] = piece;
 
-                                
+                                //add this new piece to the movedPiece in the node
+                                lastNode.movedPiece = piece;
+
+
                             }
 
                             PlacePieceFlag = false;
@@ -165,9 +186,84 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             return newGridData;
         }
 
-        public void FindNodeTotalScore()
+        //carries out a virtual wincheck to determine the score
+        public void FindNodeTotalScore(ConnectFourNode lastNode)
         {
-            //this will carry out virtual wincheck and if there is a win which matches the player's bool then it will
+
+            //add the last node to the previousMoveList
+            main.gameController.AddToPreviousMoves(lastNode.movedPiece);
+
+            //carry out wincheck
+            if (main.gameController.ConnectFourWinCheck())
+            {
+                //check if it's the AIs piece by checking the previous node player bool
+                if (lastNode.movedPiece.Player1) //player
+                {
+                    lastNode.NodeScore -= 99999;
+                }
+                else                             //AI
+                {
+                    lastNode.NodeScore += 99999;
+                }
+            }
+            
+            //clear winningConnectFourPieces
+            main.gameController.winningConnectFourPieces.Clear();
+
+
+        }
+
+        public void CarryOutBestMove()
+        {
+            int topScore = -9999999;
+            int currentScore = 0;
+            int NodesTraversed = 0;
+
+            bool EndNode = false;
+
+            ConnectFourGridSpace BestSpace = null;
+            Random r = new Random();
+
+            List<ConnectFourNode> AIMoveList = new List<ConnectFourNode>();
+
+            //Difficulty stuff go here
+
+            //end here
+
+            //this updates the scores to be averages of the moves to figure out which one is the best    
+            //start backwards
+            for (int i = MoveTree.Count - 1; i > 0; i--)
+            {
+                ConnectFourNode currentNode = MoveTree[i];
+                NodesTraversed = 0;
+                currentScore = 0;
+
+                //do until you're at the root node
+                do
+                {
+                    currentScore += currentNode.NodeScore;
+                    NodesTraversed++;
+
+                    //if you're at the end node
+                    if (MoveTree[currentNode.BackwardPointer].BackwardPointer == -1)
+                    {
+                        //stop the loop
+                        EndNode = true;
+                        //set its score to the average of that branch
+                        int averageScore = currentScore / NodesTraversed;
+
+                        //add that score to the node just above the root node
+                        currentNode.NodeScore += averageScore;
+
+
+                    }
+                    currentNode = MoveTree[currentNode.BackwardPointer];
+
+
+                } while (!EndNode);
+            }
+
+
 
         }
     }

@@ -15,6 +15,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
         //stores the column which a piece was placed into
         public ConnectFourGridSpace movedSpace { get; set; }
+        public ConnectFourPiece movedPiece { get; set; }
 
 
         public void TurnIntoScore(bool player1)
