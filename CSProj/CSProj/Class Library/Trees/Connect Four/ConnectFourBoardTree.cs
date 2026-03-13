@@ -12,7 +12,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
     {
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
         private ConnectFourCommands connectFourCommands = new ConnectFourCommands();
-        private object[,] gridData {  get; set; }
+        private object[,] gridData { get; set; }
 
         //will contain the nodes
         List<ConnectFourNode> MoveTree = new List<ConnectFourNode>();
@@ -57,59 +57,42 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             CreateNodes(gridData, false, 0, 0);
             //-------------------------------------------------VERY EASY DEPTH ENDS HERE
 
+            CarryOutBestMove();
+
         }
 
         public void CreateNodes(object[,] gridData, bool Player1, int BackwardsPointer, int Depth)
         {
-            foreach (object piece in gridData)
+
+            //find all the avaliable spaces to move in
+            List<ConnectFourGridSpace> validMoves = new List<ConnectFourGridSpace>();
+            validMoves = connectFourCommands.FindValidMoves(gridData);
+
+            //go through each valid move
+            foreach (ConnectFourGridSpace Move in validMoves)
             {
-                //make srue the piece is a connect four piece
-                if(piece.GetType() == typeof(ConnectFourPiece))
-                {
-                    //cast to connect four piece
-                    ConnectFourPiece c4_piece = (ConnectFourPiece)piece;
+                // ----------------- INITIAL SCORE FINDER -------------
 
-                    //make sure it's the player's piece
-                    if(c4_piece.Player1 == Player1)
-                    {
-                        //get the start position
-                        int[] startPos = c4_piece.getPosition();
+                //make a node from the existing data
+                ConnectFourNode newNode = new ConnectFourNode();
+                newNode.BackwardPointer = BackwardsPointer;
+                newNode.movedSpace = Move;
+                newNode.DepthOfNode = Depth;
 
-                        //find all the avaliable spaces to move in
-                        List<ConnectFourGridSpace> validMoves = new List<ConnectFourGridSpace>();
-                        validMoves = connectFourCommands.FindValidMoves(gridData);
-
-                        //go through each valid move
-                        foreach(ConnectFourGridSpace Move in validMoves)
-                        {
-                            // ----------------- INITIAL SCORE FINDER -------------
-
-                            //undo the move that just occured
-                            c4_piece.setPosition(startPos);
-
-                            //make a node from the existing data
-                            ConnectFourNode newNode = new ConnectFourNode();
-                            newNode.BackwardPointer = BackwardsPointer;
-                            newNode.movedSpace = Move;
-                            newNode.DepthOfNode = Depth;
-
-                            //carry out the move virtually and get the gridData from that.
-                            object[,] newGridData = VirtualMove(MoveTree[BackwardsPointer].gridData, Move, Player1, newNode);
+                //carry out the move virtually and get the gridData from that.
+                object[,] newGridData = VirtualMove(MoveTree[BackwardsPointer].gridData, Move, Player1, newNode);
 
 
-                            //update that in the NewNode
-                            newNode.gridData = newGridData;
+                //update that in the NewNode
+                newNode.gridData = newGridData;
 
 
-                            //findNodeTotalScore / wincheck
-                            FindNodeTotalScore(newNode);
+                //findNodeTotalScore / wincheck
+                FindNodeTotalScore(newNode);
 
-                            //add to the list
-                            MoveTree.Add(newNode);
+                //add to the list
+                MoveTree.Add(newNode);
 
-                        }
-                    }
-                }
             }
 
             //add forwards pointers for each move
@@ -127,7 +110,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
         public object[,] VirtualMove(object[,] gridData, ConnectFourGridSpace columnToAddTo, bool Player1, ConnectFourNode lastNode)
         {
             //new grid data
-            object[,] newGridData = new object[7, 6];
+            object[,] newGridData = new object[6, 7];
 
             //get the x axis value of the column
             int ColumnXValue = columnToAddTo.getPosition()[0];
@@ -136,22 +119,22 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             bool PlacePieceFlag = true;
 
             //Go through grid data and copy over all the pieces
-            for(int y = 0; y < 7; y++)
+            for (int y = 0; y < 6; y++)
             {
-                for(int x = 0; x < 6; x++)
+                for (int x = 0; x < 5; x++)
                 {
                     //check if the x matches the column that has been added to
-                    if(x == ColumnXValue && PlacePieceFlag)
+                    if (x == ColumnXValue && PlacePieceFlag)
                     {
                         //check if the gridSpace at this position is a checkersPiece
-                        if (gridData[y,x].GetType() == typeof(ConnectFourPiece))
+                        if (gridData[y, x].GetType() == typeof(ConnectFourPiece))
                         {
-                            int[] newPos = { x, y-1 };
+                            int[] newPos = { x, y - 1 };
                             //replace the piece above this with a connect four piece 
                             //make a new piece
                             if (Player1)
                             {
-                                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true,false);
+                                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true, false);
                                 piece.setPosition(newPos);
 
                                 newGridData[y - 1, x] = piece;
@@ -164,7 +147,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                                 ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, false);
                                 piece.setPosition(newPos);
 
-                                newGridData[y-1,x] = piece;
+                                newGridData[y - 1, x] = piece;
 
                                 //add this new piece to the movedPiece in the node
                                 lastNode.movedPiece = piece;
@@ -173,12 +156,16 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                             }
 
                             PlacePieceFlag = false;
-                            
+
                         }
                         else
                         {
                             newGridData[y, x] = gridData[y, x];
                         }
+                    }
+                    else
+                    {
+                        newGridData[y, x] = gridData[y, x];
                     }
                 }
             }
@@ -206,7 +193,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                     lastNode.NodeScore += 99999;
                 }
             }
-            
+
             //clear winningConnectFourPieces
             main.gameController.winningConnectFourPieces.Clear();
 
@@ -261,10 +248,59 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
 
                 } while (!EndNode);
+
+                //make a list of all the first movement nodes
+                foreach (ConnectFourNode node in MoveTree)
+                {
+                    //make sure you're looking at depth 0
+                    if (node.BackwardPointer == 0)
+                    {
+                        //add to AI move list
+                        AIMoveList.Add(node);
+                    }
+                }
+
+                //sort them by score, with best move being at index 0 
+                AIMoveList = InsertionSortList(AIMoveList);
+
+                //bias and value stuff
+
+                //end here
+
+
+
+                //play index 0 each time
+                int indexOfMove = 0;
+
+                //select best space
+                BestSpace = AIMoveList[indexOfMove].movedSpace;
+
+                BestSpace.ClickedPieceAI();
+
             }
-
-
-
         }
+
+        private List<ConnectFourNode> InsertionSortList(List<ConnectFourNode> nodeList)
+        {
+            //starts at 0 and goes right
+            for (int i = 0; i < nodeList.Count - 1; i++)
+            {
+                //starts at right and goes left
+                for (int j = i + 1; j > 0; j--)
+                {
+                    //swap if the element at j-1 is < element at j
+                    if (nodeList[j - 1].NodeScore < nodeList[j].NodeScore)
+                    {
+                        ConnectFourNode temp = nodeList[j - 1];
+                        nodeList[j - 1] = nodeList[j];
+                        nodeList[j] = temp;
+                    }
+                }
+            }
+            return nodeList;
+        }
+
+
     }
 }
+

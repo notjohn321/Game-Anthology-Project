@@ -72,8 +72,8 @@ namespace CSProj.Views
         public void PlayAIEasyBTN(object sender, RoutedEventArgs e)
         {
             //sets elo to 220 and finds difficulty
-            main.gameController.CheckersOpp.setELO(220);
-            main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.setELO(220);
+            //main.gameController.ConnectFourOpp.findDifficulty();
 
             PlayAI();
         }
@@ -81,8 +81,8 @@ namespace CSProj.Views
         public void PlayAIMediumBTN(object sender, RoutedEventArgs e)
         {
             //sets elo to 375 and finds difficulty
-            main.gameController.CheckersOpp.setELO(375);
-            main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.setELO(375);
+            //main.gameController.CheckersOpp.findDifficulty();
 
             PlayAI();
         }
@@ -90,8 +90,8 @@ namespace CSProj.Views
         public void PlayAIHardBTN(object sender, RoutedEventArgs e)
         {
             //sets elo to 600 and finds difficulty
-            main.gameController.CheckersOpp.setELO(600);
-            main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.setELO(600);
+            //main.gameController.CheckersOpp.findDifficulty();
 
             PlayAI();
         }
@@ -99,8 +99,8 @@ namespace CSProj.Views
         public void PlayAIDifficultyBTN(object sender, RoutedEventArgs e)
         {
             //sets elo to the value of the difficulty slider and finds difficulty
-            main.gameController.CheckersOpp.setELO((int)DifficultySlider.Value);
-            main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.setELO((int)DifficultySlider.Value);
+            //main.gameController.CheckersOpp.findDifficulty();
 
             PlayAI();
 
@@ -109,9 +109,9 @@ namespace CSProj.Views
         public void PlayAIEloBTN(object sender, RoutedEventArgs e)
         {
             //sets elo to the players ELO and finds difficulty    
-            main.gameController.CheckersOpp.setELO((int)main._PlayerStats.ELO[1]);
+            main.gameController.ConnectFourOpp.setELO((int)main._PlayerStats.ELO[1]);
             main.gameController.setGameInProgress(false);
-            main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.findDifficulty();
             PlayAI();
         }
 

@@ -56,7 +56,7 @@ namespace CSProj.Class_Library.Game.UserControls
 
         //AI
         public CheckersOpponent CheckersOpp = new CheckersOpponent();
-
+        public ConnectFourOpponent ConnectFourOpp = new ConnectFourOpponent();
 
         //constructors and methods
         public GameController()
@@ -89,7 +89,16 @@ namespace CSProj.Class_Library.Game.UserControls
                 //if you're playing against an AI, carry out an AI move.
                 if (versusAI)
                 {
-                    CheckersOpp.MovePiece();
+                    switch (WhichGame)
+                    {
+                        case 0:
+                            CheckersOpp.MovePiece();
+                            break;
+                        case 1:
+                            ConnectFourOpp.CarryOutMove();
+                            break;
+
+                    }
                 }
             }
             else
