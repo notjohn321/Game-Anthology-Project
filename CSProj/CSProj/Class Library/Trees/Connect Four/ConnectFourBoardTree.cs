@@ -13,6 +13,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
         private ConnectFourCommands connectFourCommands = new ConnectFourCommands();
         private object[,] gridData { get; set; }
+        private int AI_DIFFICULTY;
 
         //will contain the nodes
         List<ConnectFourNode> MoveTree = new List<ConnectFourNode>();
@@ -25,7 +26,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
         {
         }
 
-        public void GenerateTree()
+        public void GenerateTree(int AI_DIFFICULTY)
         {
             //pick random time between 0.5 to 1 second
             int milliseconds = 0;
@@ -36,6 +37,9 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
             //wait for that amount of time
             Thread.Sleep(milliseconds);
+
+            //set the difficulty
+            this.AI_DIFFICULTY = AI_DIFFICULTY;
 
             //clear MoveTree
             MoveTree.Clear();
@@ -55,7 +59,79 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
             //depth 0 ; AI's move.
             CreateNodes(gridData, false, 0, 0);
+
             //-------------------------------------------------VERY EASY DEPTH ENDS HERE
+            //predict player
+            if (AI_DIFFICULTY > 0)
+            {
+                int bound = MoveTree.Count;
+                for (int i = 0; i < bound; i++)
+                {
+                    ConnectFourNode node = MoveTree[i];
+
+                    if (node.DepthOfNode == 0)
+                    {
+                        //predict moves from that node
+                        CreateNodes(node.gridData, true, i, 1);
+                    }
+                }
+            }
+            //-------------------------------------------------EASY DEPTH ENDS HERE
+
+            Console.Write("");
+
+            //AI move
+            if (AI_DIFFICULTY > 1)
+            {
+                int bound = MoveTree.Count;
+                //go through each move that has a depth of 1
+                for (int i = 0; i < bound; i++)
+                {
+                    ConnectFourNode node = MoveTree[i];
+
+                    if (node.DepthOfNode == 1)
+                    {
+                        //make nodes for that node
+                        CreateNodes(node.gridData, false, i, 2);
+                    }
+                }
+            }
+
+            //-------------------------------------------------MEDIUM DEPTH ENDS HERE
+
+            //player move
+            if (AI_DIFFICULTY > 2)
+            {
+                int bound = MoveTree.Count;
+                //go through each move that has a depth of 2
+                for (int i = 0; i < bound; i++)
+                {
+                    ConnectFourNode node = MoveTree[i];
+
+                    if (node.DepthOfNode == 2)
+                    {
+                        CreateNodes(node.gridData, true, i, 3);
+
+                    }
+                }
+            }
+
+            //-------------------------------------------------HARD DEPTH ENDS HERE
+            if (AI_DIFFICULTY > 3)
+            {
+                int bound = MoveTree.Count;
+                //go through each move that has a depth of 3
+                for (int i = 0; i < bound; i++)
+                {
+                    ConnectFourNode node = MoveTree[i];
+
+                    if (node.DepthOfNode == 3)
+                    {
+                        CreateNodes(node.gridData, false, i, 4);
+                    }
+                }
+            }
+            //-------------------------------------------------DIFFICULT DEPTH ENDS HERE
 
             CarryOutBestMove();
 
@@ -206,9 +282,19 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
             List<ConnectFourNode> AIMoveList = new List<ConnectFourNode>();
 
-            //Difficulty stuff go here
+            //difficulty biases
+            float[] difficultyBias =
+            {
+                0.00f,    //really easy
+                0.20f,    //easy
+                0.50f,   //medium
+                0.70f,   //hard
+                0.85f,   //difficult
+                1.0f     //really difficult
+            };
 
-            //end here
+            //find the bias we'll be using
+            float bias = difficultyBias[AI_DIFFICULTY];
 
             //this updates the scores to be averages of the moves to figure out which one is the best    
             //start backwards
@@ -258,14 +344,32 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             //sort them by score, with best move being at index 0 
             AIMoveList = InsertionSortList(AIMoveList);
 
-            //bias and value stuff
+            //finds the value from the bias
+            float value = (-1 * MathF.Pow((float)Math.E, 0.7f * bias)) + 2;
 
-            //end here
+            //clamp value between 0 and 1
+            if (value < 0)
+            {
+                value = 0;
+            }
+            else if (value > 1)
+            {
+                value = 1;
+            }
 
+            //converts to int
+            int indexOfMove = (int)(value * AIMoveList.Count);
 
+            //clamp value
+            if (indexOfMove >= AIMoveList.Count)
+            {
+                indexOfMove = AIMoveList.Count - 1;
+            }
+            else if (indexOfMove < 0)
+            {
+                indexOfMove = 0;
+            }
 
-            //play index 0 each time
-            int indexOfMove = 0;
 
             //select best space
             BestSpace = AIMoveList[indexOfMove].movedSpace;
