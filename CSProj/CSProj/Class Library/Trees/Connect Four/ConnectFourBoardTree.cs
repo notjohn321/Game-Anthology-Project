@@ -115,59 +115,52 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             //get the x axis value of the column
             int ColumnXValue = columnToAddTo.getPosition()[0];
 
-            //flag to decide whether to add the new placed peice
-            bool PlacePieceFlag = true;
-
-            //Go through grid data and copy over all the pieces
-            for (int y = 0; y < 6; y++)
+            //copy over each value
+            for(int y = 0; y<6; y++)
             {
-                for (int x = 0; x < 5; x++)
+                for (int x = 0; x < 7; x++)
                 {
-                    //check if the x matches the column that has been added to
-                    if (x == ColumnXValue && PlacePieceFlag)
-                    {
-                        //check if the gridSpace at this position is a checkersPiece
-                        if (gridData[y, x].GetType() == typeof(ConnectFourPiece))
-                        {
-                            int[] newPos = { x, y - 1 };
-                            //replace the piece above this with a connect four piece 
-                            //make a new piece
-                            if (Player1)
-                            {
-                                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true, false);
-                                piece.setPosition(newPos);
-
-                                newGridData[y - 1, x] = piece;
-
-                                //add this new piece to the movedPiece in the node
-                                lastNode.movedPiece = piece;
-                            }
-                            else
-                            {
-                                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, false);
-                                piece.setPosition(newPos);
-
-                                newGridData[y - 1, x] = piece;
-
-                                //add this new piece to the movedPiece in the node
-                                lastNode.movedPiece = piece;
-
-
-                            }
-
-                            PlacePieceFlag = false;
-
-                        }
-                        else
-                        {
-                            newGridData[y, x] = gridData[y, x];
-                        }
-                    }
-                    else
-                    {
-                        newGridData[y, x] = gridData[y, x];
-                    }
+                    newGridData[y,x] = gridData[y,x];
                 }
+            }
+
+            //add a piece:
+            //variables
+            int lastAvaliableSpace = -1;
+
+            //go through the column from top to bottom until you find the last free space
+            for (int i = 0; i < 6; i++)
+            {
+                if (gridData[i, ColumnXValue].GetType() == typeof(ConnectFourGridSpace))
+                {
+                    //set the index to the positon that is free
+                    lastAvaliableSpace = i;
+                }
+                else
+                {
+                    //this is done to end the for loop.
+                    i = 6;
+                }
+            }
+
+            //if it is not full, place a piece of the right player type in that spot in gridData and refresh board
+            if (main.gameController.ReturnIfPlayer1Turn()) //player 1
+            {
+                //define a new piece and set its position
+                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true, true);
+                piece.setPosition(new int[2] { ColumnXValue, lastAvaliableSpace });
+
+                //set that piece in gridData
+                newGridData[lastAvaliableSpace, ColumnXValue] = piece;
+            }
+            else
+            {
+                //define a new piece and set its position
+                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, true);
+                piece.setPosition(new int[2] { ColumnXValue, lastAvaliableSpace });
+
+                //set that piece in gridData
+                newGridData[lastAvaliableSpace, ColumnXValue] = piece;
             }
 
             return newGridData;
@@ -249,35 +242,35 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
                 } while (!EndNode);
 
-                //make a list of all the first movement nodes
-                foreach (ConnectFourNode node in MoveTree)
-                {
-                    //make sure you're looking at depth 0
-                    if (node.BackwardPointer == 0)
-                    {
-                        //add to AI move list
-                        AIMoveList.Add(node);
-                    }
-                }
-
-                //sort them by score, with best move being at index 0 
-                AIMoveList = InsertionSortList(AIMoveList);
-
-                //bias and value stuff
-
-                //end here
-
-
-
-                //play index 0 each time
-                int indexOfMove = 0;
-
-                //select best space
-                BestSpace = AIMoveList[indexOfMove].movedSpace;
-
-                BestSpace.ClickedPieceAI();
-
             }
+
+            //make a list of all the first movement nodes
+            foreach (ConnectFourNode node in MoveTree)
+            {
+                //make sure you're looking at depth 0
+                if (node.BackwardPointer == 0)
+                {
+                    //add to AI move list
+                    AIMoveList.Add(node);
+                }
+            }
+
+            //sort them by score, with best move being at index 0 
+            AIMoveList = InsertionSortList(AIMoveList);
+
+            //bias and value stuff
+
+            //end here
+
+
+
+            //play index 0 each time
+            int indexOfMove = 0;
+
+            //select best space
+            BestSpace = AIMoveList[indexOfMove].movedSpace;
+
+            BestSpace.ClickedPieceAI();
         }
 
         private List<ConnectFourNode> InsertionSortList(List<ConnectFourNode> nodeList)

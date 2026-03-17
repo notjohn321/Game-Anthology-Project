@@ -54,11 +54,25 @@ namespace CSProj.Class_Library.Game
             else
             {
                 //define a new piece and set its position
-                ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, true);
-                piece.setPosition(new int[2] { posX, lastAvaliableSpace });
+                if (main.gameController.versusAI)
+                {
+                    //if VS AI, dont highlight it
+                    ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, false);
+                    piece.setPosition(new int[2] { posX, lastAvaliableSpace });
 
-                //set that piece in gridData
-                gridData[lastAvaliableSpace, posX] = piece;
+                    //set that piece in gridData
+                    gridData[lastAvaliableSpace, posX] = piece;
+                }
+                else
+                {
+                    ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, true);
+                    piece.setPosition(new int[2] { posX, lastAvaliableSpace });
+
+                    //set that piece in gridData
+                    gridData[lastAvaliableSpace, posX] = piece;
+                }
+
+
             }
 
             //set grid data

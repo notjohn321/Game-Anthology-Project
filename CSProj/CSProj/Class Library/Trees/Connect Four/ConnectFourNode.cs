@@ -23,6 +23,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             //defined for point management
             List<int[]> PositionsAroundPieces = new List<int[]>();
 
+            
 
             //go through each piece in the grid
             foreach (object space in gridData)

@@ -37,6 +37,8 @@ namespace CSProj.Class_Library.Game
 
         public void ClickedPieceAI()
         {
+            bool full = connectFourCmds.AddPieceToColumn(getPosition()[0]);
+
             //clear past previous moves
             main.gameController.ClearPreviousMoves();
 
