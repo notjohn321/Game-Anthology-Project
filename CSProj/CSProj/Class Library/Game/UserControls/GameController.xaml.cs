@@ -172,7 +172,7 @@ namespace CSProj.Class_Library.Game.UserControls
             return -1;
         }
 
-        public bool ConnectFourWinCheck() // false = no win, true = win.
+        public bool ConnectFourWinCheck(object[,] gridData) // false = no win, true = win.
         {
             //variables defined by the last move taken
             ConnectFourPiece piece = (ConnectFourPiece)PreviousMoveList[0];
@@ -182,9 +182,6 @@ namespace CSProj.Class_Library.Game.UserControls
 
             bool player1 = piece.Player1;
             bool keepChecking = true;                          //used for the do While loops to determine whether to move on or not
-
-            //gridData
-            object[,] gridData = currentGrid.returnGridData();
 
             winningConnectFourPieces.Add(piece);
 
@@ -680,6 +677,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //NO WIN HAS OCCURED.
             return false;
         }
+
 
         //updates winning moves list and adds those to gridData
         private void ConnectFourUpdateWinningMoves()

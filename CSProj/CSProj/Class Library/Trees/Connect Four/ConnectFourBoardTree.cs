@@ -162,6 +162,8 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                 //update that in the NewNode
                 newNode.gridData = newGridData;
 
+                //node score initial find
+                newNode.TurnIntoScore(Player1);
 
                 //findNodeTotalScore / wincheck
                 FindNodeTotalScore(newNode);
@@ -250,7 +252,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             main.gameController.AddToPreviousMoves(lastNode.movedPiece);
 
             //carry out wincheck
-            if (main.gameController.ConnectFourWinCheck())
+            if (main.gameController.ConnectFourWinCheck(lastNode.gridData))
             {
                 //check if it's the AIs piece by checking the previous node player bool
                 if (lastNode.movedPiece.Player1) //player

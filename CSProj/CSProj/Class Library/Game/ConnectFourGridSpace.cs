@@ -46,7 +46,7 @@ namespace CSProj.Class_Library.Game
             connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
 
 
-            if (main.gameController.ConnectFourWinCheck())  //if that move resulted in a win...
+            if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData()))  //if that move resulted in a win...
             {
                 //display winning moves
                 main.gameController.currentGrid.RefreshBoard();
@@ -94,7 +94,7 @@ namespace CSProj.Class_Library.Game
                 connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
 
 
-                if (main.gameController.ConnectFourWinCheck())  //if that move resulted in a win...
+                if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData()))  //if that move resulted in a win...
                 {
                     //display winning moves
                     main.gameController.currentGrid.RefreshBoard();

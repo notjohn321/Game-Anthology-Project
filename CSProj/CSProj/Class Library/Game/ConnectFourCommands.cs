@@ -218,7 +218,7 @@ namespace CSProj.Class_Library.Game
                 }
 
             }
-            if (y + 1 <= 6)
+            if (y + 1 <= 5)
             {
                 //DOWN
                 if (gridData[y + 1, x].GetType() == typeof(ConnectFourPiece))
@@ -256,7 +256,7 @@ namespace CSProj.Class_Library.Game
                 }
 
             }
-            if (y + 1 <= 6 && x+1 <= 6)
+            if (y + 1 <= 5 && x+1 <= 6)
             {
                 //DOWN RIGHT
                 if (gridData[y + 1, x + 1].GetType() == typeof(ConnectFourPiece))
@@ -295,7 +295,7 @@ namespace CSProj.Class_Library.Game
                 }
 
             }
-            if (y + 1 <= 6 && x - 1 >= 0)
+            if (y + 1 <= 5 && x - 1 >= 0)
             {
                 //DOWN LEFT
                 if (gridData[y + 1, x - 1].GetType() == typeof(ConnectFourPiece))
