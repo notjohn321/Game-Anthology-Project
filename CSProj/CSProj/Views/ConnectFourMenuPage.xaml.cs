@@ -73,7 +73,7 @@ namespace CSProj.Views
         {
             //sets elo to 220 and finds difficulty
             main.gameController.ConnectFourOpp.setELO(220);
-            //main.gameController.ConnectFourOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.findDifficulty();
 
             PlayAI();
         }
@@ -82,7 +82,7 @@ namespace CSProj.Views
         {
             //sets elo to 375 and finds difficulty
             main.gameController.ConnectFourOpp.setELO(375);
-            //main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.findDifficulty();
 
             PlayAI();
         }
@@ -91,7 +91,7 @@ namespace CSProj.Views
         {
             //sets elo to 600 and finds difficulty
             main.gameController.ConnectFourOpp.setELO(600);
-            //main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.findDifficulty();
 
             PlayAI();
         }
@@ -100,7 +100,7 @@ namespace CSProj.Views
         {
             //sets elo to the value of the difficulty slider and finds difficulty
             main.gameController.ConnectFourOpp.setELO((int)DifficultySlider.Value);
-            //main.gameController.CheckersOpp.findDifficulty();
+            main.gameController.ConnectFourOpp.findDifficulty();
 
             PlayAI();
 

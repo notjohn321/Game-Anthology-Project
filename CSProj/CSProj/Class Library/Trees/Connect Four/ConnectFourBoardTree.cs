@@ -129,7 +129,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
                     {
                         CreateNodes(node.gridData, false, i, 4);
                     }
-                }
+                } 
             }
             //-------------------------------------------------DIFFICULT DEPTH ENDS HERE
 
