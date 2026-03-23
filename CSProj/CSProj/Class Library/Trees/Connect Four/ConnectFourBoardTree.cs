@@ -11,7 +11,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
     public class ConnectFourBoardTree
     {
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
-        private ConnectFourCommands connectFourCommands = new ConnectFourCommands();
+        private ConnectFourCommands connectFourCommands;
         private object[,] gridData { get; set; }
         private int AI_DIFFICULTY;
 
@@ -22,8 +22,19 @@ namespace CSProj.Class_Library.Trees.Connect_Four
         private Thread currentThread { get; set; }
 
         //starts the async process
-        public void GenerateTreeThread()
+        public ConnectFourBoardTree()
         {
+            connectFourCommands = new ConnectFourCommands(main);
+        }
+        public void GenerateTreeThread(int AI_DIFFICULTY)
+        {
+            Thread newThread = new Thread(() => GenerateTree(AI_DIFFICULTY));
+            newThread.SetApartmentState(ApartmentState.STA);
+
+            currentThread = newThread;
+            main.gameController.currentTimer.thread = newThread;
+
+            newThread.Start();
         }
 
         public void GenerateTree(int AI_DIFFICULTY)
@@ -222,7 +233,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             }
 
             //if it is not full, place a piece of the right player type in that spot in gridData and refresh board
-            if (main.gameController.ReturnIfPlayer1Turn()) //player 1
+            if (Player1) //player 1
             {
                 //define a new piece and set its position
                 ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true, true);
@@ -230,6 +241,9 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
                 //set that piece in gridData
                 newGridData[lastAvaliableSpace, ColumnXValue] = piece;
+
+                //add that piece to the lastNode's movedPiece value.
+                lastNode.movedPiece = piece;
             }
             else
             {
@@ -239,6 +253,9 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
                 //set that piece in gridData
                 newGridData[lastAvaliableSpace, ColumnXValue] = piece;
+
+                //add that piece to the lastNode's movedPiece value.
+                lastNode.movedPiece = piece;
             }
 
             return newGridData;
@@ -252,16 +269,17 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             main.gameController.AddToPreviousMoves(lastNode.movedPiece);
 
             //carry out wincheck
-            if (main.gameController.ConnectFourWinCheck(lastNode.gridData))
+            if (main.gameController.ConnectFourWinCheck(lastNode.gridData,true))
             {
+
                 //check if it's the AIs piece by checking the previous node player bool
                 if (lastNode.movedPiece.Player1) //player
                 {
-                    lastNode.NodeScore -= 99999;
+                    lastNode.NodeScore = -999999999;
                 }
                 else                             //AI
                 {
-                    lastNode.NodeScore += 99999;
+                    lastNode.NodeScore = 999999999;
                 }
             }
 
@@ -330,6 +348,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
 
                 } while (!EndNode);
 
+                EndNode = true;
             }
 
             //make a list of all the first movement nodes
@@ -376,7 +395,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
             //select best space
             BestSpace = AIMoveList[indexOfMove].movedSpace;
 
-            BestSpace.ClickedPieceAI();
+            BestSpace.ClickedPieceAI(currentThread);
         }
 
         private List<ConnectFourNode> InsertionSortList(List<ConnectFourNode> nodeList)

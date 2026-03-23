@@ -12,7 +12,7 @@ namespace CSProj.Class_Library.AI
         private ConnectFourBoardTree boardTree = new ConnectFourBoardTree();
         public void CarryOutMove()
         {
-            boardTree.GenerateTree(Difficulty);
+            boardTree.GenerateTreeThread(Difficulty);
             
         }
     }

@@ -19,7 +19,7 @@ namespace CSProj.Class_Library.Game
         public bool Selected { get; set; } = false;
         public bool WinningRow { get; set; } = false;   //will be used to highlight the winning row.
 
-        ConnectFourCommands connectFourCmds = new ConnectFourCommands();
+        ConnectFourCommands connectFourCmds;
 
         //main
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
@@ -34,6 +34,8 @@ namespace CSProj.Class_Library.Game
             //mouse entering and leaving functions
             MouseEnter += OnMouseEnter;
             MouseLeave += OnMouseLeave;
+
+            ConnectFourCommands connectFourCmds = new ConnectFourCommands(main);
         }
 
         //methods
@@ -61,7 +63,7 @@ namespace CSProj.Class_Library.Game
                 //add new moves as previous moves
                 connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
 
-                if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData()))  //if that move resulted in a win...
+                if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData(),false))  //if that move resulted in a win...
                 {
                     //display winning moves
                     main.gameController.currentGrid.RefreshBoard();

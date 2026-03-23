@@ -12,11 +12,13 @@ namespace CSProj.Class_Library.Game
 {
     public partial class ConnectFourGridSpace : GamePiece
     {
-        //attributes and constructors 
-        ConnectFourCommands connectFourCmds = new ConnectFourCommands();
+
 
         //main
         private MainWindow main = (MainWindow)Application.Current.MainWindow;
+        ConnectFourCommands connectFourCmds;
+        //attributes and constructors 
+
 
         public ConnectFourGridSpace(string path, bool _Player1, bool _Highlighted)
         {
@@ -27,6 +29,8 @@ namespace CSProj.Class_Library.Game
             //mouse entering and leaving functions
             MouseEnter += OnMouseEnter;
             MouseLeave += OnMouseLeave;
+
+            connectFourCmds = new ConnectFourCommands(main);
         }
 
         //methods
@@ -35,7 +39,7 @@ namespace CSProj.Class_Library.Game
             Highlighted = _Highlighted;
         }
 
-        public void ClickedPieceAI()
+        public void ClickedPieceAI(Thread thread)
         {
             bool full = connectFourCmds.AddPieceToColumn(getPosition()[0]);
 
@@ -46,7 +50,7 @@ namespace CSProj.Class_Library.Game
             connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
 
 
-            if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData()))  //if that move resulted in a win...
+            if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData(),false))  //if that move resulted in a win...
             {
                 //display winning moves
                 main.gameController.currentGrid.RefreshBoard();
@@ -73,9 +77,10 @@ namespace CSProj.Class_Library.Game
                 //add new moves as previous moves
                 connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
 
-                main.gameController.currentGrid.RefreshBoard();
+                main.Dispatcher.BeginInvoke(() => { main.gameController.currentGrid.RefreshBoard(); });
 
-                main.gameController.TurnTaken();
+                main.Dispatcher.BeginInvoke(() => { main.gameController.TurnTaken(); });
+
             }
         }
 
@@ -94,7 +99,7 @@ namespace CSProj.Class_Library.Game
                 connectFourCmds.SetPreviousMove(getPosition()[0], main.gameController.currentGrid.returnGridData());
 
 
-                if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData()))  //if that move resulted in a win...
+                if (main.gameController.ConnectFourWinCheck(main.gameController.currentGrid.returnGridData(), false))  //if that move resulted in a win...
                 {
                     //display winning moves
                     main.gameController.currentGrid.RefreshBoard();

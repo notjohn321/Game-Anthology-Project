@@ -4,13 +4,19 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace CSProj.Class_Library.Game
 {
     //THIS CLASS HOLDS COMMANDS THAT ARE USED BETWEEN THE CONNECT FOUR GRIDSPACES AND PIECES
     public partial class ConnectFourCommands
     {
-        private MainWindow main = (MainWindow)System.Windows.Application.Current.MainWindow;
+        private MainWindow main;
+
+        public ConnectFourCommands(MainWindow _main)
+        {
+            main = _main;
+        }
 
         public bool AddPieceToColumn(int posX)
         {

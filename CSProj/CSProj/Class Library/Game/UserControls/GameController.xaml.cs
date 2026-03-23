@@ -172,7 +172,7 @@ namespace CSProj.Class_Library.Game.UserControls
             return -1;
         }
 
-        public bool ConnectFourWinCheck(object[,] gridData) // false = no win, true = win.
+        public bool ConnectFourWinCheck(object[,] gridData, bool Virtual) // false = no win, true = win.
         {
             //variables defined by the last move taken
             ConnectFourPiece piece = (ConnectFourPiece)PreviousMoveList[0];
@@ -234,7 +234,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if(piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -291,7 +291,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if (piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -357,7 +357,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if (piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -414,7 +414,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if (piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -480,7 +480,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if (piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -536,7 +536,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if (piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -601,7 +601,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if (piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -658,7 +658,7 @@ namespace CSProj.Class_Library.Game.UserControls
             //check for a win
             if (piecesInARow == 4)
             {
-                ConnectFourUpdateWinningMoves();
+                ConnectFourUpdateWinningMoves(Virtual);
                 return true;
             }
 
@@ -680,8 +680,14 @@ namespace CSProj.Class_Library.Game.UserControls
 
 
         //updates winning moves list and adds those to gridData
-        private void ConnectFourUpdateWinningMoves()
+        private void ConnectFourUpdateWinningMoves(bool Virtual)
         {
+            //for AI Moves.
+            if (Virtual)
+            {
+                return;
+            }
+
             //gridData
             object[,] gridData = currentGrid.returnGridData();
 
