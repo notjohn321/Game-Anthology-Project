@@ -13,9 +13,9 @@ namespace CSProj.Class_Library.Game
     {
         private MainWindow main;
 
-        public ConnectFourCommands(MainWindow _main)
+        public ConnectFourCommands()
         {
-            main = _main;
+            System.Windows.Application.Current.Dispatcher.Invoke(() => { main = (MainWindow)System.Windows.Application.Current.MainWindow; });
         }
 
         public bool AddPieceToColumn(int posX)

@@ -22,7 +22,7 @@ namespace CSProj.Class_Library.Game
         ConnectFourCommands connectFourCmds;
 
         //main
-        private MainWindow main = (MainWindow)Application.Current.MainWindow;
+        private MainWindow main;
 
         public ConnectFourPiece(string path, bool _Player1, bool _Highlighted)
         {
@@ -35,7 +35,9 @@ namespace CSProj.Class_Library.Game
             MouseEnter += OnMouseEnter;
             MouseLeave += OnMouseLeave;
 
-            ConnectFourCommands connectFourCmds = new ConnectFourCommands(main);
+            System.Windows.Application.Current.Dispatcher.Invoke(() => { main = (MainWindow)System.Windows.Application.Current.MainWindow; });
+
+            ConnectFourCommands connectFourCmds = new ConnectFourCommands();
         }
 
         //methods

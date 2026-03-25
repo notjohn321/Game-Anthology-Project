@@ -30,7 +30,7 @@ namespace CSProj.Class_Library.Game
             MouseEnter += OnMouseEnter;
             MouseLeave += OnMouseLeave;
 
-            connectFourCmds = new ConnectFourCommands(main);
+            connectFourCmds = new ConnectFourCommands();
         }
 
         //methods

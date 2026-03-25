@@ -24,7 +24,7 @@ namespace CSProj.Class_Library.Trees.Connect_Four
         //starts the async process
         public ConnectFourBoardTree()
         {
-            connectFourCommands = new ConnectFourCommands(main);
+            connectFourCommands = new ConnectFourCommands();
         }
         public void GenerateTreeThread(int AI_DIFFICULTY)
         {
