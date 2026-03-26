@@ -37,7 +37,7 @@ namespace CSProj.Class_Library.Game
 
             System.Windows.Application.Current.Dispatcher.Invoke(() => { main = (MainWindow)System.Windows.Application.Current.MainWindow; });
 
-            ConnectFourCommands connectFourCmds = new ConnectFourCommands();
+            connectFourCmds = new ConnectFourCommands();
         }
 
         //methods
