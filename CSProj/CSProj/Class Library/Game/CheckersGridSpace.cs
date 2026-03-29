@@ -70,8 +70,6 @@ namespace CSProj.Class_Library.Game.UserControls
                     //check if they are the same
                     if (this.getPosition()[0] == space.getPosition()[0] && this.getPosition()[1] == space.getPosition()[1])
                     {
-                        //check for a win
-
 
                         //move the piece
                         RemovePieces(false);
@@ -228,8 +226,7 @@ namespace CSProj.Class_Library.Game.UserControls
                                 main.gameController.setValidMoves(null);
                                 main.gameController.DoubleMove = false;
 
-                                //refresh to get rid of highlights
-                                ;
+                                
 
                                 //swap turns
                                 main.Dispatcher.BeginInvoke(() => { main.gameController.TurnTaken(); });

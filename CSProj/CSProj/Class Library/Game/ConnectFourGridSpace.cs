@@ -15,7 +15,7 @@ namespace CSProj.Class_Library.Game
 
 
         //main
-        private MainWindow main = (MainWindow)Application.Current.MainWindow;
+        private MainWindow main;
         ConnectFourCommands connectFourCmds;
         //attributes and constructors 
 
@@ -31,6 +31,7 @@ namespace CSProj.Class_Library.Game
             MouseLeave += OnMouseLeave;
 
             connectFourCmds = new ConnectFourCommands();
+            System.Windows.Application.Current.Dispatcher.Invoke(() => { main = (MainWindow)System.Windows.Application.Current.MainWindow; });
         }
 
         //methods

@@ -174,6 +174,12 @@ namespace CSProj.Class_Library.Game.UserControls
 
         public bool ConnectFourWinCheck(object[,] gridData, bool Virtual) // false = no win, true = win.
         {
+            //null fix
+            if(PreviousMoveList.Count == 0)
+            {
+                ClearPreviousMoves();
+                return false;
+            }
             //variables defined by the last move taken
             ConnectFourPiece piece = (ConnectFourPiece)PreviousMoveList[0];
             int[] startPosition = piece.getPosition();         //position of last placed piece

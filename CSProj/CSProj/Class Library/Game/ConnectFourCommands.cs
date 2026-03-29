@@ -47,9 +47,13 @@ namespace CSProj.Class_Library.Game
                 return true;
             }
 
+            
+
+
             //if it is not full, place a piece of the right player type in that spot in gridData and refresh board
             if (main.gameController.ReturnIfPlayer1Turn()) //player 1
             {
+
                 //define a new piece and set its position
                 ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer1.png", true, true);
                 piece.setPosition(new int[2] { posX, lastAvaliableSpace });
@@ -63,11 +67,15 @@ namespace CSProj.Class_Library.Game
                 if (main.gameController.versusAI)
                 {
                     //if VS AI, dont highlight it
-                    ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, false);
-                    piece.setPosition(new int[2] { posX, lastAvaliableSpace });
+                    main.Dispatcher.BeginInvoke(() =>
+                    {
+                        ConnectFourPiece piece = new ConnectFourPiece("Images/Connect Four/ConnectFourPlayer2.png", false, false);
+                        piece.setPosition(new int[2] { posX, lastAvaliableSpace });
 
-                    //set that piece in gridData
-                    gridData[lastAvaliableSpace, posX] = piece;
+                        //set that piece in gridData
+                        gridData[lastAvaliableSpace, posX] = piece;
+                    });
+
                 }
                 else
                 {
