@@ -56,6 +56,9 @@ namespace CSProj.Class_Library.Game
         {
             bool full = connectFourCmds.AddPieceToColumn(getPosition()[0]);
 
+            //assess move impacts
+            main.gameController.EloSystem.MoveImpacts(main.gameController.currentGrid.returnGridData(), main.gameController.ReturnIfPlayer1Turn());
+
             if (!full)
             {
 

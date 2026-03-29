@@ -1,6 +1,7 @@
 ﻿using CSProj.Class_Library.Accounts;
 using CSProj.Class_Library.Accounts.Statistics;
 using CSProj.Class_Library.Trees;
+using CSProj.Class_Library.Trees.Connect_Four;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,7 +56,6 @@ namespace CSProj.Class_Library.Game.UserControls
         public int[] CalculateEloOfPlayers(bool Player1Won, bool vsAI)
         {
             //--------------------------------consider differences between elo of players
-
             //define the two player accounts
             PlayerAccount player1 = main.gameController.player1Account;
             PlayerAccount player2 = main.gameController.player2Account;
@@ -183,29 +183,64 @@ namespace CSProj.Class_Library.Game.UserControls
             int player1Pieces = 0; 
             int player2Pieces = 0;
 
-
-            //iterate through gridData
-            for (int i = 0; i < 8; i++)
+            switch (main.gameController.WhichGame)
             {
-                for(int j = 0; j < 8; j++)
-                {
-                    //find all the checkersPieces
-                    if(gridData[i, j].GetType() == typeof(CheckersPiece))
-                    {
+                case 0: //CHECKERS
 
-                        //count the pieces
-                        CheckersPiece currentPiece = (CheckersPiece)gridData[i, j];
-                        if (currentPiece.Player1)
+                    //iterate through gridData
+                    for (int i = 0; i < 8; i++)
+                    {
+                        for (int j = 0; j < 8; j++)
                         {
-                            player1Pieces++;
-                        }
-                        else
-                        {
-                            player2Pieces++;
+                            //find all the checkersPieces
+                            if (gridData[i, j].GetType() == typeof(CheckersPiece))
+                            {
+
+                                //count the pieces
+                                CheckersPiece currentPiece = (CheckersPiece)gridData[i, j];
+                                if (currentPiece.Player1)
+                                {
+                                    player1Pieces++;
+                                }
+                                else
+                                {
+                                    player2Pieces++;
+                                }
+                            }
                         }
                     }
-                }
+                    break;
+                case 1: //CONNECT FOUR
+
+                    //iterate through gridData
+                    for (int i = 0; i < 6; i++)
+                    {
+                        for(int j = 0; j < 7; j++)
+                        {
+                            //find all the ConnectFourPieces
+                            if (gridData[i,j].GetType() == typeof(ConnectFourPiece))
+                            {
+
+                                ConnectFourPiece currentPiece = (ConnectFourPiece)gridData[i,j];
+                                if (currentPiece.Player1)
+                                {
+                                    player1Pieces++;
+                                }
+                                else
+                                {
+                                    player2Pieces++;
+                                }
+                            }
+                        }
+                    }
+
+                    break;
+                case 2: //BATTLESHIPS
+                    break;
+                default:
+                    break;
             }
+            
 
             
 
@@ -326,27 +361,56 @@ namespace CSProj.Class_Library.Game.UserControls
         //turns a gridData into a node and finds the score of that node.
         public void MoveImpacts(object[,] gridData, bool Player1)
         {
-            //define node
-            CheckersNode node = new CheckersNode();
-            node.gridData = gridData;
-
-            //find that nodes' score
-            node.TurnIntoScore(0);
-
-            //add to total
-            if (Player1)
+            switch (main.gameController.WhichGame)
             {
-                Player1TotalNodeScore += node.NodeScore;
-                Player1Moves++;
-            }
-            else
-            {
-                Player2TotalNodeScore += node.NodeScore;
-                Player2Moves++;
-            }
+                case 0: //CHECKERS
+                    
+                    //define node
+                    CheckersNode checkersNode = new CheckersNode();
+                    checkersNode.gridData = gridData;
 
+                    //find that nodes' score
+                    checkersNode.TurnIntoScore(0);
 
-            
+                    //add to total
+                    if (Player1)
+                    {
+                        Player1TotalNodeScore += checkersNode.NodeScore;
+                        Player1Moves++;
+                    }
+                    else
+                    {
+                        Player2TotalNodeScore += checkersNode.NodeScore;
+                        Player2Moves++;
+                    }
+                    break;
+
+                case 1: //CONNECT FOUR
+
+                    //define node
+                    ConnectFourNode C4node = new ConnectFourNode();
+                    C4node.gridData = gridData;
+
+                    //find that nodes' Score
+                    C4node.TurnIntoScore(Player1);
+
+                    //add to total
+                    if (Player1)
+                    {
+                        Player1TotalNodeScore += C4node.NodeScore;
+                        Player1Moves++;
+                    }
+                    else
+                    {
+                        Player2TotalNodeScore += C4node.NodeScore;
+                        Player2Moves++;
+                    }
+
+                    break;
+
+                default:
+                    break;
+            }
         }
 
         public void ClearValues()

@@ -44,6 +44,8 @@ namespace CSProj.Class_Library.Game
         {
             bool full = connectFourCmds.AddPieceToColumn(getPosition()[0]);
 
+
+
             //clear past previous moves
             main.gameController.ClearPreviousMoves();
 
@@ -89,6 +91,10 @@ namespace CSProj.Class_Library.Game
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
             bool full = connectFourCmds.AddPieceToColumn(getPosition()[0]);
+
+            //assess move impacts
+            main.gameController.EloSystem.MoveImpacts(main.gameController.currentGrid.returnGridData(), main.gameController.ReturnIfPlayer1Turn());
+
 
             if (!full)
             {

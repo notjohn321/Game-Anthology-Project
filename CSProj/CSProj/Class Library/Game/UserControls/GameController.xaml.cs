@@ -25,6 +25,10 @@ namespace CSProj.Class_Library.Game.UserControls
         //attributes
         private bool player1Turn { get; set; }
         public bool versusAI { get; set; } = false;
+        
+        //0 = Checkers
+        //1 = Connect Four
+        //2 = Battleships
         public int WhichGame { get; set; }
 
         private bool GameInProgress = false;
@@ -119,10 +123,13 @@ namespace CSProj.Class_Library.Game.UserControls
             player1Turn = true;
             currentGrid = null;
             currentTimer = null;
+            WhichGame = -1;
 
             //clear all values related to checkers
             selectedCheckersPiece = null;
             PreviousMoveList.Clear();
+
+            versusAI = false;
         }
         
         //WIN CHECKS
@@ -713,44 +720,18 @@ namespace CSProj.Class_Library.Game.UserControls
             currentGrid.setGridData(gridData);
         }
 
-        //setters
-        public void setSelectedCheckersPiece(CheckersPiece _selectedCheckersPiece)
-        {
-            selectedCheckersPiece = _selectedCheckersPiece;
-        }
-
-        public bool isGameInProgress()
-        {
-            return GameInProgress;
-        }
-
-        public void setGameInProgress(bool value)
-        {
-            GameInProgress = value;
-        }
-
-        public void setValidMoves(List<CheckersGridSpace> _validMoves)
-        {
-            validMoves = _validMoves;
-        }
-        
-        public void AddToPreviousMoves(object Object)
-        {
-            PreviousMoveList.Add(Object);
-        }
-
         public void ClearPreviousMoves()
         {
             //declare a var for gridData
             object[,] gridData = currentGrid.returnGridData();
 
             //check if the list is empty - i.e. move 0 occuring, to prevent crashes
-            if(PreviousMoveList.Count == 0)
+            if (PreviousMoveList.Count == 0)
             {
                 return;
             }
 
-            if(WhichGame == 0)  //checkers
+            if (WhichGame == 0)  //checkers
             {
                 //in previousMoveList, index 0 is the GridSpace. index 1 is the CheckersPiece
                 CheckersGridSpace movedGridSpace = (CheckersGridSpace)PreviousMoveList[0];
@@ -771,7 +752,7 @@ namespace CSProj.Class_Library.Game.UserControls
                 gridData[grid_posY, grid_posX] = movedGridSpace;
                 gridData[piece_posY, piece_posX] = movedCheckersPiece;
             }
-            else if(WhichGame == 1)
+            else if (WhichGame == 1) //connect four
             {
                 //define xPos here
                 int xPos;
@@ -800,7 +781,7 @@ namespace CSProj.Class_Library.Game.UserControls
                         piece.PreviousMove = false;
 
                         //add to gridData
-                        gridData[i,xPos] = piece;
+                        gridData[i, xPos] = piece;
 
                     }
                     else
@@ -827,6 +808,34 @@ namespace CSProj.Class_Library.Game.UserControls
             //clear the list
             PreviousMoveList.Clear();
         }
+
+        //setters
+        public void setSelectedCheckersPiece(CheckersPiece _selectedCheckersPiece)
+        {
+            selectedCheckersPiece = _selectedCheckersPiece;
+        }
+
+        public bool isGameInProgress()
+        {
+            return GameInProgress;
+        }
+
+        public void setGameInProgress(bool value)
+        {
+            GameInProgress = value;
+        }
+
+        public void setValidMoves(List<CheckersGridSpace> _validMoves)
+        {
+            validMoves = _validMoves;
+        }
+        
+        public void AddToPreviousMoves(object Object)
+        {
+            PreviousMoveList.Add(Object);
+        }
+
+
 
         //getters
         public CheckersPiece getSelectedCheckersPiece()

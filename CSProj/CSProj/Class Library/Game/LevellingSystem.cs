@@ -55,13 +55,11 @@ namespace CSProj.Class_Library.Game
             player1Takes -= player2Count;
             player2Takes -= player1Count;
 
-            //get the total time taken to run the game
-            int timePlayed = main.gameController.currentTimer.getCurrentTime();
-
             //-------EXP Calculations
             double expGainedP1 = 50;
             double expGainedP2 = 50;
-            double expFromTime = 0;
+            double expFromTime = ConvertTimeToEXP();
+
 
             //multiply by the pieces each player took
             expGainedP1 *= player1Takes;
@@ -89,10 +87,73 @@ namespace CSProj.Class_Library.Game
                 expGainedP2 += 200;
             }
 
-            //find out exp gain from the time played
-            //in form 0.005x^2  where x is the time.
-            expFromTime = timePlayed * timePlayed;
-            expFromTime *= 0.005;
+            expGainedP1 += expFromTime;
+            expGainedP2 += expFromTime;
+
+
+            //floor the exp to get a clean value that can be casted to int
+            expGainedP1 = Math.Floor(expGainedP1);
+            expGainedP2 = Math.Floor(expGainedP2);
+
+
+            //define the output and return it.
+            int[] returnData = new int[2];
+            returnData[0] = (int)expGainedP1;
+            returnData[1] = (int)expGainedP2;
+
+
+            return returnData;
+        }
+
+        public int[] CalculateEXPGainedConnectFour(bool Player1Won)
+        {
+            //get the final griddata
+            object[,] gridData = main.gameController.currentGrid.returnGridData();
+
+            //this counts how many pieces are on the board
+            int player1Count = 0;
+            int player2Count = 0;
+            int totalMoves = 0;
+
+            //get the amount of pieces each player has on the board
+            foreach (object piece in gridData)
+            {
+                //if that object is a checkers piece
+                if (piece.GetType() == typeof(ConnectFourPiece))
+                {
+                    ConnectFourPiece Piece_c4 = (ConnectFourPiece)piece;
+                    if (Piece_c4.Player1)
+                    {
+                        player1Count++;
+                    }
+                    else
+                    {
+                        player2Count++;
+                    }
+                    totalMoves++;
+                }
+            }
+
+            //-------EXP Calculations
+            double expGainedP1 = 50;
+            double expGainedP2 = 50;
+            double expFromTime = ConvertTimeToEXP();
+
+            expGainedP1 *= player1Count;
+            expGainedP1 /= totalMoves;
+
+            expGainedP2 *= player2Count;
+            expGainedP2 /= totalMoves;
+
+            //whichever player won ends up getting more EXP
+            if (Player1Won)
+            {
+                expGainedP1 += 200;
+            }
+            else 
+            {
+                expGainedP2 += 200;
+            }
 
             expGainedP1 += expFromTime;
             expGainedP2 += expFromTime;
@@ -100,7 +161,6 @@ namespace CSProj.Class_Library.Game
             //floor the exp to get a clean value that can be casted to int
             expGainedP1 = Math.Floor(expGainedP1);
             expGainedP2 = Math.Floor(expGainedP2);
-
 
             //define the output and return it.
             int[] returnData = new int[2];
@@ -134,6 +194,21 @@ namespace CSProj.Class_Library.Game
 
 
             return [levelToReturn, totalEXP];
+        }
+
+        //find out exp gain from the time played
+        //in form 0.005x^2  where x is the time.
+        public double ConvertTimeToEXP()
+        {
+            double expFromTime;
+
+            //get the total time taken to run the game
+            int timePlayed = main.gameController.currentTimer.getCurrentTime();
+
+            expFromTime = timePlayed * timePlayed;
+            expFromTime *= 0.005;
+
+            return expFromTime;
         }
     }
 }
