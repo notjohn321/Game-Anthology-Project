@@ -11,7 +11,7 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="450"/>
-            <ColumnDefinition Width="170"/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
@@ -19,15 +19,17 @@
         </Grid.RowDefinitions>
 
         <battleships:GameGrid Grid.Row="1" Grid.Column="0" x:Name="Gridsss" Margin="0,0,0,63"></battleships:GameGrid>
+        <battleships:BattleshipsPiece x:Name="PieceOne" Grid.ColumnSpan="2" Grid.RowSpan="2" Margin="168,101,132,287"/>
+        <battleships:BattleshipsPiece x:Name="PieceTwo" Grid.ColumnSpan="2" Margin="168,225,132,103" Grid.Row="1"/>
 
         <Label FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Visibility="Visible" x:Name="Player1TurnTXT" Foreground="IndianRed" Margin="10,0,0,0">Player 1 Turn</Label>
         <Label FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Visibility="Hidden" x:Name="Player2TurnTXT" Foreground="IndianRed" Margin="10,0,0,0">Player 2 Turn</Label>
 
         <Label FontSize="25" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Margin="0,0,10,0">PLACE YOUR SHIPS</Label>
-        
-        <Label FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Grid.Column="1" Margin="0,0,-120,0">Double Click To Rotate</Label>
 
-        <Button x:Name="ContinueButton" Click="Click_ContinueBTN" Grid.Column="1" Grid.Row="1" Margin="0,324,-130,63" FontSize="35">CONTINUE</Button> 
+        <Label FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Grid.Column="1" Margin="0,0,0,0">Double Click To Rotate</Label>
+
+        <Button x:Name="ContinueButton" Click="Click_ContinueBTN" Grid.Column="1" Grid.Row="1" Margin="0,324,0,63" FontSize="35">CONTINUE</Button>
 
     </Grid>
 

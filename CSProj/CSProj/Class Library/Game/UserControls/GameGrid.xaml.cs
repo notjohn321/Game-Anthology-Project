@@ -146,7 +146,7 @@ namespace CSProj.Class_Library.Game.UserControls
                     {
                         for(int j = 0 ; j < sizeX; j++)
                         {
-                            //
+                            //GridData filled with empty grid spaces
                         }
                     }
                     break;

@@ -57,7 +57,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public List<ConnectFourPiece> winningConnectFourPieces = new List<ConnectFourPiece>();
 
         //battleships exclusive
-
+        public BattleshipsPiece selectedBattleshipsPiece { get; set; }
         public int BattleshipPiecesPlacedOnBoard = 0;
 
         //-stores where all the pieces were placed in phase 1

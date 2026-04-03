@@ -11,6 +11,22 @@
   <ItemGroup>
     <None Remove="Class Library\Accounts\AccountFile.json" />
     <None Remove="Class Library\Accounts\Statistics\StatsFile.json" />
+    <None Remove="Images\Battleships\BattleshipsBack.png" />
+    <None Remove="Images\Battleships\BattleshipsGridPiece1.png" />
+    <None Remove="Images\Battleships\BattleshipsGridPiece2.png" />
+    <None Remove="Images\Battleships\BattleshipsGridPiece3.png" />
+    <None Remove="Images\Battleships\BattleshipsGridPiece4.png" />
+    <None Remove="Images\Battleships\BattleshipsGridPiece5.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece1.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece1Highlighted.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece2.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece2Highlighted.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece3.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece3Highlighted.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece4.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece4Highlighted.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece5.png" />
+    <None Remove="Images\Battleships\Large\BattleshipsPiece5Highlighted.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBack.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBackHighlighted.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBackPreviousMove.png" />
@@ -43,6 +59,54 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Class Library\Accounts\Statistics\StatsFile.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsBack.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsGridPiece1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsGridPiece2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsGridPiece3.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsGridPiece4.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsGridPiece5.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece1Highlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece2Highlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece3.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece3Highlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece4.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece4Highlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece5.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Large\BattleshipsPiece5Highlighted.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Checkers\Player1PiecePromoted.png">

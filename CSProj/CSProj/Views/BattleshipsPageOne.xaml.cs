@@ -23,7 +23,6 @@ namespace CSProj.Views
 
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
 
-
         public BattleshipsPageOne()
         {
             InitializeComponent();
@@ -39,7 +38,22 @@ namespace CSProj.Views
             main.gameController.player2TurnText = Player2TurnTXT;
 
 
+            //define the images for that piece to use 
+            PieceOne.NormalImage = "Images/Battleships/Large/BattleshipsPiece1.png";
+            PieceOne.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece1Highlighted.png";
             
+            //set the pieces Icon.
+            PieceOne.setIcon("Images/Battleships/Large/BattleshipsPiece1.png");
+
+
+            //define the images for that piece to use 
+            PieceTwo.NormalImage = "Images/Battleships/Large/BattleshipsPiece2.png";
+            PieceTwo.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece2Highlighted.png";
+
+            //set the pieces Icon.
+            PieceTwo.setIcon("Images/Battleships/Large/BattleshipsPiece2.png");
+
+
         }
 
         public void Click_ContinueBTN(object sender, RoutedEventArgs e)
