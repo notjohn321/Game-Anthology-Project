@@ -1,0 +1,36 @@
+﻿<Page x:Class="CSProj.Views.BattleshipsPageOne"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CSProj.Views"
+        xmlns:battleships="clr-namespace:CSProj.Class_Library.Game.UserControls"
+        mc:Ignorable="d"
+        Title="BattleshipsPageOne" Height="450" Width="750">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="450"/>
+            <ColumnDefinition Width="170"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="450"/>
+        </Grid.RowDefinitions>
+
+        <battleships:GameGrid Grid.Row="1" Grid.Column="0" x:Name="Gridsss" Margin="0,0,0,63"></battleships:GameGrid>
+
+        <Label FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Visibility="Visible" x:Name="Player1TurnTXT" Foreground="IndianRed" Margin="10,0,0,0">Player 1 Turn</Label>
+        <Label FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Visibility="Hidden" x:Name="Player2TurnTXT" Foreground="IndianRed" Margin="10,0,0,0">Player 2 Turn</Label>
+
+        <Label FontSize="25" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Margin="0,0,10,0">PLACE YOUR SHIPS</Label>
+        
+        <Label FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Grid.Column="1" Margin="0,0,-120,0">Double Click To Rotate</Label>
+
+        <Button x:Name="ContinueButton" Click="Click_ContinueBTN" Grid.Column="1" Grid.Row="1" Margin="0,324,-130,63" FontSize="35">CONTINUE</Button> 
+
+    </Grid>
+
+
+
+</Page>

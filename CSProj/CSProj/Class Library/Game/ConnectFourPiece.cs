@@ -54,6 +54,12 @@ namespace CSProj.Class_Library.Game
         #region visual code from the grid spaces
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
+            //if it is the AI's turn, dont let a click occur.
+            if (main.gameController.versusAI && !main.gameController.ReturnIfPlayer1Turn())
+            {
+                return;
+            }
+
             bool full = connectFourCmds.AddPieceToColumn(getPosition()[0]);
 
             //assess move impacts

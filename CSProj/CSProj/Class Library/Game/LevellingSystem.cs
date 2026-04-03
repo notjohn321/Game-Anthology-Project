@@ -167,7 +167,6 @@ namespace CSProj.Class_Library.Game
             returnData[0] = (int)expGainedP1;
             returnData[1] = (int)expGainedP2;
 
-
             return returnData;
         }
 

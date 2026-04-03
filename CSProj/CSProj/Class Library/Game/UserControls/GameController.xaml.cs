@@ -28,7 +28,8 @@ namespace CSProj.Class_Library.Game.UserControls
         
         //0 = Checkers
         //1 = Connect Four
-        //2 = Battleships
+        //2 = Battleships Phase One
+        //3 = Battleships Phase Two
         public int WhichGame { get; set; }
 
         private bool GameInProgress = false;
@@ -52,8 +53,20 @@ namespace CSProj.Class_Library.Game.UserControls
         public ListView player2ListView { get; set; }
         public bool DoubleMove { get; set; }
 
-        //conenct four exclusive
+        //connect four exclusive
         public List<ConnectFourPiece> winningConnectFourPieces = new List<ConnectFourPiece>();
+
+        //battleships exclusive
+
+        public int BattleshipPiecesPlacedOnBoard = 0;
+
+        //-stores where all the pieces were placed in phase 1
+        public object[,] BattleshipsPlayer1PiecePositions { get; set; }
+        public object[,] BattleshipsPlayer2PiecePositions { get; set; }
+
+        //-stores the gameplay moves of each player, [all the gridData pieces]
+        public object[,] BattleshipsPlayer1GridData { get; set; }
+        public object[,] BattleshipsPlayer2GridData { get; set; }
 
         //ELO
         public ELOSystem EloSystem = new ELOSystem();
@@ -101,6 +114,7 @@ namespace CSProj.Class_Library.Game.UserControls
                         case 1:
                             ConnectFourOpp.CarryOutMove();
                             break;
+
 
                     }
                 }

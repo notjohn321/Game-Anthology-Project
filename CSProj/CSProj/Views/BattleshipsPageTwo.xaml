@@ -1,0 +1,34 @@
+﻿<Page x:Class="CSProj.Views.BattleshipsPageTwo"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CSProj.Views"
+        xmlns:battleships="clr-namespace:CSProj.Class_Library.Game.UserControls"
+        mc:Ignorable="d"
+        Title="BattleshipsPageTwo" Height="450" Width="750">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="170"/>
+            <ColumnDefinition/>       
+            <ColumnDefinition Width="170"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        
+        <battleships:GameTimer Grid.Row="0" Grid.Column="1" x:Name="BattleshipsGameTimer" Margin="0,0,0,329" Grid.RowSpan="2"></battleships:GameTimer>
+
+        <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="0" Visibility="Visible" x:Name="Player1TurnTXT" Foreground="IndianRed">Player 1 Turn</Label>
+        <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="2" Visibility="Hidden" x:Name="Player2TurnTXT" Foreground="IndianRed">Player 2 Turn</Label>
+        
+        <battleships:GameGrid Grid.Row="1" Grid.Column="1" x:Name="Gridsss"></battleships:GameGrid>
+
+    </Grid>
+    
+    
+    
+</Page>

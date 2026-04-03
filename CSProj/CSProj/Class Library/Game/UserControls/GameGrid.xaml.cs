@@ -24,8 +24,10 @@ namespace CSProj.Class_Library.Game.UserControls
         //game types:
         //-1 = test grid
         //0 = checkers
-        //1 = battleships
-        //2 = checkers
+        //1 = connect four
+        //2 = battleships phase 1
+        //3 = battleships phase 2
+
         private int GameType { get; set; }
 
         //array that stores whats in each position of the grid
@@ -78,12 +80,12 @@ namespace CSProj.Class_Library.Game.UserControls
             switch (GameType)
             {
                 case -1: //TEST SCREEN
-                    
+
                     break;
                 case 0: //CHECKERS
                     for (int i = 0; i < sizeY; i++)
                     {
-                        for(int j = 0; j < sizeX; j++)
+                        for (int j = 0; j < sizeX; j++)
                         {
                             //alternates the squares that are coloured or not.
                             bool isWhite = (i + j) % 2 == 1;
@@ -92,44 +94,65 @@ namespace CSProj.Class_Library.Game.UserControls
                             //These are made as new instances of the class so that they can then be referenced and put into the grid as a UI element.
                             if (isWhite) //is a white square
                             {
-                                if(i < 3) //top rows are player 2
+                                if (i < 3) //top rows are player 2
                                 {
                                     //player 2 piece
                                     GridData[i, j] = new CheckersPiece("Images/Checkers/Player2Piece.png", false, false);
                                 }
-                                else if(i > 4) //bottom rows are player 1
+                                else if (i > 4) //bottom rows are player 1
                                 {
                                     //player 1 piece
-                                    GridData[i,j] = new CheckersPiece("Images/Checkers/Player1Piece.png", true, false);
+                                    GridData[i, j] = new CheckersPiece("Images/Checkers/Player1Piece.png", true, false);
                                 }
                                 else
                                 {
                                     //white space
-                                    GridData[i, j] = new CheckersGridSpace("Images/Checkers/GridWhite.png", true,false);
+                                    GridData[i, j] = new CheckersGridSpace("Images/Checkers/GridWhite.png", true, false);
                                 }
                             }
                             else
                             {
                                 //black space
-                                GridData[i,j] = new CheckersGridSpace("Images/Checkers/GridBlack.png", false, false);
+                                GridData[i, j] = new CheckersGridSpace("Images/Checkers/GridBlack.png", false, false);
                             }
-                            
+
 
                         }
                     }
                     break;
-                
+
                 case 1: //CONNECT FOUR
-                    for(int i = 0; i < sizeY; i++)
+                    for (int i = 0; i < sizeY; i++)
                     {
-                        for(int j = 0; j < sizeX; j++)
+                        for (int j = 0; j < sizeX; j++)
                         {
                             GridData[i, j] = new ConnectFourGridSpace("Images/Connect Four/ConnectFourGridBack.png", false, false);
                         }
                     }
                     break;
 
+                case 2: //BATTLESHIPS PHASE 1
+                    for (int i = 0; i < sizeY; i++)
+                    {
+                        for (int j = 0; j < sizeX; j++)
+                        {
+                            //GridData filled with empty grid spaces
+                        }
+                    }
+                    break;
 
+                case 3: //BATTLESHIPS PHASE 2
+                    for (int i = 0; i < sizeY; i++)
+                    {
+                        for(int j = 0 ; j < sizeX; j++)
+                        {
+                            //
+                        }
+                    }
+                    break;
+
+                default:
+                    break;
             }
 
             //refreshes the UI to show the pieces.

@@ -31,6 +31,13 @@ namespace CSProj.ViewModels
                 NavigationType = typeof(ConnectFourMenuPage),
                 NavigationDestination = new Uri("Views/ConnectFourMenuPage.xaml", UriKind.RelativeOrAbsolute)
             });
+            this.Menu.Add(new MenuItem()             //BATTLESHIPS
+            {
+                Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.DiceThreeSolid },
+                Label = "Battleships",
+                NavigationType = typeof(BattleshipsMenuPage),
+                NavigationDestination = new Uri("Views/BattleshipsMenuPage.xaml", UriKind.RelativeOrAbsolute)
+            });
             this.OptionsMenu.Add(new MenuItem()     //SETTINGS
             {
                 Icon = new PackIconFontAwesome() { Kind = PackIconFontAwesomeKind.GearSolid},
