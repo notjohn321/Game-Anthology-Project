@@ -37,7 +37,46 @@ namespace CSProj.Views
             main.gameController.player1TurnText = Player1TurnTXT;
             main.gameController.player2TurnText = Player2TurnTXT;
 
+            //define relativePos int arrays here
+            int[] relativePositionOne   = { 0, 0 };
+            int[] relativePositionTwo   = { 0, 1 };
+            int[] relativePositionThree = { 0, 2 };
+            int[] relativePositionFour  = { 0, 3 };
+            int[] relativePositionFive  = { 0, 4 };
 
+            //define lists [prevents issues with adding 
+            List<int[]> piece1List = new List<int[]>();
+            List<int[]> piece2List = new List<int[]>();
+            List<int[]> piece3List = new List<int[]>();
+            List<int[]> piece4List = new List<int[]>();
+            List<int[]> piece5List = new List<int[]>();
+
+            //add positions
+            piece1List.Add(relativePositionOne);
+            piece1List.Add(relativePositionTwo);
+
+            piece2List.Add(relativePositionOne);
+            piece2List.Add(relativePositionTwo);
+            piece2List.Add(relativePositionThree);
+
+            piece3List.Add(relativePositionOne);
+            piece3List.Add(relativePositionTwo);
+            piece3List.Add(relativePositionThree);
+
+            piece4List.Add(relativePositionOne);
+            piece4List.Add(relativePositionTwo);
+            piece4List.Add(relativePositionThree);
+            piece4List.Add(relativePositionFour);
+
+            piece5List.Add(relativePositionOne);
+            piece5List.Add(relativePositionTwo);
+            piece5List.Add(relativePositionThree);
+            piece5List.Add(relativePositionFour);
+            piece5List.Add(relativePositionFive);
+
+            //------------------------------------DEFINING PIECES STARTS HERE!!!
+
+            //Piece 1
             //define the images for that piece to use 
             PieceOne.NormalImage = "Images/Battleships/Large/BattleshipsPiece1.png";
             PieceOne.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece1Highlighted.png";
@@ -45,15 +84,42 @@ namespace CSProj.Views
             //set the pieces Icon.
             PieceOne.setIcon("Images/Battleships/Large/BattleshipsPiece1.png");
 
+            //set colour for code
+            PieceOne.whichColour = 1;
 
-            //define the images for that piece to use 
+            //add the relative position int array
+            PieceOne.PiecePositionsLinkedList = piece1List;
+
+            //Piece 2
             PieceTwo.NormalImage = "Images/Battleships/Large/BattleshipsPiece2.png";
             PieceTwo.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece2Highlighted.png";
-
-            //set the pieces Icon.
             PieceTwo.setIcon("Images/Battleships/Large/BattleshipsPiece2.png");
+            PieceTwo.whichColour = 2;
 
+            PieceTwo.PiecePositionsLinkedList = piece2List;
+            
+            //Piece 3
+            PieceThree.NormalImage = "Images/Battleships/Large/BattleshipsPiece3.png";
+            PieceThree.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece3Highlighted.png";
+            PieceThree.setIcon("Images/Battleships/Large/BattleshipsPiece3.png");
+            PieceThree.whichColour = 3;
 
+            PieceThree.PiecePositionsLinkedList = piece3List;
+            //Piece 4
+            PieceFour.NormalImage = "Images/Battleships/Large/BattleshipsPiece4.png";
+            PieceFour.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece4Highlighted.png";
+            PieceFour.setIcon("Images/Battleships/Large/BattleshipsPiece4.png");
+            PieceFour.whichColour = 4;
+
+            PieceFour.PiecePositionsLinkedList = piece4List;
+
+            //Piece 5
+            PieceFive.NormalImage = "Images/Battleships/Large/BattleshipsPiece5.png";
+            PieceFive.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece5Highlighted.png";
+            PieceFive.setIcon("Images/Battleships/Large/BattleshipsPiece5.png");
+            PieceFive.whichColour = 5;
+
+            PieceFive.PiecePositionsLinkedList = piece5List;
         }
 
         public void Click_ContinueBTN(object sender, RoutedEventArgs e)

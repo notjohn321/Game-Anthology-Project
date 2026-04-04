@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:CSProj.Class_Library.Game.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Canvas>
-        <Image x:Name="IconImage" Stretch="UniformToFill" />
-    </Canvas>
+    <Grid>
+        <Image x:Name="IconImage" Stretch="Uniform" />
+    </Grid>
 </UserControl>

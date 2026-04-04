@@ -19,8 +19,15 @@
         </Grid.RowDefinitions>
 
         <battleships:GameGrid Grid.Row="1" Grid.Column="0" x:Name="Gridsss" Margin="0,0,0,63"></battleships:GameGrid>
-        <battleships:BattleshipsPiece x:Name="PieceOne" Grid.ColumnSpan="2" Grid.RowSpan="2" Margin="168,101,132,287"/>
-        <battleships:BattleshipsPiece x:Name="PieceTwo" Grid.ColumnSpan="2" Margin="168,225,132,103" Grid.Row="1"/>
+
+
+        <battleships:BattleshipsPiece x:Name="PieceOne" Grid.Row="1" Grid.Column="1" Margin="0,0,200,350"/>
+        <battleships:BattleshipsPiece x:Name="PieceTwo" Grid.Row="1" Grid.Column="1" Margin="100,0,100,350"/>
+        <battleships:BattleshipsPiece x:Name="PieceThree" Grid.Row="1" Grid.Column="1" Margin="200,0,0,350"/>
+        <battleships:BattleshipsPiece x:Name="PieceFour" Grid.Row="1" Grid.Column="1" Margin="23,175,177,175"/>
+        <battleships:BattleshipsPiece x:Name="PieceFive" Grid.Row="1" Grid.Column="1" Margin="175,175,25,175"/>
+
+
 
         <Label FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Visibility="Visible" x:Name="Player1TurnTXT" Foreground="IndianRed" Margin="10,0,0,0">Player 1 Turn</Label>
         <Label FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Visibility="Hidden" x:Name="Player2TurnTXT" Foreground="IndianRed" Margin="10,0,0,0">Player 2 Turn</Label>

@@ -9,7 +9,7 @@
 
 
     <Grid>
-        <Image x:Name="IconImage" Stretch="UniformToFill" />
+        <Image x:Name="IconImage" Stretch="Uniform" />
 
         
     </Grid>

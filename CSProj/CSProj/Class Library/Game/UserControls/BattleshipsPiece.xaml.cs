@@ -20,12 +20,18 @@ namespace CSProj.Class_Library.Game.UserControls
     /// </summary>
     public partial class BattleshipsPiece : UserControl
     {
-        public List<BattleshipsGridSpace> PiecePositionsLinkedList { get; set; }
+        //in x-y form
+        public List<int[]> PiecePositionsLinkedList { get; set; }
         private bool Highlighted = false;
 
+        //filepaths that lead to which images to use
         public string NormalImage;
         public string HighlightedImage;
 
+        //defines the colour of the piece, used in gridSpace.
+        public int whichColour;
+
+        //main
         public MainWindow main;
 
         public BattleshipsPiece()
