@@ -13,22 +13,26 @@ namespace CSProj.Class_Library.Game
     public class BattleshipsGridSpace : GamePiece
     {
         //changes the way it acts depending on whether its in phase one or phase two of the game
-        int whichPhase { get; set; }
+        public int whichPhase { get; set; }
 
         //defines the colour of the piece
-        int whichColour { get; set; } = 0;
+        public int whichColour { get; set; } = 0;
         //0 = background
         //1 = ...
 
         //desides whether to contain a ship
-        bool containsShip = false;
+        public bool containsShip = false;
 
         //main
         private MainWindow main;
-        public BattleshipsGridSpace()
+        public BattleshipsGridSpace(int _whichPhase, int _whichColour, bool _containsShip)
         {
             //define Main
             System.Windows.Application.Current.Dispatcher.Invoke(() => { main = (MainWindow)System.Windows.Application.Current.MainWindow; });
+
+            whichPhase = _whichPhase;
+            whichColour = _whichColour;
+            containsShip = _containsShip;
         }
 
         public override void ClickedPiece(object sender, MouseButtonEventArgs e)
@@ -39,6 +43,8 @@ namespace CSProj.Class_Library.Game
 
                     if (!containsShip)  //placing piece
                     {
+                        //make sure a piece is selected
+
                         //define gridData
                         object[,] gridData = main.gameController.currentGrid.returnGridData();
 
@@ -62,11 +68,8 @@ namespace CSProj.Class_Library.Game
                             int newPosY = relativePosY + startPosY;
 
                             //add a piece into that gridSpace
-                            BattleshipsGridSpace SpaceWithShip = new BattleshipsGridSpace();
+                            BattleshipsGridSpace SpaceWithShip = new BattleshipsGridSpace(1,SelectedPiece.whichColour,true);
                             SpaceWithShip.setPosition([newPosX, newPosY]);
-                            SpaceWithShip.whichColour = SelectedPiece.whichColour;
-                            SpaceWithShip.whichPhase = 1;
-                            SpaceWithShip.containsShip = true;
 
                             //add into gridData
                             gridData[newPosY, newPosX] = SpaceWithShip;

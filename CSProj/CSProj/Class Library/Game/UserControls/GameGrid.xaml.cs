@@ -137,6 +137,10 @@ namespace CSProj.Class_Library.Game.UserControls
                         for (int j = 0; j < sizeX; j++)
                         {
                             //GridData filled with empty grid spaces
+                            BattleshipsGridSpace space = new BattleshipsGridSpace(1,0,false);
+                            space.setPosition([j, i]);
+
+                            GridData[i, j] = space;
                         }
                     }
                     break;
@@ -368,6 +372,45 @@ namespace CSProj.Class_Library.Game.UserControls
                             Grid1.Children.Add(piece);
                             Grid.SetColumn(piece, i);
                             Grid.SetRow(piece, j);
+                        }
+                        //else if its a Battleships Grid Space
+                        else if (GridData[j,i].GetType() == typeof(BattleshipsGridSpace))
+                        {
+                            //define that piece
+                            BattleshipsGridSpace space = (BattleshipsGridSpace)GridData[j,i];
+
+                            if(space.whichPhase == 1) //phase one initialization
+                            {
+                                switch (space.whichColour)  //alters image depending on what colour its set as.
+                                {
+                                    case 0:
+                                        space.setIcon("Images/Battleships/BattleshipsBack.png");
+                                        break;
+                                    case 1:
+                                        space.setIcon("Images/Battleships/BattleshipsGridPiece1.png");
+                                        break;
+                                    case 2:
+                                        space.setIcon("Images/Battleships/BattleshipsGridPiece2.png");
+                                        break;
+                                    case 3:
+                                        space.setIcon("Images/Battleships/BattleshipsGridPiece3.png");
+                                        break;
+                                    case 4:
+                                        space.setIcon("Images/Battleships/BattleshipsGridPiece4.png");
+                                        break;
+                                    case 5:
+                                        space.setIcon("Images/Battleships/BattleshipsGridPiece5.png");
+                                        break;
+                                }
+                            }
+
+                            space.setPosition(new int[2] { i, j });   //given as X,Y
+
+                            //add that piece into the correct rows and columns
+                            Grid1.Children.Add(space);
+                            Grid.SetColumn(space, i);
+                            Grid.SetRow(space, j);
+
                         }
                         //testing
                         else if (GridData[j,i] == null)
