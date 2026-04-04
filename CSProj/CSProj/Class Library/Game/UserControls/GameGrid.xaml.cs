@@ -58,6 +58,10 @@ namespace CSProj.Class_Library.Game.UserControls
             sizeY = _sizeY;
             GameType = _GameType;
 
+            //clear the grid [prevents issue in battleships]
+            Grid1.ColumnDefinitions.Clear();
+            Grid1.RowDefinitions.Clear();
+
             //makes all the columns in the grid depending on size
             for (int i = 0; i < _sizeX; i++) 
             {

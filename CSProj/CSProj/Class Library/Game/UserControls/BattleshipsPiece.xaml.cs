@@ -22,7 +22,7 @@ namespace CSProj.Class_Library.Game.UserControls
     {
         //in x-y form
         public List<int[]> PiecePositionsLinkedList { get; set; }
-        private bool Highlighted = false;
+        public bool Highlighted = false;
 
         //filepaths that lead to which images to use
         public string NormalImage;

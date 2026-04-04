@@ -43,7 +43,12 @@ namespace CSProj.Class_Library.Game
 
                     if (!containsShip)  //placing piece
                     {
-                        //make sure a piece is selected
+                        //if no piece is selected just return.
+                        if(main.gameController.selectedBattleshipsPiece == null)
+                        {
+                            return;
+                        }
+
 
                         //define gridData
                         object[,] gridData = main.gameController.currentGrid.returnGridData();
@@ -78,6 +83,19 @@ namespace CSProj.Class_Library.Game
 
                         //place a piece
                         main.gameController.BattleshipPiecesPlacedOnBoard += 1;
+
+                        //hide the selected piece
+                        main.gameController.selectedBattleshipsPiece.Visibility = Visibility.Hidden;
+
+                        //unhighlight it
+                        main.gameController.selectedBattleshipsPiece.Highlighted = false;
+                        main.gameController.selectedBattleshipsPiece.setIcon(main.gameController.selectedBattleshipsPiece.NormalImage);
+
+                        //deselect it
+                        main.gameController.selectedBattleshipsPiece = null;
+
+                        
+                        
                     }
 
                     //refresh the grid

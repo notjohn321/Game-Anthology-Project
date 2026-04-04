@@ -135,6 +135,13 @@ namespace CSProj.Views
                     main.gameController.BattleshipPiecesPlacedOnBoard = 0;
                     
                     main.gameController.TurnTaken();
+
+                    //show all the pieces again
+                    PieceOne.Visibility = Visibility.Visible;
+                    PieceTwo.Visibility = Visibility.Visible;
+                    PieceThree.Visibility = Visibility.Visible;
+                    PieceFour.Visibility = Visibility.Visible;
+                    PieceFive.Visibility = Visibility.Visible;
                 }
                 else
                 {
