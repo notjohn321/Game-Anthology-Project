@@ -23,6 +23,7 @@ namespace CSProj.Views
 
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
 
+        int firstTime = 0;
 
         public BattleshipsPageTwo()
         {
@@ -30,6 +31,8 @@ namespace CSProj.Views
 
             //initialize board
             Gridsss.InitializeBoardAsync(10, 10, 3);
+
+
 
             //start the timer
             BattleshipsGameTimer.InitializeTimer(900,900);
@@ -42,8 +45,9 @@ namespace CSProj.Views
             main.gameController.player1TurnText = Player1TurnTXT;
             main.gameController.player2TurnText = Player2TurnTXT;
 
+                
 
-            
+
         }
 
     }

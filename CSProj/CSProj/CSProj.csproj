@@ -17,6 +17,9 @@
     <None Remove="Images\Battleships\BattleshipsGridPiece3.png" />
     <None Remove="Images\Battleships\BattleshipsGridPiece4.png" />
     <None Remove="Images\Battleships\BattleshipsGridPiece5.png" />
+    <None Remove="Images\Battleships\BattleshipsHit.png" />
+    <None Remove="Images\Battleships\BattleshipsMiss.png" />
+    <None Remove="Images\Battleships\BattleshipsSunk.png" />
     <None Remove="Images\Battleships\Large\BattleshipsPiece1.png" />
     <None Remove="Images\Battleships\Large\BattleshipsPiece1Highlighted.png" />
     <None Remove="Images\Battleships\Large\BattleshipsPiece2.png" />
@@ -27,6 +30,7 @@
     <None Remove="Images\Battleships\Large\BattleshipsPiece4Highlighted.png" />
     <None Remove="Images\Battleships\Large\BattleshipsPiece5.png" />
     <None Remove="Images\Battleships\Large\BattleshipsPiece5Highlighted.png" />
+    <None Remove="Images\Battleships\Missile.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBack.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBackHighlighted.png" />
     <None Remove="Images\Connect Four\ConnectFourGridBackPreviousMove.png" />
@@ -79,6 +83,15 @@
     <Content Include="Images\Battleships\BattleshipsGridPiece5.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Battleships\BattleshipsHit.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsMiss.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\BattleshipsSunk.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Battleships\Large\BattleshipsPiece1.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -107,6 +120,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Battleships\Large\BattleshipsPiece5Highlighted.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Battleships\Missile.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Checkers\Player1PiecePromoted.png">

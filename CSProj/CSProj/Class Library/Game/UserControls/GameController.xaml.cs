@@ -82,6 +82,10 @@ namespace CSProj.Class_Library.Game.UserControls
         public object[,] BattleshipsPlayer1GridData { get; set; }
         public object[,] BattleshipsPlayer2GridData { get; set; }
 
+        //-gameplay variables
+        public bool BattleshipsFirstShot = true;
+        public int BattleshipsShotsLeft = 1;
+
         //ELO
         public ELOSystem EloSystem = new ELOSystem();
 
@@ -94,6 +98,23 @@ namespace CSProj.Class_Library.Game.UserControls
         {
             InitializeComponent();
             player1Turn = true;
+
+
+            //TO AVOID ERRORS, DEFINING THE GRIDS HERE.
+            object[,] BattleshipsData = new object[10, 10];
+
+            for(int i = 0; i < 10; i++)
+            {
+                for (int j = 0; j < 10; j++)
+                {
+                    BattleshipsGridSpace piece = new BattleshipsGridSpace(2,0,false);
+                    BattleshipsData[i,j] = piece;
+
+                }
+            }
+
+            BattleshipsPlayer1GridData = BattleshipsData;
+            BattleshipsPlayer2GridData = BattleshipsData;
         }
 
         public void AddToPlayer2ListViewAI()
@@ -141,7 +162,13 @@ namespace CSProj.Class_Library.Game.UserControls
 
             }
             
-            
+            if(WhichGame == 3)
+            {
+                BattleshipsShotsLeft = 1;
+                BattleshipsFirstShot = true;
+            }
+
+
         }
 
         public void EndGame()

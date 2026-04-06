@@ -40,15 +40,15 @@ namespace CSProj.Views
             //define relativePos int arrays here
             int[] relativePositionOne   = { 0, 0 };
             int[] relativePositionTwo   = { 0, 1 };
-            int[] relativePositionThree = { 0, 2 };
-            int[] relativePositionFour  = { 0, 3 };
-            int[] relativePositionFive  = { 0, 4 };
+            int[] relativePositionThree = { 0, -1 };
+            int[] relativePositionFour  = { 0, 2 };
+            int[] relativePositionFive  = { 0, -2 };
 
             int[] relativePositionOneRotated   = { 0, 0 };
             int[] relativePositionTwoRotated   = { 1, 0 };
-            int[] relativePositionThreeRotated = { 2, 0 };
-            int[] relativePositionFourRotated  = { 3, 0 };
-            int[] relativePositionFiveRotated  = { 4, 0 };
+            int[] relativePositionThreeRotated = { -1, 0 };
+            int[] relativePositionFourRotated  = { 2, 0 };
+            int[] relativePositionFiveRotated  = { -2, 0 };
 
             //define lists [prevents issues with adding]
             List<int[]> piece1List = new List<int[]>();
@@ -197,10 +197,16 @@ namespace CSProj.Views
                     //save this grid
                     main.gameController.BattleshipsPlayer2PiecePositions = main.gameController.currentGrid.returnGridData();
 
+                    main.gameController.TurnTaken();
+
                     //send the game onto the next gameplay phase
                     main.gameController.WhichGame = 3;
                     main.navigationServiceEx.Navigate(new Uri("Views/BattleshipsPageTwo.xaml", UriKind.RelativeOrAbsolute));
                 }
+            }
+            else 
+            {
+                MessageBox.Show("Place All Ships First!");
             }
         }
 

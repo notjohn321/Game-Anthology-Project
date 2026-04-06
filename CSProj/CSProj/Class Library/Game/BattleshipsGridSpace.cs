@@ -29,6 +29,11 @@ namespace CSProj.Class_Library.Game
         //battleships commands
         private BattleshipsCommands battleshipsCommands = new BattleshipsCommands();
 
+        //phase two variables
+        public bool hit = false;
+        public bool hitShip = false;
+        public bool sunk = false;
+
         //main
         private MainWindow main;
         public BattleshipsGridSpace(int _whichPhase, int _whichColour, bool _containsShip)
@@ -43,7 +48,7 @@ namespace CSProj.Class_Library.Game
 
         }
 
-        public override void ClickedPiece(object sender, MouseButtonEventArgs e)
+        public override async void ClickedPiece(object sender, MouseButtonEventArgs e)
         {
             switch(whichPhase)
             {
@@ -206,7 +211,99 @@ namespace CSProj.Class_Library.Game
 
                     break;
                 case 2:    //phase two, clicking checks if there's a ship
-                    
+
+                    if(this.hit == false) //if its not been hit yet
+                    {
+                        //hit it
+                        hit = true;
+                        main.gameController.BattleshipsShotsLeft -= 1;
+
+                        //get this pieces position
+                        int[] position = getPosition();
+                        int posX = position[0];
+                        int posY = position[1];
+
+                        //check whose turn it is
+                        if (main.gameController.ReturnIfPlayer1Turn())
+                        {
+                            //define the gridSpace
+                            BattleshipsGridSpace CheckSpace = (BattleshipsGridSpace)main.gameController.BattleshipsPlayer2PiecePositions[posY, posX];
+
+                            //for player 1, check against player 2's piece positions
+                            if (CheckSpace.containsShip)
+                            {
+                                //CHECK IF THAT SUNK THE SHIP HERE
+
+                                //check if they should get more shots
+                                if (main.gameController.BattleshipsFirstShot)
+                                {
+                                    main.gameController.BattleshipsShotsLeft += 4;
+
+                                    main.gameController.BattleshipsFirstShot = false;
+                                }
+
+                                hitShip = true;
+                            }
+                        }
+                        else 
+                        {
+                            //define the gridSpace
+                            BattleshipsGridSpace CheckSpace = (BattleshipsGridSpace)main.gameController.BattleshipsPlayer1PiecePositions[posY, posX];
+
+                            //for player 2, check against player 1's piece positions
+                            if (CheckSpace.containsShip)
+                            {
+                                //CHECK IF THAT SUNK THE SHIP HERE
+
+                                //check if they should get more shots
+                                if (main.gameController.BattleshipsFirstShot)
+                                {
+                                    main.gameController.BattleshipsShotsLeft += 4;
+                                    
+                                    main.gameController.BattleshipsFirstShot = false;
+                                }
+
+                                hitShip = true;
+                            }
+                        }
+                    }
+
+                    //refresh board
+                    main.gameController.currentGrid.RefreshBoard();
+
+
+                    //check if there are any shots left
+                    if (main.gameController.BattleshipsShotsLeft == 0)
+                    {
+                        //find out whose turn it is
+                        if (main.gameController.ReturnIfPlayer1Turn())
+                        {
+                            //player 1.
+                            main.gameController.BattleshipsPlayer1GridData = main.gameController.currentGrid.returnGridData();
+
+                            //change the grid
+                            main.gameController.currentGrid.setGridData(main.gameController.BattleshipsPlayer2GridData);
+                        }
+                        else
+                        {
+                            //player 2.
+                            main.gameController.BattleshipsPlayer2GridData = main.gameController.currentGrid.returnGridData();
+
+                            //change the grid
+                            main.gameController.currentGrid.setGridData(main.gameController.BattleshipsPlayer1GridData);
+                        }
+
+                        Application.Current.Dispatcher.Invoke(() => { Thread.Sleep(2000); });
+
+                        main.gameController.TurnTaken();
+
+                        //refresh board
+                        main.gameController.currentGrid.RefreshBoard();
+
+                    }
+                   
+
+
                     break;
                 default:
                     MessageBox.Show("Phase not set correctly.");

@@ -27,6 +27,15 @@
         
         <battleships:GameGrid Grid.Row="1" Grid.Column="1" x:Name="Gridsss"></battleships:GameGrid>
 
+
+        <ListView Grid.Row="1" x:Name="MissileListView" Background="Transparent">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Image HorizontalAlignment="Center" VerticalAlignment="Top" Width="35" Height="35" Stretch="Uniform" Source="\Images\Battleships\Missile.png"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
     </Grid>
     
     

@@ -155,6 +155,10 @@ namespace CSProj.Class_Library.Game.UserControls
                         for(int j = 0 ; j < sizeX; j++)
                         {
                             //GridData filled with empty grid spaces
+                            BattleshipsGridSpace space = new BattleshipsGridSpace(2,0,false);
+                            space.setPosition([j, i]);
+
+                            GridData[i, j] = space;
                         }
                     }
                     break;
@@ -407,6 +411,25 @@ namespace CSProj.Class_Library.Game.UserControls
                                         break;
                                 }
                             }
+                            else if(space.whichPhase == 2)
+                            {
+                                if (space.sunk)
+                                {
+                                    space.setIcon("Images/Battleships/BattleshipsSunk.png");
+                                }
+                                else if (space.hitShip)
+                                {
+                                    space.setIcon("Images/Battleships/BattleshipsHit.png");
+                                }
+                                else if (space.hit) 
+                                {
+                                    space.setIcon("Images/Battleships/BattleshipsMiss.png");
+                                }
+                                else
+                                {
+                                    space.setIcon("Images/Battleships/BattleshipsBack.png");
+                                }
+                            }
 
                             space.setPosition(new int[2] { i, j });   //given as X,Y
 
@@ -425,7 +448,7 @@ namespace CSProj.Class_Library.Game.UserControls
                     }
                     catch
                     {
-
+                        MessageBox.Show("one of your image URLs is wrong.");
                     }
 
                     
