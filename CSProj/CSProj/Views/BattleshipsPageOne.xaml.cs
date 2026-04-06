@@ -44,12 +44,25 @@ namespace CSProj.Views
             int[] relativePositionFour  = { 0, 3 };
             int[] relativePositionFive  = { 0, 4 };
 
-            //define lists [prevents issues with adding 
+            int[] relativePositionOneRotated   = { 0, 0 };
+            int[] relativePositionTwoRotated   = { 1, 0 };
+            int[] relativePositionThreeRotated = { 2, 0 };
+            int[] relativePositionFourRotated  = { 3, 0 };
+            int[] relativePositionFiveRotated  = { 4, 0 };
+
+            //define lists [prevents issues with adding]
             List<int[]> piece1List = new List<int[]>();
             List<int[]> piece2List = new List<int[]>();
             List<int[]> piece3List = new List<int[]>();
             List<int[]> piece4List = new List<int[]>();
             List<int[]> piece5List = new List<int[]>();
+
+            //rotated lists
+            List<int[]> piece1ListRotated = new List<int[]>();
+            List<int[]> piece2ListRotated = new List<int[]>();
+            List<int[]> piece3ListRotated = new List<int[]>();
+            List<int[]> piece4ListRotated = new List<int[]>();
+            List<int[]> piece5ListRotated = new List<int[]>();
 
             //add positions
             piece1List.Add(relativePositionOne);
@@ -74,6 +87,30 @@ namespace CSProj.Views
             piece5List.Add(relativePositionFour);
             piece5List.Add(relativePositionFive);
 
+            //rotated
+
+            piece1ListRotated.Add(relativePositionOneRotated);
+            piece1ListRotated.Add(relativePositionTwoRotated);
+                      
+            piece2ListRotated.Add(relativePositionOneRotated);
+            piece2ListRotated.Add(relativePositionTwoRotated);
+            piece2ListRotated.Add(relativePositionThreeRotated);
+                      
+            piece3ListRotated.Add(relativePositionOneRotated);
+            piece3ListRotated.Add(relativePositionTwoRotated);
+            piece3ListRotated.Add(relativePositionThreeRotated);
+                      
+            piece4ListRotated.Add(relativePositionOneRotated);
+            piece4ListRotated.Add(relativePositionTwoRotated);
+            piece4ListRotated.Add(relativePositionThreeRotated);
+            piece4ListRotated.Add(relativePositionFourRotated);
+                      
+            piece5ListRotated.Add(relativePositionOneRotated);
+            piece5ListRotated.Add(relativePositionTwoRotated);
+            piece5ListRotated.Add(relativePositionThreeRotated);
+            piece5ListRotated.Add(relativePositionFourRotated);
+            piece5ListRotated.Add(relativePositionFiveRotated);
+
             //------------------------------------DEFINING PIECES STARTS HERE!!!
 
             //Piece 1
@@ -89,6 +126,7 @@ namespace CSProj.Views
 
             //add the relative position int array
             PieceOne.PiecePositionsLinkedList = piece1List;
+            PieceOne.PiecePositionsLinkedListRotated = piece1ListRotated;
 
             //Piece 2
             PieceTwo.NormalImage = "Images/Battleships/Large/BattleshipsPiece2.png";
@@ -97,6 +135,7 @@ namespace CSProj.Views
             PieceTwo.whichColour = 2;
 
             PieceTwo.PiecePositionsLinkedList = piece2List;
+            PieceTwo.PiecePositionsLinkedListRotated = piece2ListRotated;
             
             //Piece 3
             PieceThree.NormalImage = "Images/Battleships/Large/BattleshipsPiece3.png";
@@ -105,6 +144,7 @@ namespace CSProj.Views
             PieceThree.whichColour = 3;
 
             PieceThree.PiecePositionsLinkedList = piece3List;
+            PieceThree.PiecePositionsLinkedListRotated = piece3ListRotated;
             //Piece 4
             PieceFour.NormalImage = "Images/Battleships/Large/BattleshipsPiece4.png";
             PieceFour.HighlightedImage = "Images/Battleships/Large/BattleshipsPiece4Highlighted.png";
@@ -112,6 +152,7 @@ namespace CSProj.Views
             PieceFour.whichColour = 4;
 
             PieceFour.PiecePositionsLinkedList = piece4List;
+            PieceFour.PiecePositionsLinkedListRotated = piece4ListRotated;
 
             //Piece 5
             PieceFive.NormalImage = "Images/Battleships/Large/BattleshipsPiece5.png";
@@ -120,6 +161,11 @@ namespace CSProj.Views
             PieceFive.whichColour = 5;
 
             PieceFive.PiecePositionsLinkedList = piece5List;
+            PieceFive.PiecePositionsLinkedListRotated = piece5ListRotated;
+
+            //add all of these to gameController
+            List<BattleshipsPiece> pieceListForGameController = new List<BattleshipsPiece> { PieceOne, PieceTwo, PieceThree, PieceFour, PieceFive };
+            main.gameController.BattleshipsPiecesToPlace = pieceListForGameController;
         }
 
         public void Click_ContinueBTN(object sender, RoutedEventArgs e)
@@ -130,6 +176,9 @@ namespace CSProj.Views
                 //check whose turn it is
                 if (main.gameController.ReturnIfPlayer1Turn())
                 {
+                    //save this grid
+                    main.gameController.BattleshipsPlayer1PiecePositions = main.gameController.currentGrid.returnGridData();
+
                     //reset the page and show the Player 2 screen
                     Gridsss.InitializeBoardAsync(10, 10, 2);
                     main.gameController.BattleshipPiecesPlacedOnBoard = 0;
@@ -145,11 +194,31 @@ namespace CSProj.Views
                 }
                 else
                 {
+                    //save this grid
+                    main.gameController.BattleshipsPlayer2PiecePositions = main.gameController.currentGrid.returnGridData();
+
                     //send the game onto the next gameplay phase
                     main.gameController.WhichGame = 3;
                     main.navigationServiceEx.Navigate(new Uri("Views/BattleshipsPageTwo.xaml", UriKind.RelativeOrAbsolute));
                 }
             }
+        }
+
+        public void Click_RotateBTN(object sender, RoutedEventArgs e)
+        {
+            //if the button is quicked
+            if(main.gameController.BattleshipsRotateClicked)
+            {
+                RotateButton.Foreground = new SolidColorBrush(Colors.Black);
+                main.gameController.BattleshipsRotateClicked = false;
+            }
+            else
+            {
+                RotateButton.Foreground = new SolidColorBrush(Colors.Green);
+                main.gameController.BattleshipsRotateClicked = true;
+            }
+            
+
         }
     }
 }

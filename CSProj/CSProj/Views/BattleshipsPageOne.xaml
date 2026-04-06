@@ -34,9 +34,9 @@
 
         <Label FontSize="25" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold" Grid.Column="0" Margin="0,0,10,0">PLACE YOUR SHIPS</Label>
 
-        <Label FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold" Grid.Column="1" Margin="0,0,0,0">Double Click To Rotate</Label>
-
         <Button x:Name="ContinueButton" Click="Click_ContinueBTN" Grid.Column="1" Grid.Row="1" Margin="0,324,0,63" FontSize="35">CONTINUE</Button>
+
+        <Button x:Name="RotateButton" Click="Click_RotateBTN" Grid.Column="1" Grid.Row="0" FontSize="35" Margin="42,0,42,0">ROTATE</Button>
 
     </Grid>
 

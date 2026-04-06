@@ -46,6 +46,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public PlayerAccount player2Account { get; set; }
         
 
+
         //checkers exclusive
         private CheckersPiece selectedCheckersPiece { get; set; }
         private List<CheckersGridSpace> validMoves { get; set; }
@@ -53,8 +54,12 @@ namespace CSProj.Class_Library.Game.UserControls
         public ListView player2ListView { get; set; }
         public bool DoubleMove { get; set; }
 
+
+
         //connect four exclusive
         public List<ConnectFourPiece> winningConnectFourPieces = new List<ConnectFourPiece>();
+
+
 
         //battleships exclusive
         public BattleshipsPiece selectedBattleshipsPiece { get; set; }
@@ -63,6 +68,15 @@ namespace CSProj.Class_Library.Game.UserControls
         //-stores where all the pieces were placed in phase 1
         public object[,] BattleshipsPlayer1PiecePositions { get; set; }
         public object[,] BattleshipsPlayer2PiecePositions { get; set; }
+
+        //-temporarily stores each placed gridspace to allow for the pieces to then be added as linked ship pieces
+        public List<BattleshipsGridSpace> BattleshipsTempGridSpaceList = new List<BattleshipsGridSpace>();
+
+        //-stores rotation
+        public bool BattleshipsRotateClicked = false;
+
+        //-stores the pieces that can be placed during phase one 
+        public List<BattleshipsPiece> BattleshipsPiecesToPlace { get; set; }
 
         //-stores the gameplay moves of each player, [all the gridData pieces]
         public object[,] BattleshipsPlayer1GridData { get; set; }

@@ -22,6 +22,8 @@ namespace CSProj.Class_Library.Game.UserControls
     {
         //in x-y form
         public List<int[]> PiecePositionsLinkedList { get; set; }
+        public List<int[]> PiecePositionsLinkedListRotated {  get; set; }
+
         public bool Highlighted = false;
 
         //filepaths that lead to which images to use
