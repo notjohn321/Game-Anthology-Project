@@ -85,6 +85,9 @@ namespace CSProj.Class_Library.Game.UserControls
         //-gameplay variables
         public bool BattleshipsFirstShot = true;
         public int BattleshipsShotsLeft = 1;
+        public int BattleshipsSunkPlayer1 = 0;
+        public int BattleshipsSunkPlayer2 = 0;
+
 
         //ELO
         public ELOSystem EloSystem = new ELOSystem();
@@ -746,6 +749,21 @@ namespace CSProj.Class_Library.Game.UserControls
             return false;
         }
 
+        public int BattleshipsWinCheck() //0 = Nothing, 1 = P1 win, 2 = P2 win
+        {
+            if (BattleshipsSunkPlayer1 == 5)
+            {
+                return 1;
+            }
+            else if (BattleshipsSunkPlayer2 == 5)
+            {
+                return 2;
+            }
+            else
+            {
+                return 0;
+            }
+        }
 
         //updates winning moves list and adds those to gridData
         private void ConnectFourUpdateWinningMoves(bool Virtual)

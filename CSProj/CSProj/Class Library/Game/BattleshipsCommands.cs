@@ -111,5 +111,103 @@ namespace CSProj.Class_Library.Game
 
             return true;
         }
+
+        public void CheckSink(BattleshipsGridSpace startSpace, bool Player1)
+        {
+            //gridData
+            object[,] gridData = main.gameController.currentGrid.returnGridData();
+
+
+            //player's data
+            object[,] playerGrid;
+
+            if (Player1)
+            {
+                playerGrid = main.gameController.BattleshipsPlayer2PiecePositions;
+            }
+            else
+            {
+                playerGrid = main.gameController.BattleshipsPlayer1PiecePositions;
+            }
+
+            //find the corresponding startPos in PlayerPiecePositions
+            int[] pos = startSpace.getPosition();
+            int posX = pos[0];
+            int posY = pos[1];
+
+            BattleshipsGridSpace correspondingGridSpace = (BattleshipsGridSpace)playerGrid[posY,posX];
+
+            //get all the linked spaced
+            List<BattleshipsGridSpace> linkedSpaces = correspondingGridSpace.LinkedSpaces;
+
+            //variable for iteration
+            bool AllHit = true;
+
+            //check if each space has been hit
+            foreach (BattleshipsGridSpace space in linkedSpaces)
+            {
+                //find position
+                int[] spacePos = space.getPosition();
+                int spacePosX = spacePos[0];
+                int spacePosY = spacePos[1];
+
+                //find the PlayerGrid equivalent
+                BattleshipsGridSpace playerGridSpace = (BattleshipsGridSpace)playerGrid[spacePosY, spacePosX];
+
+                //compare against the PlayerGrid equivalent
+                if (playerGridSpace.hitShip == false) 
+                {
+                    AllHit = false;
+                }
+            }
+
+            if (AllHit) 
+            { 
+                //go through each space and set it to sunk
+                foreach(BattleshipsGridSpace space in linkedSpaces) 
+                {
+                    //find position
+                    pos = space.getPosition();
+                    posX = pos[0];
+                    posY = pos[1];
+
+                    //find the GridData equivalent
+                    BattleshipsGridSpace GridSpace = (BattleshipsGridSpace)gridData[posY,posX];
+
+                    //update sink variable
+                    GridSpace.sunk = true;
+
+                    //update gridData
+                    gridData[posY, posX] = GridSpace;
+
+                    if (Player1)
+                    {
+                        main.gameController.BattleshipsSunkPlayer1 += 1;
+                    }
+                    else
+                    {
+                        main.gameController.BattleshipsSunkPlayer2 += 1;
+                    }
+
+                }
+
+                //update the value of the clicked piece
+                pos = startSpace.getPosition();
+                posX = pos[0];
+                posY = pos[1];
+
+                startSpace.sunk = true;
+                startSpace.hit = true;
+                startSpace.hitShip = true;
+
+                //save to gridData
+                gridData[posY, posX] = startSpace;
+            }
+
+            //update gridData in gameController
+            main.gameController.currentGrid.setGridData(gridData);
+
+        }
+
     }
 }

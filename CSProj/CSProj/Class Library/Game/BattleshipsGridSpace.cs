@@ -1,4 +1,5 @@
 ﻿using CSProj.Class_Library.Game.UserControls;
+using CSProj.Views;
 using System;
 using System.Collections.Generic;
 using System.DirectoryServices.ActiveDirectory;
@@ -214,6 +215,7 @@ namespace CSProj.Class_Library.Game
 
                     if(this.hit == false) //if its not been hit yet
                     {
+
                         //hit it
                         hit = true;
                         main.gameController.BattleshipsShotsLeft -= 1;
@@ -232,7 +234,16 @@ namespace CSProj.Class_Library.Game
                             //for player 1, check against player 2's piece positions
                             if (CheckSpace.containsShip)
                             {
+                                //set hit ship to true
+                                hitShip = true;
+                                CheckSpace.hit = true;
+                                CheckSpace.hitShip = true;
+
+                                //update CheckSpace
+                                main.gameController.BattleshipsPlayer2PiecePositions[posY, posX] = CheckSpace;
+
                                 //CHECK IF THAT SUNK THE SHIP HERE
+                                battleshipsCommands.CheckSink(this, true);
 
                                 //check if they should get more shots
                                 if (main.gameController.BattleshipsFirstShot)
@@ -242,7 +253,7 @@ namespace CSProj.Class_Library.Game
                                     main.gameController.BattleshipsFirstShot = false;
                                 }
 
-                                hitShip = true;
+
                             }
                         }
                         else 
@@ -253,7 +264,16 @@ namespace CSProj.Class_Library.Game
                             //for player 2, check against player 1's piece positions
                             if (CheckSpace.containsShip)
                             {
+                                //set hit ship to true
+                                hitShip = true;
+                                CheckSpace.hit = true;
+                                CheckSpace.hitShip = true;
+
+                                //update CheckSpace
+                                main.gameController.BattleshipsPlayer1PiecePositions[posY, posX] = CheckSpace;
+
                                 //CHECK IF THAT SUNK THE SHIP HERE
+                                battleshipsCommands.CheckSink(this, false);
 
                                 //check if they should get more shots
                                 if (main.gameController.BattleshipsFirstShot)
@@ -263,18 +283,34 @@ namespace CSProj.Class_Library.Game
                                     main.gameController.BattleshipsFirstShot = false;
                                 }
 
-                                hitShip = true;
                             }
+
                         }
                     }
+
 
                     //refresh board
                     main.gameController.currentGrid.RefreshBoard();
 
 
+                    //check if there's a win
+                    switch (main.gameController.BattleshipsWinCheck())
+                    {
+                        case 1:
+                            main.gameController.currentTimer.StopTimer();
+                            WinPopUp winScreenP1 = new WinPopUp(1, main, null);
+                            break;
+                        case 2:
+                            main.gameController.currentTimer.StopTimer();
+                            WinPopUp winScreenP2 = new WinPopUp(2, main, null);
+                            break;
+                    }
+
+
                     //check if there are any shots left
                     if (main.gameController.BattleshipsShotsLeft == 0)
                     {
+                        
                         //find out whose turn it is
                         if (main.gameController.ReturnIfPlayer1Turn())
                         {
