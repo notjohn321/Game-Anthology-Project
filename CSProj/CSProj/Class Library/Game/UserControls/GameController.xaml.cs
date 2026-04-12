@@ -87,6 +87,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public int BattleshipsShotsLeft = 1;
         public int BattleshipsSunkPlayer1 = 0;
         public int BattleshipsSunkPlayer2 = 0;
+        private bool BattleshipsJustTurnedPage = true;
 
         public ListView BattleshipsMissileListView { get; set; }
 
@@ -96,6 +97,7 @@ namespace CSProj.Class_Library.Game.UserControls
         //AI
         public CheckersOpponent CheckersOpp = new CheckersOpponent();
         public ConnectFourOpponent ConnectFourOpp = new ConnectFourOpponent();
+        public BattleshipsOpponent BattleshipsOpp = new BattleshipsOpponent();
 
         //constructors and methods
         public GameController()
@@ -184,6 +186,13 @@ namespace CSProj.Class_Library.Game.UserControls
                         case 1:
                             ConnectFourOpp.CarryOutMove();
                             break;
+                        case 2: //placing ships
+                            BattleshipsOpp.PlaceShip(currentGrid.returnGridData());
+                            break;
+                        case 3: //missile phase
+                            BattleshipsOpp.CarryOutHit();
+                            break;
+
 
 
                     }
@@ -203,7 +212,15 @@ namespace CSProj.Class_Library.Game.UserControls
                 BattleshipsFirstShot = true;
 
                 //add to battleships List View
-                AddToBattleshipsListView(1);
+                if (BattleshipsJustTurnedPage)
+                {
+                    BattleshipsJustTurnedPage = false;
+                }
+                else
+                {
+                    AddToBattleshipsListView(1);
+                }
+
             }
 
 

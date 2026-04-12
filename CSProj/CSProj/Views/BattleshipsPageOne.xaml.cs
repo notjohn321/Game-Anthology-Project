@@ -197,11 +197,11 @@ namespace CSProj.Views
                     //save this grid
                     main.gameController.BattleshipsPlayer2PiecePositions = main.gameController.currentGrid.returnGridData();
 
-                    main.gameController.TurnTaken();
-
                     //send the game onto the next gameplay phase
                     main.gameController.WhichGame = 3;
                     main.navigationServiceEx.Navigate(new Uri("Views/BattleshipsPageTwo.xaml", UriKind.RelativeOrAbsolute));
+
+                    main.gameController.TurnTaken();
                 }
             }
             else 
