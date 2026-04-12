@@ -23,8 +23,6 @@ namespace CSProj.Views
 
         public MainWindow main = (MainWindow)Application.Current.MainWindow;
 
-        int firstTime = 0;
-
         public BattleshipsPageTwo()
         {
             InitializeComponent();
@@ -45,7 +43,11 @@ namespace CSProj.Views
             main.gameController.player1TurnText = Player1TurnTXT;
             main.gameController.player2TurnText = Player2TurnTXT;
 
-                
+            //set the ListView
+            main.gameController.BattleshipsMissileListView = MissileListView;
+
+            //add one to the listview
+            main.gameController.AddToBattleshipsListView(1);
 
 
         }

@@ -180,15 +180,16 @@ namespace CSProj.Class_Library.Game
                     //update gridData
                     gridData[posY, posX] = GridSpace;
 
-                    if (Player1)
-                    {
-                        main.gameController.BattleshipsSunkPlayer1 += 1;
-                    }
-                    else
-                    {
-                        main.gameController.BattleshipsSunkPlayer2 += 1;
-                    }
+                }
 
+                //increment number of sunk ships for the corresponding player
+                if (Player1)
+                {
+                    main.gameController.BattleshipsSunkPlayer1 += 1;
+                }
+                else
+                {
+                    main.gameController.BattleshipsSunkPlayer2 += 1;
                 }
 
                 //update the value of the clicked piece

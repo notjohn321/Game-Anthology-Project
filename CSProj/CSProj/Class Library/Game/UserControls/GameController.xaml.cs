@@ -88,6 +88,7 @@ namespace CSProj.Class_Library.Game.UserControls
         public int BattleshipsSunkPlayer1 = 0;
         public int BattleshipsSunkPlayer2 = 0;
 
+        public ListView BattleshipsMissileListView { get; set; }
 
         //ELO
         public ELOSystem EloSystem = new ELOSystem();
@@ -127,6 +128,37 @@ namespace CSProj.Class_Library.Game.UserControls
             player2ListView.Items.Add(iconImage);
             player2ListView.Items.Refresh();
         }
+        
+        public void AddToBattleshipsListView(int TimesToAdd) 
+        {
+            //define an Item
+            System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
+
+            //add as many as the input gives
+            for (int i = 0; i< TimesToAdd; i++) 
+            {
+                BattleshipsMissileListView.Items.Add(iconImage);
+
+                //redefine IconImage
+                iconImage = new System.Windows.Controls.Image();
+            }
+
+            //refresh
+            BattleshipsMissileListView.Items.Refresh();
+        }
+
+        public void RemoveFromBattleshipsListView()
+        {
+            //get the amount of missiles
+            int NumOfMissiles = BattleshipsMissileListView.Items.Count;
+
+            //remove at the last index
+            BattleshipsMissileListView.Items.RemoveAt(NumOfMissiles-1);
+
+            //refresh
+            BattleshipsMissileListView.Items.Refresh();
+        }
+
         public bool ReturnIfPlayer1Turn()
         {
             return player1Turn;
@@ -169,6 +201,9 @@ namespace CSProj.Class_Library.Game.UserControls
             {
                 BattleshipsShotsLeft = 1;
                 BattleshipsFirstShot = true;
+
+                //add to battleships List View
+                AddToBattleshipsListView(1);
             }
 
 

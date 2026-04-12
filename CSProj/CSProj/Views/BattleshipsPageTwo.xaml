@@ -24,7 +24,9 @@
 
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="0" Visibility="Visible" x:Name="Player1TurnTXT" Foreground="IndianRed">Player 1 Turn</Label>
         <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Top" FontWeight="Bold" Grid.Row="0" Grid.Column="2" Visibility="Hidden" x:Name="Player2TurnTXT" Foreground="IndianRed">Player 2 Turn</Label>
-        
+
+        <Label FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontWeight="Bold" Grid.Row="0" Grid.Column="0" Visibility="Visible" Foreground="Black">Shots Left</Label>
+
         <battleships:GameGrid Grid.Row="1" Grid.Column="1" x:Name="Gridsss"></battleships:GameGrid>
 
 
