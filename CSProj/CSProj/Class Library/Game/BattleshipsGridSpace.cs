@@ -442,7 +442,7 @@ namespace CSProj.Class_Library.Game
 
             //remove missile
             main.gameController.BattleshipsShotsLeft -= 1;
-            //main.gameController.RemoveFromBattleshipsListView();
+            main.gameController.RemoveFromBattleshipsListView();
 
             //get this pieces position
             int[] position = getPosition();
@@ -471,7 +471,7 @@ namespace CSProj.Class_Library.Game
                 if (main.gameController.BattleshipsFirstShot)
                 {
                     main.gameController.BattleshipsShotsLeft += 4;
-                    //main.gameController.AddToBattleshipsListView(4);
+                    main.gameController.AddToBattleshipsListView(4);
 
                     main.gameController.BattleshipsFirstShot = false;
                 }

@@ -2,6 +2,7 @@
 using CSProj.Class_Library.AI;
 using System;
 using System.Collections.Generic;
+using System.IO.Packaging;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -190,6 +191,13 @@ namespace CSProj.Class_Library.Game.UserControls
                             BattleshipsOpp.PlaceShip(currentGrid.returnGridData());
                             break;
                         case 3: //missile phase
+                            
+                            //update missiles
+                            BattleshipsShotsLeft = 1;
+                            BattleshipsFirstShot = true;
+
+                            AddToBattleshipsListView(1);
+
                             BattleshipsOpp.CarryOutHit();
                             break;
 
@@ -218,7 +226,10 @@ namespace CSProj.Class_Library.Game.UserControls
                 }
                 else
                 {
+
                     AddToBattleshipsListView(1);
+                    
+                    
                 }
 
             }

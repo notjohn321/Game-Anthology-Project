@@ -83,10 +83,13 @@ namespace CSProj.Class_Library.AI
                 }
 
 
-            } while (shipsPlacedSuccessfully != 4);
+            } while (shipsPlacedSuccessfully != 5);
 
             //save that into gameController and change scene
             main.gameController.BattleshipsPlayer2PiecePositions = main.gameController.currentGrid.returnGridData();
+
+            //swap turns
+            main.gameController.TurnTaken();
 
             //send the game onto the next gameplay phase
             main.gameController.WhichGame = 3;
@@ -218,6 +221,12 @@ namespace CSProj.Class_Library.AI
 
             }
 
+
+            //update the grid and refresh it
+            main.gameController.BattleshipsPlayer2GridData = main.gameController.currentGrid.returnGridData();
+            main.gameController.currentGrid.setGridData(main.gameController.BattleshipsPlayer1GridData);
+
+            main.gameController.RemoveFromBattleshipsListView();
 
             main.gameController.TurnTaken();
         }
