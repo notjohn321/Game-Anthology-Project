@@ -226,8 +226,6 @@ namespace CSProj.Class_Library.AI
             main.gameController.BattleshipsPlayer2GridData = main.gameController.currentGrid.returnGridData();
             main.gameController.currentGrid.setGridData(main.gameController.BattleshipsPlayer1GridData);
 
-            main.gameController.RemoveFromBattleshipsListView();
-
             main.gameController.TurnTaken();
         }
     }
