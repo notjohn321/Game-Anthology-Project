@@ -170,6 +170,39 @@ namespace CSProj.Class_Library.Game
             return returnData;
         }
 
+        public int[] CalculateEXPGainedBattleships(bool Player1Won) 
+        {
+            //-------EXP Calculations
+            double expGainedP1 = 50;
+            double expGainedP2 = 50;
+            double expFromTime = ConvertTimeToEXP();
+
+
+            //whichever player won ends up getting more EXP
+            if (Player1Won)
+            {
+                expGainedP1 += 200;
+            }
+            else
+            {
+                expGainedP2 += 200;
+            }
+
+            expGainedP1 += expFromTime;
+            expGainedP2 += expFromTime;
+
+            //floor the exp to get a clean value that can be casted to int
+            expGainedP1 = Math.Floor(expGainedP1);
+            expGainedP2 = Math.Floor(expGainedP2);
+
+            //define the output and return it.
+            int[] returnData = new int[2];
+            returnData[0] = (int)expGainedP1;
+            returnData[1] = (int)expGainedP2;
+
+            return returnData;
+        }
+
         //returns an int array containing Level [index 0] and remainder of exp [index 1]
         public int[] ConvertToLevel(int totalEXP)
         {

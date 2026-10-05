@@ -476,13 +476,10 @@ namespace CSProj.Class_Library.Game
                     main.gameController.BattleshipsFirstShot = false;
                 }
 
-                Thread.Sleep(2000);
-
                 return true;
 
             }
 
-            Thread.Sleep(2000);
 
             return false;
         }

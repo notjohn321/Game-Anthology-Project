@@ -104,7 +104,70 @@ namespace CSProj.Class_Library.Accounts.Statistics
 
                     break;
                 case 1: //connect four
-                case 2: //battleships
+                    Connect4Time += newTime;
+                    EXPs[1] += newEXP;
+
+                    if (!vsAI)
+                    {
+                        ELO[2] = newElo;
+
+                        if (wonGame)
+                        {
+                            WinLossRatios[1] += 1;
+                        }
+                        else 
+                        {
+                            WinLossRatios[4] += 1;
+                        }
+                    }
+                    else
+                    {
+                        ELO[3] = newElo;
+
+                        if (wonGame)
+                        {
+                            WinLossRatios[7] += 1;
+                        }
+                        else
+                        {
+                            WinLossRatios[10] += 1;
+                        }
+                    }
+
+                    break;
+
+
+                case 3: //battleships
+                    BattleshipsTime += newTime;
+                    EXPs[2] += newEXP;
+
+                    if (!vsAI)
+                    {
+                        ELO[4] = newElo;
+
+                        if (wonGame)
+                        {
+                            WinLossRatios[2] += 1;
+                        }
+                        else
+                        {
+                            WinLossRatios[5] += 1;
+                        }
+                    }
+                    else
+                    {
+                        ELO[5] = newElo;
+
+                        if (wonGame)
+                        {
+                            WinLossRatios[8] += 1;
+                        }
+                        else
+                        {
+                            WinLossRatios[11] += 1;
+                        }
+                    }
+                    break;
                 default:
                     MessageBox.Show("did not enter gamePlayed correctly.");
                     break;

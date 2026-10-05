@@ -1,20 +1,8 @@
 ﻿using CSProj.Class_Library.Accounts;
 using CSProj.Class_Library.AI;
-using System;
-using System.Collections.Generic;
-using System.IO.Packaging;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+
 
 namespace CSProj.Class_Library.Game.UserControls
 {
@@ -138,7 +126,7 @@ namespace CSProj.Class_Library.Game.UserControls
             System.Windows.Controls.Image iconImage = new System.Windows.Controls.Image();
 
             //add as many as the input gives
-            for (int i = 0; i< TimesToAdd; i++) 
+            for (int i = 0; i < TimesToAdd; i++) 
             {
                 BattleshipsMissileListView.Items.Add(iconImage);
 
@@ -156,10 +144,11 @@ namespace CSProj.Class_Library.Game.UserControls
             int NumOfMissiles = BattleshipsMissileListView.Items.Count;
 
             //remove at the last index
-            BattleshipsMissileListView.Items.RemoveAt(NumOfMissiles-1);
+            Application.Current.Dispatcher.Invoke(() => { BattleshipsMissileListView.Items.RemoveAt(0); });
+
 
             //refresh
-            BattleshipsMissileListView.Items.Refresh();
+            Application.Current.Dispatcher.Invoke(() => { BattleshipsMissileListView.Items.Refresh(); });
         }
 
         public bool ReturnIfPlayer1Turn()
@@ -198,7 +187,9 @@ namespace CSProj.Class_Library.Game.UserControls
 
                             AddToBattleshipsListView(1);
 
-                            BattleshipsOpp.CarryOutHit();
+                            BattleshipsOpp.CarryOutHitThread();
+
+                            RemoveFromBattleshipsListView();
                             break;
 
 
@@ -209,6 +200,7 @@ namespace CSProj.Class_Library.Game.UserControls
             else
             {
                 player1Turn = true;
+                
                 player1TurnText.Visibility = Visibility.Visible;
                 player2TurnText.Visibility = Visibility.Hidden;
 

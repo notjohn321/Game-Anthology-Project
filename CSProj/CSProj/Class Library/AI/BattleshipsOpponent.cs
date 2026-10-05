@@ -19,6 +19,8 @@ namespace CSProj.Class_Library.AI
         int hitsInARow = 1;
         bool directionFound = false;
 
+        Thread currentThread;
+
         public BattleshipsOpponent()
         {
             //define main
@@ -97,25 +99,134 @@ namespace CSProj.Class_Library.AI
 
         }
 
+        public void CarryOutHitThread()
+        {
+            Thread newThread = new Thread(() => CarryOutHit());
+            newThread.SetApartmentState(ApartmentState.STA);
+
+            currentThread = newThread;
+
+            main.gameController.currentTimer.thread = newThread;
+            newThread.Start();
+        }
+
         public void CarryOutHit()
         {
+            List<BattleshipsGridSpace> PossibleShots = new List<BattleshipsGridSpace>();
+
+            //possible moves
+            Application.Current.Dispatcher.Invoke(() => { List<BattleshipsGridSpace> PossibleShots = new List<BattleshipsGridSpace>();  });
+
+            //possible move list full size
+            int ListMaxSize = 25;
+
+
             //gridData
             object[,] gridData = main.gameController.BattleshipsPlayer1PiecePositions;
 
-            //pick a random gridspace
+            //holds how many ship spaces will be allowed in the possible move list
+            //17 is the max amount.
+            float ShipSpacesAllowed = 17;
+
+            //used to make sure you only add as many ship spaces as you are allowed.
+            int ShipSpacesAdded = 0;
+
+            //biases
+            float[] difficultyBias =
+            {
+                0.20f,    //really easy
+                0.35f,    //easy
+                0.50f,    //medium
+                0.70f,    //hard
+                0.85f,    //difficult
+                1.0f      //really difficult
+            };            
+
+            //update ShipSpacesAllowed
+            ShipSpacesAllowed *= difficultyBias[Difficulty];
+
+            //floor that value
+            ShipSpacesAllowed = MathF.Floor(ShipSpacesAllowed);
+            
+
+            //this gets used if the AI swaps direction with multiple hits
+            bool otherWay = false;
+
             Random x = new Random();
             Random y = new Random();
 
-            int xPos = x.Next(10);
-            int yPos = y.Next(10);
+
+            //ADD ALL THE ALLOWED SHIP MOVES THAT THE AI CAN GO FOR
+            //go through entire gridData
+            for (int yValue = 0; yValue < 10; yValue++)
+            {
+                for(int xValue = 0; xValue < 10; xValue++)
+                {
+                    //define the object at that position
+                    BattleshipsGridSpace DataSpace = (BattleshipsGridSpace)gridData[yValue, xValue];
+
+                    //check if it's a ship in that position
+                    if (DataSpace.containsShip)
+                    {
+                        //make sure that it's not been hit
+                        if (!DataSpace.hit)
+                        {
+                            //check if you can add any more spaces
+                            if (ShipSpacesAdded < ShipSpacesAllowed)
+                            {
+                                //increment value
+                                ShipSpacesAdded++;
+
+                                //add this ship shot to possible shots
+                                PossibleShots.Add(DataSpace);
+                            }
+                            else //if you cant add any more ships, stop iteration by setting values to the end
+                            {
+                                yValue = 10;
+                                xValue = 10;
+                            }
+                        }
+                        
+
+                    }
+                    
+                }
+            }
+
+            //FILL THE REMAINING SPOTS OF THE POSSIBLE MOVES LIST WITH RANDOM SHOTS
+            for(int i = 0 ; i < ListMaxSize - PossibleShots.Count; i++)
+            {
+                //pick a random space
+                int xPosRandom = x.Next(10);
+                int yPosRandom = y.Next(10);
+
+                //make sure its not been hit yet
+                BattleshipsGridSpace RandomSpace = (BattleshipsGridSpace)gridData[yPosRandom, xPosRandom];
+
+                if (!RandomSpace.hit)
+                {
+                    PossibleShots.Add(RandomSpace);
+                }
+            }
+
+
+            //pick a random move from the list
+            int indexValue = x.Next(ListMaxSize);
+            
+            //prevents null errors
+            if (indexValue == 0)
+            {
+                indexValue++;
+            }
+
+            //define Space
+            BattleshipsGridSpace space = (BattleshipsGridSpace)PossibleShots[indexValue];
+
+            int xPos = space.getPosition()[0];
+            int yPos = space.getPosition()[1];
 
             int xPosTemp = xPos;
-            int yPosTemp = yPos;
-
-            bool otherWay = false;
-
-            //make sure its not been hit yet
-            BattleshipsGridSpace space = (BattleshipsGridSpace)gridData[yPos,xPos];
+            int yPosTemp = yPos;    
 
             if (!space.hit)
             {
@@ -221,6 +332,8 @@ namespace CSProj.Class_Library.AI
 
             }
 
+
+            //currentThread.Join();
 
             //update the grid and refresh it
             main.gameController.BattleshipsPlayer2GridData = main.gameController.currentGrid.returnGridData();

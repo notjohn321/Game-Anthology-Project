@@ -33,8 +33,8 @@ namespace CSProj.Class_Library.Game.UserControls
         int Player2AverageNodeScore = 0;
 
         //moves made by each player
-        int Player1Moves = 0;
-        int Player2Moves = 0;
+        int Player1Moves = 1;
+        int Player2Moves = 1;
 
         //impact due to elo
         int ImpactOfEloChange = 0;
@@ -235,13 +235,9 @@ namespace CSProj.Class_Library.Game.UserControls
                     }
 
                     break;
-                case 2: //BATTLESHIPS
-                    break;
                 default:
                     break;
             }
-            
-
             
 
 
@@ -322,13 +318,13 @@ namespace CSProj.Class_Library.Game.UserControls
             //--------------------------------find new elo of each player
             if (Player1Won)
             {
-                Player1NewELO += EloChange;
-                Player2NewELO -= EloChange;
+                Player1NewELO += EloChange + 50;
+                Player2NewELO -= EloChange + 50;
             }
             else
             {
-                Player2NewELO += EloChange;
-                Player1NewELO -= EloChange;
+                Player2NewELO += EloChange + 50;
+                Player1NewELO -= EloChange + 50;
             }
 
             //--------------------------------take into account MoveImpacts()
@@ -352,7 +348,7 @@ namespace CSProj.Class_Library.Game.UserControls
                     Player2NewELO += 7;
                 }
             }
-            
+
 
             //--------------------------------return the new ELOs
             return new int[] { Player1ELO, Player1NewELO, Player2ELO, Player2NewELO };
